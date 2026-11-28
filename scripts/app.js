@@ -21,6 +21,20 @@ const DIRECTORIES = [
         origin: "native"
     },
     {
+        id: "gba-pack-ptbr-ch1n",
+        name: "Pack GBA PT-BR · CH1N",
+        owner: "Alefe-Marinho",
+        repo: "pack",
+        branch: "main",
+        path: "PACK 200 ROMS PT-BR Nintendo Game Boy Advance - CH1N",
+        url: "https://github.com/Alefe-Marinho/pack/tree/main/PACK%20200%20ROMS%20PT-BR%20Nintendo%20Game%20Boy%20Advance%20-%20CH1N",
+        category: "auto",
+        platform: "gba",
+        extensions: ["gba"],
+        required: true,
+        origin: "native"
+    },
+    {
         id: "offline-html-games",
         name: "Offline HTML Games Pack",
         owner: "CoolDude2349",
