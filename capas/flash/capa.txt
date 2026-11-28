@@ -119,3 +119,6 @@ snake: https://www2.minijuegosgratis.com/v3/games/thumbnails/1619_7_sq.jpg
 stick rpg: https://images.launchbox-app.com//0623922d-0cab-4ca7-93fd-75f7f67dcf5c.jpg
 super mario bros crossover 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/200515_7_sq.jpg
 the fancy pants adventure 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/7765_7_sq.jpg
+super mario bros crossover 3: https://www.numuki.com/game/card/super-mario-crossover-3-977.webp
+super mario flash 4: https://www.numuki.com/game/card/super-mario-flash-4-993.webp
+the fancy pants adventure 1: https://www.numuki.com/game/card/the-fancy-pants-adventures-2559.webp
