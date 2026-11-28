@@ -82,8 +82,9 @@ function renderLibrary() {
         box._games = [];
         return;
     }
-    box.innerHTML = games.map((game, index) => `<article class="rom-item"><div><strong title="${escapeHTML(game.name)}">${escapeHTML(game.name)}</strong><small>${escapeHTML(game.source || SYSTEM.label)} · ${escapeHTML(game.path || "")}</small></div><button type="button" data-library-game="${index}">Jogar</button></article>`).join("");
+    box.innerHTML = games.map((game, index) => `<article class="rom-item emulator-rom-card"><div class="emulator-rom-cover" data-cover-index="${index}"><span class="emulator-cover-placeholder">CAPA</span></div><div class="emulator-rom-info"><strong title="${escapeHTML(game.name)}">${escapeHTML(game.name)}</strong><small>${escapeHTML(game.source || SYSTEM.label)} · ${escapeHTML(game.path || "")}</small></div><button type="button" data-library-game="${index}">Jogar</button></article>`).join("");
     box._games = games;
+    window.JoglumeEmulatorCovers?.hydrate(box, games, SYSTEM.key);
 }
 function renderRecent() {
     const box = $("#recent-list");
