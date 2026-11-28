@@ -1,17 +1,8 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 75 jogos
+# Total: 66 jogos
 
-Flash | interactive buddy
-Flash | learn 2 fly
-Flash | mad arrow
-Flash | madness interactive
-Flash | nanaca crash
-Flash | pandemic 2
-Flash | pc breakdown
-Flash | portal flash
 Flash | showdown
-Flash | snake
 Flash | stick rpg
 Flash | super mario bros crossover 3
 Flash | super mario flash 4
@@ -77,6 +68,7 @@ HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
+
 
 
 
