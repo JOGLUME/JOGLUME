@@ -72,7 +72,6 @@ sand game
 slope 2 player
 sm 63
 sm 64
-snail bob 4
 snow rider
 subway surfers beijing
 subway surfers havana
