@@ -1,11 +1,4 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 7 jogos
+# Total: 0 jogos
 
-HTML5 | sand game
-HTML5 | sm 64
-HTML5 | superhot
-HTML5 | tetrominoes
-HTML5 | there is no g
-HTML5 | time shooter 3
-HTML5 | volley random
