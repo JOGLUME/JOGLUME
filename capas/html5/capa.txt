@@ -372,3 +372,7 @@ snail bob 4: https://tcf.admeen.org/game/13000/12999/200x123/snail-bob-4.avif
 1 on 1 tennis: https://agar.cc/games/wp-content/uploads/2025/05/1-on-1-tennis.jpg
 2048 cupcakes: https://play-lh.googleusercontent.com/QyYjuZkEbcDGDT_NH_2bcph41Tgk9SfDtOpVK7Y5jz0i63pW11AZhVCCKM2OQeX07S05TXLxhYbZVG4kbRqC
 subway surfers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/51546e43d8d4e544f5a4fa0341d958d3/subway-surfers-logo.png
+bad piggies: https://play-lh.googleusercontent.com/iXET8vmU1PZJ5BepnivZ7016tDgxhmNZUXc6xN8nbimnRl_-jWvmtONxS5Y069JshzKKZgZPIZ4S4u0URySLEQ=w240-h480
+candy crush: https://play-lh.googleusercontent.com/JvMhIxuwArVmcMReJQB8PIEB1MIQNMGf9j5i914JtkBrHrA55K-nMUIVlYCa7SXAdHtzLtsycEo6NpXeHFxLwvI=w240-h480
+bitlife: https://play-lh.googleusercontent.com/OUxOR0RdpWoxSlOFEz8H4HrRPxHo7Cf5OHDIp7jxINJStAHB_ed7MyhiJWeTf5fbKveatgSQZK7vtKb7q3ISeCg=w240-h480
+melon playground: https://play-lh.googleusercontent.com/9KgS1cF6vWMF9Fl25S36bKr8zDh0ddkTOeN7WpBcQAE-pKfahG2DjUxbQ8sespNoe3KW3qbcaVD8H6DfNys6=w240-h480
