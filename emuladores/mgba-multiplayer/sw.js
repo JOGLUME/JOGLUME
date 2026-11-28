@@ -9,7 +9,7 @@
 // v3-in-progress intermediate — history.md has the story); crash overlay +
 // in-app issue reporting (v6); guest streaming v2 (per-seat JPEG, guest
 // chrome hidden, coalesced audio).
-const CACHE = 'mgba-splitscreen-shell-v12';
+const CACHE = 'mgba-splitscreen-shell-v13';
 const SHELL = [
   './',
   './index.html',
