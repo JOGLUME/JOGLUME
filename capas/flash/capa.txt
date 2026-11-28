@@ -122,9 +122,11 @@ the fancy pants adventure 2: https://www4.minijuegosgratis.com/v3/games/thumbnai
 super mario bros crossover 3: https://www.numuki.com/game/card/super-mario-crossover-3-977.webp
 super mario flash 4: https://www.flashbackarcade.net/logos/super-mario-flash-4.png
 the fancy pants adventure 1: https://www.numuki.com/game/card/the-fancy-pants-adventures-2559.webp
-showdown: https://www.flashbackarcade.net/logos/showdown.png
-super mario flash by povetpu games: https://www.flashbackarcade.net/logos/super-mario-flash-by-povetpu-games.png
-super mario flash by smf creator: https://www.flashbackarcade.net/logos/super-mario-flash-by-smf_creator.png
+showdown: https://upload.wikimedia.org/wikipedia/en/1/11/UltimateShowdown_GroupShot.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original
+super mario flash by povetpu games: https://archive.org/serve/adobeflash-supermarioflash/adobeflash-supermarioflash_screenshot.gif
+super mario flash by smf creator: https://static.wikia.nocookie.net/levelpalace/images/9/96/SMF_title.png/revision/latest?cb=20170707084928
 super mario flash 4: https://www.flashbackarcade.net/logos/super-mario-flash-4.png
-the fancy pants adventure 3: https://cdn.kiz10.com/cdn-cgi/image/quality%3D95%2Cwidth%3D220%2Cheight%3D220%2Cfit%3Dcover%2Cf%3D/upload/thumbnails/728/the-fancy-pants-adventure-3_.webp
-turtle: https://www.flashbackarcade.net/logos/turtle.png
+the fancy pants adventure 3: https://www.speedrun.com/static/game/o6glo9d2/cover.png?v=41f2f64
+turtle: https://i.ytimg.com/vi/mSEdsuvl5SI/maxresdefault.jpg
+
+vex: https://picon.ngfiles.com/609000/flash_609073_card.webp?f1689251481
