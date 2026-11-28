@@ -12,7 +12,7 @@ const normalize = value => String(value || "")
 
 async function getIndex(platform) {
     if (!cache.has(platform)) {
-        cache.set(platform, fetch(`../capas/${platform}/capa.txt`, { cache: "force-cache" })
+        cache.set(platform, fetch(`../capas/${platform}/capa.txt?v=20261128-1`, { cache: "no-cache" })
             .then(response => {
                 if (!response.ok) throw new Error("Lista de capas indisponível");
                 return response.text();
