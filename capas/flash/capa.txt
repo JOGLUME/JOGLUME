@@ -87,3 +87,8 @@ wonderputt: https://gamemedia.armorgames.com/12302/icn_heroimage.png
 zombotron: https://www3.minijuegosgratis.com/v3/games/thumbnails/18451_1.jpg
 learn to fly: https://img.flashlegacy.com/game-icons/JdVqQZdXv9/320x180.webp
 motherload: https://img.flashlegacy.com/game-icons/JdVqQ55qv9/320x180.webp
+age of defense 8: https://www.flashbackarcade.net/logos/age-of-defense-8.png
+animator: https://www.flashbackarcade.net/logos/animator.png
+animator 2: https://www.flashbackarcade.net/logos/animator-2.png
+bloons super monkey: https://www.flashbackarcade.net/logos/bloons-super-monkey.png
+bloons tower defence: https://www.flashbackarcade.net/logos/bloons-tower-defence.png
