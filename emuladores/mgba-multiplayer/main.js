@@ -636,6 +636,24 @@ function setOnlineInviteControls(enabled) {
   if (slot) slot.disabled = !enabled;
 }
 
+const onlineShortenRequests = new Map();
+
+async function shortenOnlineInvite(invite) {
+  if (!invite) return invite;
+  if (onlineShortenRequests.has(invite)) return onlineShortenRequests.get(invite);
+  const request = fetch('/api/multiplayer/short-link', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: invite }),
+  }).then(async (response) => {
+    if (!response.ok) return invite;
+    const data = await response.json();
+    return typeof data.url === 'string' ? data.url : invite;
+  }).catch(() => invite);
+  onlineShortenRequests.set(invite, request);
+  return request;
+}
+
 function updateOnlineInvites(descriptors) {
   currentOnlineInvites = {};
   for (const invite of descriptors || []) {
@@ -657,6 +675,18 @@ function updateOnlineInvites(descriptors) {
   currentOnlineInvite = currentOnlineInvites[currentOnlineSlot] || null;
   setOnlineInviteControls(slots.length > 0);
   if (currentOnlineInvite) renderOnlineQr(currentOnlineInvite);
+  for (const [player, original] of Object.entries(currentOnlineInvites)) {
+    shortenOnlineInvite(original).then((shortUrl) => {
+      if (currentOnlineInvites[player] !== original) return;
+      currentOnlineInvites[player] = shortUrl;
+      if (Number(player) === currentOnlineSlot) {
+        currentOnlineInvite = shortUrl;
+        renderOnlineQr(shortUrl);
+      }
+      const button = document.getElementById('online-copy-invite');
+      if (button && Number(player) === currentOnlineSlot) button.dataset.invite = shortUrl;
+    });
+  }
 }
 
 function selectOnlineSlot(player) {
@@ -753,22 +783,23 @@ async function startOnlineHost(padOnly) {
   }
   const invite = await window.mgbaOnline.startHost(padOnly);
   if (!invite) return;
+  const shortInvite = await shortenOnlineInvite(invite);
   applyViewMode();
   // The online layer publishes the complete per-slot set through its callback;
   // this fallback keeps P2 usable if an older online.js is cached.
-  if (!currentOnlineInvites[1]) currentOnlineInvites[1] = invite;
-  currentOnlineInvite = currentOnlineInvites[currentOnlineSlot] || invite;
+  if (!currentOnlineInvites[1] || currentOnlineInvites[1] === invite) currentOnlineInvites[1] = shortInvite;
+  currentOnlineInvite = currentOnlineInvites[currentOnlineSlot] || shortInvite;
   setOnlineInviteControls(Object.keys(currentOnlineInvites).length > 0);
   const button = document.getElementById('online-copy-invite');
   if (button) button.dataset.invite = currentOnlineInvite;
   renderOnlineQr(currentOnlineInvite);
   try {
-    await navigator.clipboard.writeText(invite);
-    setOnlineStatus('Host ready — invite copied to the clipboard.');
+    await navigator.clipboard.writeText(shortInvite);
+    setOnlineStatus('Host ready — compact invite copied to the clipboard.');
   } catch (_) {
     setOnlineStatus('Host ready — use Copy Invite URL or Show QR Code.');
   }
-  openOnlineQr(invite);
+  openOnlineQr(shortInvite);
 }
 
 async function copyOnlineInvite() {
