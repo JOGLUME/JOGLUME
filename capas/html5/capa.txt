@@ -119,7 +119,7 @@ fireboy and watergirl 4: https://imgs2.dab3games.com/fireboy-watergirl-kiss-new.
 fireboy and watergirl: https://tcf.admeen.org/game/13000/12674/80x80/fireboy-and-watergirl-1-forest-temple.avif
 flappy bird: https://imgs2.dab3games.com/flappy-birds-game.jpg
 fleeing the complex: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4e0cead7fe859cc9ce2a80ea46dd16c8c9be25f574ed2d0b82f27cb911d81b36/fleeing-the-complex-logo.png
-fnaf 2: https://imgs2.dab3games.com/fnaf-2-game7.png
+fnaf 2: https://store-images.s-microsoft.com/image/apps.18293.13578174030071833.ced2a7cf-09b3-4d12-8621-229829d1aa41.eb904133-f4a5-44f7-8298-20d85e074878
 football bros: https://www3.minijuegosgratis.com/v3/games/thumbnails/252286_1.jpg
 football legends: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c6e0f5e01cd4cbd95ec12dd54c881a89/football-legends-logo.png
 fragger: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
@@ -410,9 +410,10 @@ fancy pants adventure: https://images.sftcdn.net/images/t_app-cover-l%2Cf_auto/p
 flood runner 2: https://gamegfx.spielaffe.de/images/game/386/386101/41064_the-flood-runner-2.png
 flood runner 3: https://dinosaur-game.io/data/image/game/flood-runner-3.png
 flood runner 4: https://dinosaurgames.gg/data/image/game/flood-runner-4/flood-runner-4.png
-fnaf: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/38.png
-fnaf 3: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/40.png
-fnaf 4: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/41.png
+fnaf: https://m.media-amazon.com/images/I/81+P6YZOiBL.png
+fnaf 3: https://play-lh.googleusercontent.com/eViOi0sPsrubDYe3NCyfUzfM7z1M7gmf-8sMl7tgyPrZveteUqy_eVQoToS_eh2SvueIAvowyWBFTQaL_jQlhBo=s0-br30
+fnaf 4: https://image.api.playstation.com/vulcan/img/cfn/11307lJXV6jMrabrKwzNFK94riCQC90Ogs2z0X1LWyX9oDA0W1zmbIw3V-eLTiw-q-kW_7MfwoEOQH-ZEVPPuRX1gDM0TYhw.png
 funny battle: https://cdn2.y8.com/cloudimage/383387/file/w380h285_webp-28b6b94b740441d2b1197c5b16f87a12.webp
 funny battle 2: https://cdn2.y8.com/cloudimage/12151/file/w380h285_webp-ffdf34581ece372d6dd0ea82f06ac505.webp
 google baseball: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/257.png
+fnaf sister location: https://static.wikia.nocookie.net/fnaf-sister-location/images/c/c4/SLIcon.jpg/revision/latest?cb=20160801195954
