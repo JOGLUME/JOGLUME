@@ -1,0 +1,45 @@
+name: Host game covers in Joglume
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "capas/host_covers.py"
+      - ".github/workflows/host-covers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: joglume-host-covers
+  cancel-in-progress: false
+
+jobs:
+  host-covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout Joglume
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install downloader dependency
+        run: python -m pip install requests
+      - name: Download and localize cover images
+        run: python capas/host_covers.py
+      - name: Commit hosted images and updated cover lists
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add capas/arquivos capas/*/capa.txt capas/relatorio-hosting.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Host game cover images in Joglume"
+            git push origin main
+          else
+            echo "No cover changes to commit."
+          fi
