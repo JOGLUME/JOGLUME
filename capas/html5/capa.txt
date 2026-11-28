@@ -367,3 +367,5 @@ zombotron: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 zrist: https://imgs2.dab3games.com/zrist2913.png
 12 mini battles: https://cdn.jogos360.com.br/12/mi/12-minibattles-d.jpg?aspect_ratio=1%3A1&height=200&width=200
 google dino: https://cdn.jogos360.com.br/di/no/dino-chrome-d.jpg?aspect_ratio=1%3A1&height=200&width=200
+
+snail bob 4: https://tcf.admeen.org/game/13000/12999/200x123/snail-bob-4.avif
