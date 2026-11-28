@@ -1,0 +1,7 @@
+OTIMIZAÇÃO DE CAPAS — JOGLUME
+Capas locais mantidas: HTML5 e Flash
+Capas GBA, SNES e demais sistemas: links externos restaurados; cópias locais removidas.
+Arquivos convertidos/otimizados: 495
+Tamanho antes (Flash + HTML5): 48.15 MB
+Tamanho depois (Flash + HTML5): 8.30 MB
+Economia: 39.85 MB

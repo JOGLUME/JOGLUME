@@ -1,51 +1,51 @@
 # Capas verificadas
 achievement unlocked: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-achievement unlocked 2: /capas/arquivos/flash/achievement-unlocked-2-dddba74efa.png
-age of war: /capas/arquivos/flash/age-of-war-a2ae510e59.jpg
+achievement unlocked 2: /capas/arquivos/flash/achievement-unlocked-2-dddba74efa.webp
+age of war: /capas/arquivos/flash/age-of-war-a2ae510e59.webp
 alien hominid: /capas/arquivos/flash/alien-hominid-bd84dd9ad0.webp
 bloons: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 boxhead the zombie wars: /capas/arquivos/flash/boxhead-the-zombie-wars-302b589d09.jpg
-build the bridge: /capas/arquivos/flash/build-the-bridge-861cbab5da.jpg
-commando: /capas/arquivos/flash/commando-f4d305ddd6.jpg
-crush the castle: /capas/arquivos/flash/crush-the-castle-5cbf2e240f.jpg
-crush the castle 2: /capas/arquivos/flash/crush-the-castle-2-1fe985815a.png
-crush the castle players pack: /capas/arquivos/flash/crush-the-castle-players-pack-69d834e844.jpg
+build the bridge: /capas/arquivos/flash/build-the-bridge-861cbab5da.webp
+commando: /capas/arquivos/flash/commando-f4d305ddd6.webp
+crush the castle: /capas/arquivos/flash/crush-the-castle-5cbf2e240f.webp
+crush the castle 2: /capas/arquivos/flash/crush-the-castle-2-1fe985815a.webp
+crush the castle players pack: /capas/arquivos/flash/crush-the-castle-players-pack-69d834e844.webp
 cursed treasure: /capas/arquivos/flash/cursed-treasure-d97920d48c.webp
-dad n me: /capas/arquivos/flash/dad-n-me-996f0bb25f.jpg
-demolition city 2: /capas/arquivos/flash/demolition-city-2-9ecc9d4f6e.jpg
-dino run: /capas/arquivos/flash/dino-run-bab61860d5.jpg
-dont escape 3: /capas/arquivos/flash/dont-escape-3-21b2346f67.jpg
+dad n me: /capas/arquivos/flash/dad-n-me-996f0bb25f.webp
+demolition city 2: /capas/arquivos/flash/demolition-city-2-9ecc9d4f6e.webp
+dino run: /capas/arquivos/flash/dino-run-bab61860d5.webp
+dont escape 3: /capas/arquivos/flash/dont-escape-3-21b2346f67.webp
 duck life 4: /capas/arquivos/flash/duck-life-4-59fcdbae3b.webp
-electricman 2: /capas/arquivos/flash/electricman-2-205760d748.jpg
-empires of arkeia: /capas/arquivos/flash/empires-of-arkeia-da067c5c31.jpg
+electricman 2: /capas/arquivos/flash/electricman-2-205760d748.webp
+empires of arkeia: /capas/arquivos/flash/empires-of-arkeia-da067c5c31.webp
 epic battle fantasy: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-extreme pamplona: /capas/arquivos/flash/extreme-pamplona-5fc372b455.jpg
-factory balls: /capas/arquivos/flash/factory-balls-a298f4affb.jpg
+extreme pamplona: /capas/arquivos/flash/extreme-pamplona-5fc372b455.webp
+factory balls: /capas/arquivos/flash/factory-balls-a298f4affb.webp
 flash sonic: /capas/arquivos/flash/flash-sonic-784b290dac.webp
 fnaf sister location: /capas/arquivos/flash/fnaf-sister-location-8bf393ca2b.webp
 gotham city rush: /capas/arquivos/flash/gotham-city-rush-5217b56799.webp
-gravity duck: /capas/arquivos/flash/gravity-duck-d1a0ca309f.jpg
+gravity duck: /capas/arquivos/flash/gravity-duck-d1a0ca309f.webp
 hobo: /capas/arquivos/flash/hobo-27bfaa9124.webp
 jelly go: /capas/arquivos/flash/jelly-go-621d9a6c67.webp
 johnny upgrade: /capas/arquivos/flash/johnny-upgrade-8246363d08.webp
 learn to fly 3: /capas/arquivos/flash/learn-to-fly-3-4760e88b44.webp
 line rider: /capas/arquivos/flash/line-rider-cc1625b087.webp
-noitcelfer: /capas/arquivos/flash/noitcelfer-6ee9bedb8b.png
-papa louie when pizzas attack: /capas/arquivos/flash/papa-louie-when-pizzas-attack-2a37e4041e.jpg
-papas pizzeria: /capas/arquivos/flash/papas-pizzeria-3b64ee3e67.jpg
+noitcelfer: /capas/arquivos/flash/noitcelfer-6ee9bedb8b.webp
+papa louie when pizzas attack: /capas/arquivos/flash/papa-louie-when-pizzas-attack-2a37e4041e.webp
+papas pizzeria: /capas/arquivos/flash/papas-pizzeria-3b64ee3e67.webp
 penguin diner: /capas/arquivos/flash/penguin-diner-7a0d9ee212.webp
 penguin diner 2: /capas/arquivos/flash/penguin-diner-2-80e9fa847a.webp
-pipe riders: /capas/arquivos/flash/pipe-riders-407d533185.jpg
-pocket fighter nova: /capas/arquivos/flash/pocket-fighter-nova-0eefe8ce36.jpg
-qwop: /capas/arquivos/flash/qwop-758d707057.jpg
-raze: /capas/arquivos/flash/raze-0ac3e2ccd6.png
+pipe riders: /capas/arquivos/flash/pipe-riders-407d533185.webp
+pocket fighter nova: /capas/arquivos/flash/pocket-fighter-nova-0eefe8ce36.webp
+qwop: /capas/arquivos/flash/qwop-758d707057.webp
+raze: /capas/arquivos/flash/raze-0ac3e2ccd6.webp
 riddle school: /capas/arquivos/flash/riddle-school-89ad825ccc.webp
 riddle school 2: /capas/arquivos/flash/riddle-school-2-368d441041.webp
-riddle school 3: /capas/arquivos/flash/riddle-school-3-71bd0ba806.jpg
+riddle school 3: /capas/arquivos/flash/riddle-school-3-71bd0ba806.webp
 riddle school 4: /capas/arquivos/flash/riddle-school-4-6a5b627670.webp
-riddle school 5: /capas/arquivos/flash/riddle-school-5-52efa8c01c.jpg
+riddle school 5: /capas/arquivos/flash/riddle-school-5-52efa8c01c.webp
 riddle transfer: /capas/arquivos/flash/riddle-transfer-8444d9da16.webp
-riddle transfer 2: /capas/arquivos/flash/riddle-transfer-2-f00754f08b.jpg
+riddle transfer 2: /capas/arquivos/flash/riddle-transfer-2-f00754f08b.webp
 rollercoaster creator: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 scrap metal heroes: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 shift: /capas/arquivos/flash/shift-aaa48f6700.webp
@@ -53,80 +53,80 @@ shift 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 shift 3: /capas/arquivos/flash/shift-3-2edaa8c4be.webp
 shopping cart hero: /capas/arquivos/flash/shopping-cart-hero-daaab21338.webp
 shopping cart hero 3: /capas/arquivos/flash/shopping-cart-hero-3-2a146e420d.webp
-snail bob: /capas/arquivos/flash/snail-bob-6e3392acd5.jpg
-sonny: /capas/arquivos/flash/sonny-0662af9671.jpg
-steambirds: /capas/arquivos/flash/steambirds-1714941e6a.jpg
-storm the house: /capas/arquivos/flash/storm-the-house-e9dbdec307.jpg
+snail bob: /capas/arquivos/flash/snail-bob-6e3392acd5.webp
+sonny: /capas/arquivos/flash/sonny-0662af9671.webp
+steambirds: /capas/arquivos/flash/steambirds-1714941e6a.webp
+storm the house: /capas/arquivos/flash/storm-the-house-e9dbdec307.webp
 storm the house 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 strike force heroes: /capas/arquivos/flash/strike-force-heroes-50ff0a38b2.webp
-strikeforce kitty: /capas/arquivos/flash/strikeforce-kitty-3d1cf1f348.jpg
-strikeforce kitty 2: /capas/arquivos/flash/strikeforce-kitty-2-0742df2bfd.jpg
-strikeforce kitty last stand: /capas/arquivos/flash/strikeforce-kitty-last-stand-196989909f.png
+strikeforce kitty: /capas/arquivos/flash/strikeforce-kitty-3d1cf1f348.webp
+strikeforce kitty 2: /capas/arquivos/flash/strikeforce-kitty-2-0742df2bfd.webp
+strikeforce kitty last stand: /capas/arquivos/flash/strikeforce-kitty-last-stand-196989909f.webp
 sugar sugar: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-sugar sugar 2: /capas/arquivos/flash/sugar-sugar-2-40fbc9e87a.jpg
-sugar sugar 3: /capas/arquivos/flash/sugar-sugar-3-e5136c0955.png
+sugar sugar 2: /capas/arquivos/flash/sugar-sugar-2-40fbc9e87a.webp
+sugar sugar 3: /capas/arquivos/flash/sugar-sugar-3-e5136c0955.webp
 summon the hero: /capas/arquivos/flash/summon-the-hero-a475dd29ef.webp
 super mario 63: /capas/arquivos/flash/super-mario-63-6f52995eee.webp
 super mario flash 2: /capas/arquivos/flash/super-mario-flash-2-9bfbcb23c3.webp
-the impossible quiz: /capas/arquivos/flash/the-impossible-quiz-26fee50bd9.png
-the impossible quiz 2: /capas/arquivos/flash/the-impossible-quiz-2-64afd3fee8.jpg
+the impossible quiz: /capas/arquivos/flash/the-impossible-quiz-26fee50bd9.webp
+the impossible quiz 2: /capas/arquivos/flash/the-impossible-quiz-2-64afd3fee8.webp
 the last stand: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 the world's hardest game: /capas/arquivos/flash/the-world-s-hardest-game-cfa19a12af.webp
 the world's hardest game 2: /capas/arquivos/flash/the-world-s-hardest-game-2-21ce83720b.webp
 thing thing: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-thing thing 2: /capas/arquivos/flash/thing-thing-2-a1c7445b94.jpg
-thing thing arena: /capas/arquivos/flash/thing-thing-arena-ca79f6d05a.jpg
-Toxic: /capas/arquivos/flash/toxic-fd14e0a645.jpg
-toxic 2: /capas/arquivos/flash/toxic-2-c0bfa6d478.jpg
-truck loader: /capas/arquivos/flash/truck-loader-89255df108.png
-truck loader 4: /capas/arquivos/flash/truck-loader-4-0c7fd9a4f3.png
+thing thing 2: /capas/arquivos/flash/thing-thing-2-a1c7445b94.webp
+thing thing arena: /capas/arquivos/flash/thing-thing-arena-ca79f6d05a.webp
+Toxic: /capas/arquivos/flash/toxic-fd14e0a645.webp
+toxic 2: /capas/arquivos/flash/toxic-2-c0bfa6d478.webp
+truck loader: /capas/arquivos/flash/truck-loader-89255df108.webp
+truck loader 4: /capas/arquivos/flash/truck-loader-4-0c7fd9a4f3.webp
 truck loader 5: /capas/arquivos/flash/truck-loader-5-b32887c261.webp
-wake up the box 4: /capas/arquivos/flash/wake-up-the-box-4-6ed115a14e.png
+wake up the box 4: /capas/arquivos/flash/wake-up-the-box-4-6ed115a14e.webp
 warfare 1917: /capas/arquivos/flash/warfare-1917-d46bfb94c1.webp
-wonderputt: /capas/arquivos/flash/wonderputt-e701ef2a56.png
-zombotron: /capas/arquivos/flash/zombotron-06470af1ed.jpg
+wonderputt: /capas/arquivos/flash/wonderputt-e701ef2a56.webp
+zombotron: /capas/arquivos/flash/zombotron-06470af1ed.webp
 learn to fly: /capas/arquivos/flash/learn-to-fly-26de499d4b.webp
 motherload: /capas/arquivos/flash/motherload-4e5f01a5f7.webp
-age of defense 8: /capas/arquivos/flash/age-of-defense-8-4efaeaf07e.png
-animator: /capas/arquivos/flash/animator-a8c0d8a256.png
-animator 2: /capas/arquivos/flash/animator-2-c6908563e7.png
-bloons super monkey: /capas/arquivos/flash/bloons-super-monkey-272ebabbb0.png
-bloons tower defence: /capas/arquivos/flash/bloons-tower-defence-0229c64a97.png
+age of defense 8: /capas/arquivos/flash/age-of-defense-8-4efaeaf07e.webp
+animator: /capas/arquivos/flash/animator-a8c0d8a256.webp
+animator 2: /capas/arquivos/flash/animator-2-c6908563e7.webp
+bloons super monkey: /capas/arquivos/flash/bloons-super-monkey-272ebabbb0.webp
+bloons tower defence: /capas/arquivos/flash/bloons-tower-defence-0229c64a97.webp
 bloons tower defence 2: /capas/arquivos/flash/bloons-tower-defence-2-a87d241ead.webp
 bloons tower defence 3: /capas/arquivos/flash/bloons-tower-defence-3-577805c0bd.webp
-bloons tower defence 4: /capas/arquivos/flash/bloons-tower-defence-4-565889099d.jpg
+bloons tower defence 4: /capas/arquivos/flash/bloons-tower-defence-4-565889099d.webp
 bloons tower defence 5: /capas/arquivos/flash/bloons-tower-defence-5-e3d33bfc7c.webp
 boxhead 2play rooms: /capas/arquivos/flash/boxhead-2play-rooms-779a4aed26.webp
-desktop tower defense: /capas/arquivos/flash/desktop-tower-defense-c8d1f827ec.png
-dont shoot the puppy: /capas/arquivos/flash/dont-shoot-the-puppy-5c97ecfbc1.gif
-elephant quest: /capas/arquivos/flash/elephant-quest-c8b58f9763.jpg
-fish tales 2: /capas/arquivos/flash/fish-tales-2-4e043a3137.png
-fish tales deluxe edition: /capas/arquivos/flash/fish-tales-deluxe-edition-addbdbf7a0.png
-henry stickmin breaking the bank: /capas/arquivos/flash/henry-stickmin-breaking-the-bank-a882796b80.png
-henry stickmin escaping the prison: /capas/arquivos/flash/henry-stickmin-escaping-the-prison-9b33aa8180.png
-henry stickmin stealing the diamond: /capas/arquivos/flash/henry-stickmin-stealing-the-diamond-edb2cbdf78.png
+desktop tower defense: /capas/arquivos/flash/desktop-tower-defense-c8d1f827ec.webp
+dont shoot the puppy: /capas/arquivos/flash/dont-shoot-the-puppy-5c97ecfbc1.webp
+elephant quest: /capas/arquivos/flash/elephant-quest-c8b58f9763.webp
+fish tales 2: /capas/arquivos/flash/fish-tales-2-4e043a3137.webp
+fish tales deluxe edition: /capas/arquivos/flash/fish-tales-deluxe-edition-addbdbf7a0.webp
+henry stickmin breaking the bank: /capas/arquivos/flash/henry-stickmin-breaking-the-bank-a882796b80.webp
+henry stickmin escaping the prison: /capas/arquivos/flash/henry-stickmin-escaping-the-prison-9b33aa8180.webp
+henry stickmin stealing the diamond: /capas/arquivos/flash/henry-stickmin-stealing-the-diamond-edb2cbdf78.webp
 hobo 2: /capas/arquivos/flash/hobo-2-786e300601.webp
 hobo 3: https://img.pog.com/cloud/y8-thumbs/18830/big.gif
-interactive buddy: /capas/arquivos/flash/interactive-buddy-1798d10a85.png
-learn 2 fly: /capas/arquivos/flash/learn-2-fly-9e006398f7.jpg
-mad arrow: /capas/arquivos/flash/mad-arrow-cc8daa265b.jpg
+interactive buddy: /capas/arquivos/flash/interactive-buddy-1798d10a85.webp
+learn 2 fly: /capas/arquivos/flash/learn-2-fly-9e006398f7.webp
+mad arrow: /capas/arquivos/flash/mad-arrow-cc8daa265b.webp
 madness interactive: /capas/arquivos/flash/madness-interactive-3a129fb913.webp
-nanaca crash: /capas/arquivos/flash/nanaca-crash-64aaf932c2.jpg
-pandemic 2: /capas/arquivos/flash/pandemic-2-19afc66b89.jpg
+nanaca crash: /capas/arquivos/flash/nanaca-crash-64aaf932c2.webp
+pandemic 2: /capas/arquivos/flash/pandemic-2-19afc66b89.webp
 pc breakdown: /capas/arquivos/flash/pc-breakdown-2cec6e438d.avif
-portal flash: /capas/arquivos/flash/portal-flash-b857896ac3.jpg
-snake: /capas/arquivos/flash/snake-7047da9fec.jpg
-stick rpg: /capas/arquivos/flash/stick-rpg-8dbde21337.jpg
+portal flash: /capas/arquivos/flash/portal-flash-b857896ac3.webp
+snake: /capas/arquivos/flash/snake-7047da9fec.webp
+stick rpg: /capas/arquivos/flash/stick-rpg-8dbde21337.webp
 super mario bros crossover 3: /capas/arquivos/flash/super-mario-bros-crossover-3-50294cc75d.webp
-the fancy pants adventure 2: /capas/arquivos/flash/the-fancy-pants-adventure-2-0ce1a84aaa.jpg
+the fancy pants adventure 2: /capas/arquivos/flash/the-fancy-pants-adventure-2-0ce1a84aaa.webp
 super mario bros crossover 3: /capas/arquivos/flash/super-mario-bros-crossover-3-07af456461.webp
-super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.png
+super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.webp
 the fancy pants adventure 1: /capas/arquivos/flash/the-fancy-pants-adventure-1-527a80206d.webp
-showdown: /capas/arquivos/flash/showdown-e5a6e02808.png
-super mario flash by povetpu games: /capas/arquivos/flash/super-mario-flash-by-povetpu-games-1a9343f8b8.gif
+showdown: /capas/arquivos/flash/showdown-e5a6e02808.webp
+super mario flash by povetpu games: /capas/arquivos/flash/super-mario-flash-by-povetpu-games-1a9343f8b8.webp
 super mario flash by smf creator: /capas/arquivos/flash/super-mario-flash-by-smf-creator-6385da9f8b.webp
-super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.png
+super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.webp
 the fancy pants adventure 3: /capas/arquivos/flash/the-fancy-pants-adventure-3-92285d3d8c.webp
-turtle: /capas/arquivos/flash/turtle-61af86bdc8.jpg
+turtle: /capas/arquivos/flash/turtle-61af86bdc8.webp
 
 vex: /capas/arquivos/flash/vex-1723f1f785.webp
