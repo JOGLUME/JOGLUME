@@ -1,15 +1,12 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 66 jogos
+# Total: 63 jogos
 
 Flash | showdown
-Flash | stick rpg
-Flash | super mario bros crossover 3
 Flash | super mario flash 4
 Flash | super mario flash by povetpu games
 Flash | super mario flash by smf creator
 Flash | the fancy pants adventure 1
-Flash | the fancy pants adventure 2
 Flash | the fancy pants adventure 3
 Flash | turtle
 Flash | vex
