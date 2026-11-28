@@ -1,8 +1,7 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 54 jogos
+# Total: 53 jogos
 
-Flash | vex
 HTML5 | 8 ball classic
 HTML5 | agar io lite
 HTML5 | bad parenting
