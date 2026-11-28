@@ -84,6 +84,7 @@
   const FRAME_MAGIC = 0x46524131; // 'FRA1'
   const FRAME_HEADER = 16;
   const VIDEO_CHANNEL_LABEL = 'mgs-video';
+  const AUDIO_CHANNEL_LABEL = 'mgs-audio';
   // Quality ladder. The encoder prefers WebP — at a similar byte size it
   // keeps pixel-art edges far sharper than JPEG, whose 4:2:0 chroma
   // subsampling smears GBA-style flat-color edges every 2px. Browsers that
@@ -366,6 +367,15 @@
       hostVideoIce(conn, message.data);
       return;
     }
+    if (message.type === 'chat' && Number.isInteger(conn.__player)) {
+      const text = String(message.text || '').trim().slice(0, 500);
+      if (text) {
+        const packet = { type: 'chat', player: conn.__player, text, time: Date.now() };
+        state.callbacks.chat?.(packet);
+        for (const target of state.connections) send(target, packet);
+      }
+      return;
+    }
     if (message.type === 'input' && Number.isInteger(conn.__player)) {
       if (Number.isInteger(message.keys) && state.callbacks.input) {
         state.callbacks.input(conn.__player, message.keys >>> 0);
@@ -438,7 +448,14 @@
       if (conn.__video) return;
       const pc = new RTCPeerConnection({ iceServers: VIDEO_ICE });
       const dc = pc.createDataChannel(VIDEO_CHANNEL_LABEL, { ordered: false, maxRetransmits: 0 });
+      const audio = pc.createDataChannel(AUDIO_CHANNEL_LABEL, { ordered: true });
       dc.binaryType = 'arraybuffer';
+      audio.binaryType = 'arraybuffer';
+      audio.bufferedAmountLowThreshold = 32768;
+      conn.__audio = audio;
+      conn.__audioReady = false;
+      audio.onopen = () => { conn.__audioReady = true; };
+      audio.onclose = () => { conn.__audioReady = false; };
       conn.__videoPc = pc;
       conn.__video = dc;
       conn.__videoIcePending = [];
@@ -527,6 +544,8 @@
         ? new Uint8Array(message.data)
         : new Uint8Array(message.data.buffer || message.data);
       decodeGuestVideoLegacy(bytes, Number(message.seq));
+    } else if (message.type === 'chat') {
+      state.callbacks.chat?.({ type: 'chat', player: Number(message.player) || 0, text: String(message.text || '').slice(0, 500), time: Number(message.time) || Date.now() });
     } else if (message.type === 'audio' && message.data) {
       // Tagged audio chunk (u32 LE rate + interleaved stereo s16), same format
       // the desktop WebSocket streams. Guests play it through the same
@@ -558,6 +577,7 @@
       guestVideoPc = pc;
       pc.ondatachannel = (event) => {
         if (event.channel && event.channel.label === VIDEO_CHANNEL_LABEL) guestVideoChannel(event.channel);
+        if (event.channel && event.channel.label === AUDIO_CHANNEL_LABEL) guestAudioChannel(event.channel);
       };
       pc.onicecandidate = (event) => {
         if (event.candidate) send(state.host, { type: 'video-ice', data: JSON.stringify(event.candidate) });
@@ -625,6 +645,17 @@
       } else if (ArrayBuffer.isView(data)) {
         guestVideoMessage(new Uint8Array(data.buffer, data.byteOffset, data.byteLength));
       }
+    };
+  }
+
+  function guestAudioChannel(channel) {
+    channel.binaryType = 'arraybuffer';
+    channel.onmessage = (event) => {
+      const data = event.data;
+      const bytes = data instanceof ArrayBuffer
+        ? new Uint8Array(data)
+        : ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : null;
+      if (bytes && bytes.byteLength > 4) state.callbacks.audio?.(bytes);
     };
   }
 
@@ -835,6 +866,22 @@
     }
   }
 
+  function sendChat(text) {
+    const clean = String(text || '').trim().slice(0, 500);
+    if (!clean || state.role === 'idle') return false;
+    if (state.role === 'guest') {
+      send(state.host, { type: 'chat', text: clean });
+      return true;
+    }
+    if (state.role === 'host') {
+      const packet = { type: 'chat', player: 0, text: clean, time: Date.now() };
+      state.callbacks.chat?.(packet);
+      for (const conn of state.connections) send(conn, packet);
+      return true;
+    }
+    return false;
+  }
+
   function sendInput(player, keys) {
     if (state.role !== 'guest') return false;
     send(state.host, { type: 'input', player, keys: keys >>> 0, t: performance.now() });
@@ -885,8 +932,12 @@
     for (const c of state.audioPending) { merged.set(c, off); off += c.length; }
     state.audioPending = [];
     for (const conn of state.connections) {
-      if (conn.__padOnly) continue; // controller-only guests hear nothing
-      send(conn, { type: 'audio', data: merged.buffer });
+      if (conn.__padOnly) continue;
+      if (conn.__audio && conn.__audioReady && conn.__audio.readyState === 'open') {
+        if (conn.__audio.bufferedAmount <= 98304) conn.__audio.send(merged.buffer.slice(0));
+      } else {
+        send(conn, { type: 'audio', data: merged.buffer });
+      }
     }
     queueMicrotask(() => { state.audioBusy = false; });
   }
@@ -900,6 +951,7 @@
     init,
     startHost,
     sendInput,
+    sendChat,
     broadcastFrame,
     broadcastAudio,
     isGuest: () => state.role === 'guest',
