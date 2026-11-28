@@ -3545,11 +3545,56 @@ window.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  const chatToggle = document.getElementById('online-chat-toggle');
+  const chatPanel = document.getElementById('online-chat');
+  const chatMessages = document.getElementById('online-chat-messages');
+  const chatForm = document.getElementById('online-chat-form');
+  const chatInput = document.getElementById('online-chat-input');
+
+  function showOnlineChat() {
+    if (chatToggle) chatToggle.hidden = false;
+  }
+
+  function addOnlineChatMessage(packet) {
+    if (!chatMessages || !packet || !String(packet.text || '').trim()) return;
+    const empty = chatMessages.querySelector('.online-chat-empty');
+    if (empty) empty.remove();
+    const mine = window.mgbaOnline?.isHost?.()
+      ? Number(packet.player) === 0
+      : window.mgbaOnline?.isGuest?.() && Number(packet.player) === Number(window.mgbaOnline?.assignedPlayer?.());
+    const item = document.createElement('div');
+    item.className = 'online-chat-message' + (mine ? ' mine' : '');
+    const sender = document.createElement('strong');
+    sender.textContent = Number(packet.player) === 0 ? 'Jogador 1' : 'Jogador ' + (Number(packet.player) + 1);
+    const message = document.createElement('span');
+    message.textContent = String(packet.text).slice(0, 500);
+    item.append(sender, message);
+    chatMessages.appendChild(item);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  if (chatToggle && chatPanel) {
+    chatToggle.addEventListener('click', () => {
+      chatPanel.hidden = !chatPanel.hidden;
+      if (!chatPanel.hidden) chatInput?.focus();
+    });
+    document.getElementById('online-chat-close')?.addEventListener('click', () => { chatPanel.hidden = true; });
+  }
+  chatForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = chatInput?.value.trim();
+    if (!value || !window.mgbaOnline?.sendChat?.(value)) return;
+    chatInput.value = '';
+    chatInput.focus();
+  });
+
   if (window.mgbaOnline) {
     window.mgbaOnline.init({
       status: (text) => { setOnlineStatus(text); setStatus(text); },
       frame: onFrame,
       audio: onAudio, // guests play the host's streamed mix (tagged rate + s16)
+      chat: addOnlineChatMessage,
+      chatReady: showOnlineChat,
       input: (player, keys) => setKeys(player + 1, keys),
       guestSeat: (seat) => { if (window.mgbaTouch) window.mgbaTouch.setGuest(seat); },
       // Controller-only guest (?pad=1 invite): the phone is a gamepad. Force
