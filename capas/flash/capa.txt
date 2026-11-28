@@ -85,3 +85,5 @@ wake up the box 4: https://gamemedia.armorgames.com/13331/icn_heroimage.png
 warfare 1917: https://www2.minijuegosgratis.com/v3/games/thumbnails/11159_1.jpg
 wonderputt: https://gamemedia.armorgames.com/12302/icn_heroimage.png
 zombotron: https://www3.minijuegosgratis.com/v3/games/thumbnails/18451_1.jpg
+learn to fly: https://img.flashlegacy.com/game-icons/JdVqQZdXv9/320x180.webp
+motherload: https://img.flashlegacy.com/game-icons/JdVqQ55qv9/320x180.webp
