@@ -1,10 +1,10 @@
-name: Host game covers in Joglume
+name: Optimize and host Joglume covers
 
 on:
   push:
     branches: [main]
     paths:
-      - "capas/host_covers.py"
+      - "capas/optimize_covers.py"
       - ".github/workflows/host-covers.yml"
   workflow_dispatch:
 
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  host-covers:
+  optimize-covers:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -24,21 +24,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install downloader dependency
-        run: python -m pip install requests
-      - name: Download and localize cover images
-        run: python capas/host_covers.py
-      - name: Commit hosted images and updated cover lists
+      - name: Install image optimizer
+        run: python -m pip install pillow
+      - name: Restore external systems and optimize local covers
+        run: python capas/optimize_covers.py
+      - name: Commit optimized covers and lists
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add capas/arquivos capas/*/capa.txt capas/relatorio-hosting.txt
+          git add -A capas/arquivos capas/*/capa.txt capas/relatorio-otimizacao.txt
           if ! git diff --cached --quiet; then
-            git commit -m "Host game cover images in Joglume"
+            git commit -m "Keep only optimized Flash and HTML5 covers locally"
             git push origin main
           else
             echo "No cover changes to commit."
