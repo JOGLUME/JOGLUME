@@ -140,8 +140,9 @@ function renderSavedGbaLibrary() {
         gameBox._games = [];
         return;
     }
-    gameBox.innerHTML = games.map((game, index) => `<article class="rom-item"><div><strong title="${escapeHTML(game.name)}">${escapeHTML(game.name)}</strong><small>${escapeHTML(game.source || "Fonte GBA")} · ${escapeHTML(game.path || "")}</small></div><button type="button" data-saved-gba="${index}">Jogar</button></article>`).join("");
+    gameBox.innerHTML = games.map((game, index) => `<article class="rom-item emulator-rom-card"><div class="emulator-rom-cover" data-cover-index="${index}"><span class="emulator-cover-placeholder">CAPA</span></div><div class="emulator-rom-info"><strong title="${escapeHTML(game.name)}">${escapeHTML(game.name)}</strong><small>${escapeHTML(game.source || "Fonte GBA")} · ${escapeHTML(game.path || "")}</small></div><button type="button" data-saved-gba="${index}">Jogar</button></article>`).join("");
     gameBox._games = games;
+    window.JoglumeEmulatorCovers?.hydrate(gameBox, games, "gba");
 }
 async function refreshSavedGbaSources(force = false) {
     const sources = getSavedGbaSources();
