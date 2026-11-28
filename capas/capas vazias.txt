@@ -1,6 +1,6 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 100 jogos
+# Total: 96 jogos
 
 Flash | age of defense 8
 Flash | animator
@@ -47,16 +47,13 @@ HTML5 | 9007199254740992
 HTML5 | agar io lite
 HTML5 | ages of conflict
 HTML5 | bad parenting
-HTML5 | bad piggies
 HTML5 | bad time simulator
 HTML5 | baseball bros
 HTML5 | basket bros
 HTML5 | big neon tower tiny square
 HTML5 | bit planes
-HTML5 | bitlife
 HTML5 | bow masters
 HTML5 | boxel rebound
-HTML5 | candy crush
 HTML5 | car drawing
 HTML5 | car king arena
 HTML5 | chess
@@ -83,7 +80,6 @@ HTML5 | granny 2
 HTML5 | ice dodo
 HTML5 | idle dice
 HTML5 | kittytoy
-HTML5 | melon playground
 HTML5 | noob miner
 HTML5 | openTTD
 HTML5 | ovo 2
@@ -102,5 +98,6 @@ HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
+
 
 
