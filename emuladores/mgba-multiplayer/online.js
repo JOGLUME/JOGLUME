@@ -345,6 +345,7 @@
       state.connections.push(conn);
       publishInvites();
       state.callbacks.inviteUsed?.(player);
+      state.callbacks.chatReady?.(true);
       send(conn, {
         type: 'welcome',
         session: state.session,
@@ -515,6 +516,7 @@
     if (!message || typeof message !== 'object') return;
     if (message.type === 'welcome') {
       state.assignedPlayer = message.player;
+      state.callbacks.chatReady?.(true);
       // Controller-only guests (welcome.padOnly, set from the host's ?pad=1
       // invite set) skip the player/view setup entirely: main.js keeps the
       // full chrome hidden, touch shows the pad, and no video/audio arrives.
