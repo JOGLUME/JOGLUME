@@ -11,16 +11,6 @@ const CONFIG = {
 
 const DIRECTORIES = [
     {
-        id: "gba-roms",
-        name: "Game Boy Advance ROMs",
-        owner: "CleberDevOps",
-        repo: "roms-gameboy-advanced",
-        branch: "master",
-        category: "auto",
-        platform: "gba",
-        origin: "native"
-    },
-    {
         id: "gba-pack-ptbr-ch1n",
         name: "Pack GBA PT-BR · CH1N",
         owner: "Alefe-Marinho",
