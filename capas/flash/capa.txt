@@ -116,3 +116,6 @@ pandemic 2: https://www.canopian.com/media/icons/pandemic2.jpg
 pc breakdown: https://cdn2.kongcdn.com/game_icons/0049/4938/PC-Breakdown_1.jpg?i10c=img.resize%28width%3A250%29
 portal flash: https://www2.minijuegosgratis.com/v3/games/thumbnails/217936_7_sq.jpg
 snake: https://www2.minijuegosgratis.com/v3/games/thumbnails/1619_7_sq.jpg
+stick rpg: https://images.launchbox-app.com//0623922d-0cab-4ca7-93fd-75f7f67dcf5c.jpg
+super mario bros crossover 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/200515_7_sq.jpg
+the fancy pants adventure 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/7765_7_sq.jpg
