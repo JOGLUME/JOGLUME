@@ -36,6 +36,13 @@ function toast(message, error = false) {
     $("toast-container").appendChild(node);
     setTimeout(() => node.remove(), 3600);
 }
+function isRetiredSource(source) {
+    const owner = String(source.owner || "").toLowerCase();
+    const repo = String(source.repo || "").toLowerCase();
+    const url = String(source.url || "").toLowerCase();
+    return (owner === "cleberdevops" && repo === "roms-gameboy-advanced")
+        || url.includes("github.com/cleberdevops/roms-gameboy-advanced");
+}
 function initialSources() {
     return SOURCE_DEFAULTS.map(item => ({ ...item, url: item.url || `https://github.com/${item.owner}/${item.repo}`, enabled: true, autoUpdate: true, recursive: true, custom: false, lastUpdated: 0, gameCount: 0, status: "pending" }));
 }
@@ -58,7 +65,7 @@ function loadState() {
     });
 
     if (Array.isArray(saved)) {
-        saved.filter(item => item.id !== "gba-roms" && item.custom === true && !sources.some(source => source.id === item.id))
+        saved.filter(item => item.custom === true && !isRetiredSource(item) && !sources.some(source => source.id === item.id))
             .forEach(item => sources.push(item));
     }
 
@@ -243,9 +250,9 @@ function init() {
     $("import-sources-file").addEventListener("change", event => importSources(event.target.files[0]));
     $("reset-sources").addEventListener("click", () => {
         if (!confirm("Restaurar a lista de fontes originais? Suas fontes personalizadas serão mantidas.")) return;
-        const custom = sources.filter(source => source.custom);
+        const custom = sources.filter(source => source.custom && !isRetiredSource(source));
         sources = [...initialSources(), ...custom.filter(source => !SOURCE_DEFAULTS.some(item => item.owner === source.owner && item.repo === source.repo && (item.path || "") === (source.path || "")))];
-        saveSources(); render(); toast("Fontes originais restauradas.");
+        saveSources(); render(); toast("Fontes originais restauradas. A fonte GBA antiga foi removida.");
     });
     $("menu-toggle").addEventListener("click", () => $("sidebar").classList.toggle("open"));
     autoUpdateSavedSources();
