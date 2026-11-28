@@ -222,7 +222,7 @@ async function loadGameCover(game, cover, skipCache = false) {
 
     const showImage = candidate => new Promise(resolve => {
         const url = typeof candidate === "string" ? candidate : candidate?.url;
-        if (!url || !/^https?:\/\//i.test(url)) return resolve(false);
+        if (!url || !(/^https?:\/\//i.test(url) || /^\/capas\/arquivos\//i.test(url))) return resolve(false);
         const image = document.createElement("img");
         image.alt = "Capa de " + game.name;
         image.loading = "lazy";
