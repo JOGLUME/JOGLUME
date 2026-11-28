@@ -1,6 +1,6 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 106 jogos
+# Total: 101 jogos
 
 Flash | 34027 flash game
 Flash | age of defense 8
@@ -43,8 +43,6 @@ Flash | the fancy pants adventure 2
 Flash | the fancy pants adventure 3
 Flash | turtle
 Flash | vex
-HTML5 | 1 on 1 tennis
-HTML5 | 2048 cupcakes
 HTML5 | 8 ball classic
 HTML5 | 9007199254740992
 HTML5 | agar io lite
@@ -99,12 +97,10 @@ HTML5 | slope 2 player
 HTML5 | sm 63
 HTML5 | sm 64
 HTML5 | snow rider
-HTML5 | subway surfers beijing
-HTML5 | subway surfers havana
-HTML5 | subway surfers san francisco
 HTML5 | superhot
 HTML5 | tanuki sunset
 HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
+
