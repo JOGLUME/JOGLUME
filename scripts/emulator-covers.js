@@ -3,12 +3,12 @@
 
 const cache = new Map();
 const normalize = value => String(value || "")
-    .replace(/\\.[^.]+$/, "")
-    .replace(/\\s*\\([^)]*\\)/g, " ")
-    .replace(/\\[[^\\]]*\\]/g, " ")
-    .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/\.[^.]+$/, "")
+    .replace(/\s*\\([^)]*\\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\\s+/g, " ");
+    .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 
 async function getIndex(platform) {
     if (!cache.has(platform)) {
@@ -17,12 +17,12 @@ async function getIndex(platform) {
                 if (!response.ok) throw new Error("Lista de capas indisponível");
                 return response.text();
             })
-            .then(text => text.split(/\\r?\\n/).map(line => {
+            .then(text => text.split(/\r?\n/).map(line => {
                 const index = line.indexOf(":");
                 if (index < 1) return null;
                 const name = line.slice(0, index).trim();
                 const url = line.slice(index + 1).trim();
-                return name && /^(https?:\\/\\/|\\/capas\\/arquivos\\/)/i.test(url) ? { name, url, key: normalize(name) } : null;
+                return name && /^(https?:\/\/|\/capas\/arquivos\/)/i.test(url) ? { name, url, key: normalize(name) } : null;
             }).filter(Boolean)));
         cache.get(platform).catch(() => cache.delete(platform));
     }
