@@ -8,7 +8,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="mgba-splitscreen" />
+    <meta name="apple-mobile-web-app-title" content="Joglume" />
     <meta name="referrer" content="no-referrer" />
     <link rel="manifest" href="manifest.json" />
     <!-- PNG favicon + PNG app icons: Chrome's install check rejects SVG-only
@@ -16,7 +16,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <title>mGBA Splitscreen | Joglume</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <title>Joglume | GBA Link Play</title>
     <!-- PeerJS is optional: local play and the WASM engine work if this CDN is unavailable. -->
     <!-- qrcode MUST be 1.4.4: the build/ UMD bundle was dropped from 1.5.x,
          and a 404 from the CDN gets ORB-blocked as a silent script failure
@@ -40,7 +41,7 @@
     </div>
     <!-- Traditional top menu bar. Mouse-driven; game keys never navigate it. -->
     <header class="menubar">
-      <span class="brand">mgba-splitscreen</span>
+      <span class="brand">JOGLUME <small>LINK PLAY</small></span>
 
       <details class="menu">
         <summary>File</summary>
@@ -271,5 +272,12 @@
         <div id="pause-hint" class="remap-hint">D-pad to move &#183; A to select &#183; B to resume</div>
       </div>
     </div>
+  
+    <button id="online-chat-toggle" class="online-chat-toggle" type="button" hidden>Chat <span id="online-chat-count"></span></button>
+    <section id="online-chat" class="online-chat" hidden aria-label="Chat da partida">
+      <header class="online-chat-header"><strong>Chat da partida</strong><button id="online-chat-close" type="button" aria-label="Fechar chat">×</button></header>
+      <div id="online-chat-messages" class="online-chat-messages" aria-live="polite"><p class="online-chat-empty">As mensagens da partida aparecerão aqui.</p></div>
+      <form id="online-chat-form" class="online-chat-form"><input id="online-chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Digite uma mensagem..." aria-label="Mensagem"><button type="submit">Enviar</button></form>
+    </section>
   </body>
 </html>
