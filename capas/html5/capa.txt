@@ -365,3 +365,5 @@ yohoho io: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=
 zombie rush: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ce219d03b723f2d07e4d3c00d1cd104a/zombie-rush-logo.png
 zombotron: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 zrist: https://imgs2.dab3games.com/zrist2913.png
+12 mini battles: https://cdn.jogos360.com.br/12/mi/12-minibattles-d.jpg?aspect_ratio=1%3A1&height=200&width=200
+google dino: https://cdn.jogos360.com.br/di/no/dino-chrome-d.jpg?aspect_ratio=1%3A1&height=200&width=200
