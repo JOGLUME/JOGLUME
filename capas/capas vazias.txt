@@ -1,17 +1,7 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 26 jogos
+# Total: 16 jogos
 
-HTML5 | fancy pants adventure
-HTML5 | flood runner 2
-HTML5 | flood runner 3
-HTML5 | flood runner 4
-HTML5 | fnaf
-HTML5 | fnaf 3
-HTML5 | fnaf 4
-HTML5 | funny battle
-HTML5 | funny battle 2
-HTML5 | google baseball
 HTML5 | idle dice
 HTML5 | kittytoy
 HTML5 | noob miner
