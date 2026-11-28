@@ -39,8 +39,8 @@
     });
 
     function buildEmulatorUrl() {
-        const url = new URL("https://spuds0588.github.io/mgba-splitscreen/");
-        url.searchParams.set("players", "1");
+        const url = new URL("../emuladores/mgba-multiplayer/index.html", window.location.href);
+        url.searchParams.set("players", "2");
         if (currentRomUrl) url.searchParams.set("rom", currentRomUrl);
         return url.toString();
     }
