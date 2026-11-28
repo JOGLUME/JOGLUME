@@ -1,17 +1,8 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 44 jogos
+# Total: 35 jogos
 
-HTML5 | car drawing
-HTML5 | car king arena
 HTML5 | chess
-HTML5 | choppy orc
-HTML5 | coreball
-HTML5 | crazy cattle 3D
-HTML5 | drift hunters pro
-HTML5 | escape road
-HTML5 | escape road 2
-HTML5 | evil glitch
 HTML5 | fancy pants adventure
 HTML5 | fancy pants adventure 2
 HTML5 | flood runner 2
