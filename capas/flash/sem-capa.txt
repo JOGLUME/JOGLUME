@@ -43,12 +43,10 @@ hobo 3
 interactive buddy
 kingdom rush
 learn 2 fly
-learn to fly
 mad arrow
 madness interactive
 minesweeper
 monster slayers
-motherload
 nanaca crash
 pacman
 pandemic 2
