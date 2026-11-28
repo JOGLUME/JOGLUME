@@ -184,7 +184,7 @@ async function getManualCover(game) {
     const platform = game?.type || "html5";
     if (!/^(html5|flash|gba|gb|nes|snes|segaMD|psx|arcade|psp)$/.test(platform)) return null;
     if (!manualCoverIndexes.has(platform)) {
-        const request = fetch(`/capas/${platform}/capa.txt`, { cache: "force-cache" })
+        const request = fetch(`/capas/${platform}/capa.txt?v=20261128-1`, { cache: "no-cache" })
             .then(response => {
                 if (!response.ok) throw new Error("Lista manual de capas indisponível");
                 return response.text();
