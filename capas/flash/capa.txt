@@ -92,3 +92,8 @@ animator: https://www.flashbackarcade.net/logos/animator.png
 animator 2: https://www.flashbackarcade.net/logos/animator-2.png
 bloons super monkey: https://www.flashbackarcade.net/logos/bloons-super-monkey.png
 bloons tower defence: https://www.flashbackarcade.net/logos/bloons-tower-defence.png
+bloons tower defence 2: https://browsercraft.com/img/games/covers/bloons-td-2.webp
+bloons tower defence 3: https://browsercraft.com/img/games/covers/bloons-td-3.webp
+bloons tower defence 4: https://browsercraft.com/images/games/covers/bloons-td-4.jpg
+bloons tower defence 5: https://browsercraft.com/img/games/covers/bloons-td-5.webp
+boxhead 2play rooms: https://www1.minijuegosgratis.com/v3/games/thumbnails/8333_7_sq.jpg
