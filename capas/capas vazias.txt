@@ -1,17 +1,8 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 53 jogos
+# Total: 45 jogos
 
-HTML5 | 8 ball classic
-HTML5 | agar io lite
-HTML5 | bad parenting
-HTML5 | bad time simulator
-HTML5 | baseball bros
-HTML5 | basket bros
-HTML5 | big neon tower tiny square
 HTML5 | bit planes
-HTML5 | bow masters
-HTML5 | boxel rebound
 HTML5 | car drawing
 HTML5 | car king arena
 HTML5 | chess
@@ -56,11 +47,4 @@ HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
-
-
-
-
-
-
-
 
