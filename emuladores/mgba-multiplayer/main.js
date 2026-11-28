@@ -2967,15 +2967,24 @@ let audioPos = 0; // fractional sample-frame read position within audioBuf
 // the pump/unlock path.
 const audioStats = { pumped: 0, peak: 0, lastBytes: 0 };
 
-function unlockAudio() {
-  if (IS_TAURI) return; // desktop: ALSA handles audio, not WebAudio
+let audioWorkletReady = false;
+let audioUnlocking = false;
+
+function createFallbackAudioNode(ctx) {
+  if (audioNode || !ctx) return;
+  audioNode = ctx.createScriptProcessor(4096, 0, 2);
+  audioNode.onaudioprocess = onAudioProcess;
+  audioNode.connect(ctx.destination);
+}
+
+async function unlockAudio() {
+  if (IS_TAURI) return;
   if (audioCtx) {
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return;
   }
-  // A tab that received audio before its first gesture (an online guest, or
-  // any background tab the pump kept feeding) holds seconds of stale backlog;
-  // drop it so unlocking doesn't replay old audio.
+  if (audioUnlocking) return;
+  audioUnlocking = true;
   if (audioBuf.length > audioSrcRate) {
     audioBuf = new Float32Array(0);
     audioPos = 0;
@@ -2983,16 +2992,35 @@ function unlockAudio() {
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
-    audioCtx = new Ctx();
+    const ctx = new Ctx({ latencyHint: 'interactive' });
+    audioCtx = ctx;
+    if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+      try {
+        await ctx.audioWorklet.addModule(new URL('audio-worklet.js', location.href));
+        if (audioCtx !== ctx) return;
+        audioNode = new AudioWorkletNode(ctx, 'mgba-audio-player', {
+          numberOfInputs: 0,
+          numberOfOutputs: 1,
+          outputChannelCount: [2],
+        });
+        audioNode.connect(ctx.destination);
+        audioWorkletReady = true;
+        audioBuf = new Float32Array(0);
+        audioPos = 0;
+      } catch {
+        createFallbackAudioNode(ctx);
+      }
+    } else {
+      createFallbackAudioNode(ctx);
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   } catch {
-    return;
+    audioCtx = null;
+    audioNode = null;
+    audioWorkletReady = false;
+  } finally {
+    audioUnlocking = false;
   }
-  // ScriptProcessorNode is deprecated but universally supported and simple;
-  // AudioWorklet + a SharedArrayBuffer ring is the modern upgrade path. 2048
-  // samples (~46ms) keeps latency low without underrunning on the main thread.
-  audioNode = audioCtx.createScriptProcessor(2048, 0, 2);
-  audioNode.onaudioprocess = onAudioProcess;
-  audioNode.connect(audioCtx.destination);
 }
 
 // Catmull-Rom cubic interpolation between p1 and p2 (neighbors p0, p3).
@@ -3080,6 +3108,10 @@ function onAudio(data) {
   audioStats.pumped++;
   audioStats.lastBytes = data.byteLength;
   audioStats.peak = Math.max(audioStats.peak * 0.95, peak); // decaying so it self-clears
+  if (audioWorkletReady && audioNode?.port) {
+    audioNode.port.postMessage({ type: 'audio', rate, samples: flt.buffer }, [flt.buffer]);
+    return;
+  }
   const merged = new Float32Array(audioBuf.length + flt.length);
   merged.set(audioBuf, 0);
   merged.set(flt, audioBuf.length);
