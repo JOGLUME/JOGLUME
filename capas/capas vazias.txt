@@ -1,0 +1,110 @@
+# CAPAS VAZIAS — HTML5 + FLASH
+# Jogos sem nenhuma capa compatível cadastrada.
+# Total: 106 jogos
+
+Flash | 34027 flash game
+Flash | age of defense 8
+Flash | animator
+Flash | animator 2
+Flash | bloons super monkey
+Flash | bloons tower defence
+Flash | bloons tower defence 2
+Flash | bloons tower defence 3
+Flash | bloons tower defence 4
+Flash | bloons tower defence 5
+Flash | boxhead 2play rooms
+Flash | desktop tower defense
+Flash | dont shoot the puppy
+Flash | elephant quest
+Flash | fish tales 2
+Flash | fish tales deluxe edition
+Flash | henry stickmin breaking the bank
+Flash | henry stickmin escaping the prison
+Flash | henry stickmin stealing the diamond
+Flash | hobo 2
+Flash | hobo 3
+Flash | interactive buddy
+Flash | learn 2 fly
+Flash | mad arrow
+Flash | madness interactive
+Flash | nanaca crash
+Flash | pandemic 2
+Flash | pc breakdown
+Flash | portal flash
+Flash | showdown
+Flash | snake
+Flash | stick rpg
+Flash | super mario bros crossover 3
+Flash | super mario flash 4
+Flash | super mario flash by povetpu games
+Flash | super mario flash by smf creator
+Flash | the fancy pants adventure 1
+Flash | the fancy pants adventure 2
+Flash | the fancy pants adventure 3
+Flash | turtle
+Flash | vex
+HTML5 | 1 on 1 tennis
+HTML5 | 2048 cupcakes
+HTML5 | 8 ball classic
+HTML5 | 9007199254740992
+HTML5 | agar io lite
+HTML5 | ages of conflict
+HTML5 | bad parenting
+HTML5 | bad piggies
+HTML5 | bad time simulator
+HTML5 | baseball bros
+HTML5 | basket bros
+HTML5 | big neon tower tiny square
+HTML5 | bit planes
+HTML5 | bitlife
+HTML5 | bow masters
+HTML5 | boxel rebound
+HTML5 | candy crush
+HTML5 | car drawing
+HTML5 | car king arena
+HTML5 | chess
+HTML5 | choppy orc
+HTML5 | coreball
+HTML5 | crazy cattle 3D
+HTML5 | drift hunters pro
+HTML5 | escape road
+HTML5 | escape road 2
+HTML5 | evil glitch
+HTML5 | fancy pants adventure
+HTML5 | fancy pants adventure 2
+HTML5 | flood runner 2
+HTML5 | flood runner 3
+HTML5 | flood runner 4
+HTML5 | fnaf
+HTML5 | fnaf 3
+HTML5 | fnaf 4
+HTML5 | funny battle
+HTML5 | funny battle 2
+HTML5 | gladi hoppers
+HTML5 | google baseball
+HTML5 | granny 2
+HTML5 | ice dodo
+HTML5 | idle dice
+HTML5 | kittytoy
+HTML5 | melon playground
+HTML5 | noob miner
+HTML5 | openTTD
+HTML5 | ovo 2
+HTML5 | ovo 3 dimensions
+HTML5 | picos school
+HTML5 | pixel speedrun
+HTML5 | run 2
+HTML5 | sand game
+HTML5 | slope 2 player
+HTML5 | sm 63
+HTML5 | sm 64
+HTML5 | snow rider
+HTML5 | subway surfers beijing
+HTML5 | subway surfers havana
+HTML5 | subway surfers san francisco
+HTML5 | superhot
+HTML5 | tanuki sunset
+HTML5 | tetrominoes
+HTML5 | there is no g
+HTML5 | time shooter 3
+HTML5 | volley random
