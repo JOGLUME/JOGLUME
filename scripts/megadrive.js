@@ -129,8 +129,9 @@ function renderLibrary() {
     }
 
     box.innerHTML = games.map((game, index) => `
-        <article class="rom-item">
-            <div>
+        <article class="rom-item emulator-rom-card">
+            <div class="emulator-rom-cover" data-cover-index="${index}"><span class="emulator-cover-placeholder">CAPA</span></div>
+            <div class="emulator-rom-info">
                 <strong title="${escapeHTML(game.name)}">${escapeHTML(game.name)}</strong>
                 <small>${escapeHTML(game.source || SYSTEM.label)} · ${escapeHTML(game.path || "")}</small>
             </div>
@@ -139,6 +140,7 @@ function renderLibrary() {
     `).join("");
 
     box._games = games;
+    window.JoglumeEmulatorCovers?.hydrate(box, games, SYSTEM.key);
 }
 
 function renderRecent() {
