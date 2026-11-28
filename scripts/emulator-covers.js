@@ -4,7 +4,7 @@
 const cache = new Map();
 const normalize = value => String(value || "")
     .replace(/\.[^.]+$/, "")
-    .replace(/\s*\\([^)]*\\)/g, " ")
+    .replace(/\s*\([^)]*\)/g, " ")
     .replace(/\[[^\]]*\]/g, " ")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/&/g, " and ")
