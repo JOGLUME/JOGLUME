@@ -184,6 +184,7 @@ motherload: https://www1.minijuegosgratis.com/v3/games/thumbnails/3091_1.jpg
 moto x3m 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/213509_1.jpg
 moto x3m pool party: https://tcf.admeen.org/game/17500/17004/200x123/moto-x3m-pool-party.jpg
 moto x3m spooky land: https://tcf.admeen.org/game/17500/17153/200x123/moto-x3m-6-spooky-land.jpg
+moto x3m winter: https://cdn.jogos360.com.br/mo/to/moto-x3m-4-winter-d.jpg?height=200&width=200
 moto x3m: https://tcf.admeen.org/game/15500/15014/80x80/moto-x3m.avif
 murder: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/baccf9660bfb476fe2c8ae9f5a2ec4d2/murder-logo.png
 noitcelfer: https://gamemedia.armorgames.com/13095/icn_heroimage.png
@@ -351,6 +352,7 @@ wheelie bike: https://imgs2.dab3games.com/wheelie-bike-game.png
 wheely 2: https://imgs2.dab3games.com/wheely-2-game.jpg
 wheely 3: https://gamemedia.armorgames.com/15915/icn_heroimage.png
 wheely 4: https://tcf.admeen.org/game/15000/14826/200x123/wheely-4-time-travel.jpg
+wheely 5: https://cdn.jogos360.com.br/wh/ee/wheely-5-armageddon-d.jpg?height=200&width=200
 wheely 6: https://www1.minijuegosgratis.com/v3/games/thumbnails/211402_1.jpg
 wheely 7: https://imgs2.dab3games.com/wheely-7-game.jpg
 wheely 8: https://imgs2.dab3games.com/wheely-8-game.jpg
