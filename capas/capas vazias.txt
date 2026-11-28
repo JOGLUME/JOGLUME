@@ -1,17 +1,7 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 85 jogos
+# Total: 75 jogos
 
-Flash | desktop tower defense
-Flash | dont shoot the puppy
-Flash | elephant quest
-Flash | fish tales 2
-Flash | fish tales deluxe edition
-Flash | henry stickmin breaking the bank
-Flash | henry stickmin escaping the prison
-Flash | henry stickmin stealing the diamond
-Flash | hobo 2
-Flash | hobo 3
 Flash | interactive buddy
 Flash | learn 2 fly
 Flash | mad arrow
@@ -87,6 +77,7 @@ HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
+
 
 
 
