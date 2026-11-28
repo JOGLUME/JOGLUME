@@ -1,12 +1,7 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 95 jogos
+# Total: 90 jogos
 
-Flash | age of defense 8
-Flash | animator
-Flash | animator 2
-Flash | bloons super monkey
-Flash | bloons tower defence
 Flash | bloons tower defence 2
 Flash | bloons tower defence 3
 Flash | bloons tower defence 4
@@ -97,6 +92,7 @@ HTML5 | tetrominoes
 HTML5 | there is no g
 HTML5 | time shooter 3
 HTML5 | volley random
+
 
 
 
