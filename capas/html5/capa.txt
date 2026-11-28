@@ -406,3 +406,13 @@ ovo 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/2.png
 ovo 3 dimensions: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/3.png
 snow rider: https://hfmanor.com/image/Snow%20Rider%203D
 tanuki sunset: https://hfmanor.com/image/tanuki-sunset
+fancy pants adventure: https://images.sftcdn.net/images/t_app-cover-l%2Cf_auto/p/ebd74c86-46ad-11e7-a2f3-1d7871e390ce/3073880023/fancy-pants-adventures-screenshot.png
+flood runner 2: https://gamegfx.spielaffe.de/images/game/386/386101/41064_the-flood-runner-2.png
+flood runner 3: https://dinosaur-game.io/data/image/game/flood-runner-3.png
+flood runner 4: https://dinosaurgames.gg/data/image/game/flood-runner-4/flood-runner-4.png
+fnaf: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/38.png
+fnaf 3: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/40.png
+fnaf 4: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/41.png
+funny battle: https://cdn2.y8.com/cloudimage/383387/file/w380h285_webp-28b6b94b740441d2b1197c5b16f87a12.webp
+funny battle 2: https://cdn2.y8.com/cloudimage/12151/file/w380h285_webp-ffdf34581ece372d6dd0ea82f06ac505.webp
+google baseball: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/257.png
