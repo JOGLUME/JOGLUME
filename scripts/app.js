@@ -189,12 +189,12 @@ async function getManualCover(game) {
                 if (!response.ok) throw new Error("Lista manual de capas indisponível");
                 return response.text();
             })
-            .then(text => text.split(/\\r?\\n/).map(line => {
+            .then(text => text.split(/\r?\n/).map(line => {
                 const separator = line.indexOf(":");
                 if (separator < 1) return null;
                 const name = line.slice(0, separator).trim();
                 const url = line.slice(separator + 1).trim();
-                if (!name || !/^(https?:\\/\\/|\\/capas\\/arquivos\\/)/i.test(url)) return null;
+                if (!name || !/^(https?:\/\/|\/capas\/arquivos\/)/i.test(url)) return null;
                 return { name, url, key: normalizeCoverName(name) };
             }).filter(Boolean));
         manualCoverIndexes.set(platform, request);
