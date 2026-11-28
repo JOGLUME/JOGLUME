@@ -388,3 +388,12 @@ big neon tower tiny square: https://img.itch.zone/aW1nLzU5Mjc1MDkucG5n/original/
 bow masters: https://amazinggames.io/images/bowmasters.png
 boxel rebound: https://m.toogame.com/b/images/boxel-rebound-game.jpg
 bit planes: https://img.bubblebox.com/bit-planes-240.jpg
+car drawing: https://browsergamers.gg/cdn/images/banners/car-drawing-game-game-cover.webp?fit=crop&format=auto&q=75&w=1200
+car king arena: https://games.serp.co/img/car-king-arena.png
+choppy orc: https://images.igdb.com/igdb/image/upload/t_1080p/co2nnk.jpg
+coreball: https://67clicker.io/data/image/game/coreball-game/coreball-game.png
+crazy cattle 3D: https://speedstarsfree.io/data/image/crazy-cattle-3d.jpg
+drift hunters pro: https://drifthunters2.io/data/image/game/drift-hunters-pro/drift-hunters-pro.png
+escape road: https://imgs.crazygames.com/escape-road-asm_1x1/20250724105032/escape-road-asm_1x1-cover?format=auto&metadata=none&quality=70
+escape road 2: https://browsercraft.com/img/games/covers/escape-road-2.webp
+evil glitch: https://img.gamebrain.co/games/859/evil_glitch_agar3s_2017_13_xl.jpg
