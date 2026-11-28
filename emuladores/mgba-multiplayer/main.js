@@ -753,6 +753,7 @@ async function startOnlineHost(padOnly) {
   }
   const invite = await window.mgbaOnline.startHost(padOnly);
   if (!invite) return;
+  applyViewMode();
   // The online layer publishes the complete per-slot set through its callback;
   // this fallback keeps P2 usable if an older online.js is cached.
   if (!currentOnlineInvites[1]) currentOnlineInvites[1] = invite;
@@ -1144,7 +1145,8 @@ function layout() {
   for (let i = 0; i < screens.length; i++) {
     const cell = document.getElementById('screens').children[i];
     if (!cell) continue;
-    cell.style.display = (viewMode === 'focus' && i !== focusPlayer) ? 'none' : '';
+    const hostSoloView = !!window.mgbaOnline?.isHost?.();
+    cell.style.display = hostSoloView ? (i === 0 ? '' : 'none') : ((viewMode === 'focus' && i !== focusPlayer) ? 'none' : '');
   }
 }
 
