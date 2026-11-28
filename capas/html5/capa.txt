@@ -397,3 +397,12 @@ drift hunters pro: https://drifthunters2.io/data/image/game/drift-hunters-pro/dr
 escape road: https://imgs.crazygames.com/escape-road-asm_1x1/20250724105032/escape-road-asm_1x1-cover?format=auto&metadata=none&quality=70
 escape road 2: https://browsercraft.com/img/games/covers/escape-road-2.webp
 evil glitch: https://img.gamebrain.co/games/859/evil_glitch_agar3s_2017_13_xl.jpg
+chess: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/151.png
+fancy pants adventure 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/334.png
+gladi hoppers: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/4.png
+granny 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/125.png
+ice dodo: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/5.png
+ovo 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/2.png
+ovo 3 dimensions: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/3.png
+snow rider: https://hfmanor.com/image/Snow%20Rider%203D
+tanuki sunset: https://hfmanor.com/image/tanuki-sunset
