@@ -716,9 +716,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
                     return self.send_json({"error": "Não foi possível criar o link curto."}, 503)
                 db.execute("INSERT INTO multiplayer_invites(code, target, expires_at, created_at) VALUES(?, ?, ?, ?)",
                            (code, target, expires, now))
-            forwarded = self.headers.get("X-Forwarded-Proto", "https")
-            scheme = "https" if forwarded == "https" or "up.railway.app" in self.headers.get("Host", "") else "http"
-            return self.send_json({"code": code, "url": f"{scheme}://{self.headers.get('Host')}/j/{code}", "expiresAt": expires})
+            return self.send_json({"code": code, "url": f"{parsed.scheme}://{self.headers.get('Host')}/j/{code}", "expiresAt": expires})
         except (ValueError, TypeError, json.JSONDecodeError):
             return self.send_json({"error": "Não foi possível processar o convite."}, 400)
 
