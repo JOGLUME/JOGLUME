@@ -58,7 +58,7 @@ function loadState() {
     });
 
     if (Array.isArray(saved)) {
-        saved.filter(item => item.custom === true && !sources.some(source => source.id === item.id))
+        saved.filter(item => item.id !== "gba-roms" && item.custom === true && !sources.some(source => source.id === item.id))
             .forEach(item => sources.push(item));
     }
 
