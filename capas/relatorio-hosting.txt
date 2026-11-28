@@ -1,0 +1,71 @@
+RELATÓRIO DE HOSPEDAGEM DE CAPAS — JOGLUME
+Links externos encontrados: 4485
+Capas baixadas e hospedadas: 4432
+Capas que já estavam locais: 0
+Falhas: 53
+
+arcade: 0 links externos, 0 hospedados localmente
+flash: 130 links externos, 118 hospedados localmente
+gb: 0 links externos, 0 hospedados localmente
+gba: 1739 links externos, 1739 hospedados localmente
+html5: 433 links externos, 391 hospedados localmente
+nes: 279 links externos, 279 hospedados localmente
+psp: 0 links externos, 0 hospedados localmente
+psx: 0 links externos, 0 hospedados localmente
+segaMD: 841 links externos, 841 hospedados localmente
+snes: 1063 links externos, 1063 hospedados localmente
+
+LINKS QUE CONTINUAM EXTERNOS POR FALHA NO DOWNLOAD:
+flash | achievement unlocked | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | bloons | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | epic battle fantasy | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | scrap metal heroes | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | rollercoaster creator | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | shift 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | storm the house 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | sugar sugar | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | the last stand | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | thing thing | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+flash | hobo 3 | 404 Client Error: Not Found for url: https://img.pog.com/cloud/y8-thumbs/18830/big.gif
+html5 | bloxorz | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | boxhead the zombie wars | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | bubble tanks | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | canabalt | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | chaos faction 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | commando 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | commando | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | cursed treasure | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | demolition city 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | epic battle fantasy | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | exit path | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | fragger | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | gravity duck | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | hobo | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | monster slayers | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | pipe riders | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | red remover | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | rollercoaster creator | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | scrap metal heroes | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | shift 4 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | shift 3 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | shift 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | snail bob 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | sonny | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | sonny 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | space is key | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | steambirds | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | storm the house | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | storm the house 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | sugar sugar | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | the last stand 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | the last stand | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | thing thing | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | thing thing arena | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | thing thing 2 | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | this is the only level too | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | upgrade complete | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | zombotron | 403 Client Error: Forbidden for url: https://armorgames.com/images/ag3/sharing-is-caring.png
+html5 | openTTD | 403 Client Error: Forbidden for url: https://images.pcgamingwiki.com/7/79/OpenTTD_Cover.jpg
+html5 | flood runner 3 | 441 Client Error: status code 441 for url: https://dinosaur-game.io/data/image/game/flood-runner-3.png
+html5 | sand game | 404 Client Error: Not Found for url: https://img.youtube.com/vi/5Ka3tbbT-9E/maxresdefault.jpg
+html5 | flood runner 2 | 404 Client Error: Not Found for url: https://spielaffe.de:443/images/game/386/386101/41064_the-flood-runner-2.png

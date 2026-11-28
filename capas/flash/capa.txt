@@ -1,132 +1,132 @@
 # Capas verificadas
 achievement unlocked: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-achievement unlocked 2: https://gamemedia.armorgames.com/6561/icn_heroimage.png
-age of war: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/daa4e209c1087cca68f8882c8d2c0f02/age-of-war-logo.png
-alien hominid: https://www3.minijuegosgratis.com/v3/games/thumbnails/413_1.jpg
+achievement unlocked 2: /capas/arquivos/flash/achievement-unlocked-2-dddba74efa.png
+age of war: /capas/arquivos/flash/age-of-war-a2ae510e59.jpg
+alien hominid: /capas/arquivos/flash/alien-hominid-bd84dd9ad0.webp
 bloons: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-boxhead the zombie wars: https://www3.minijuegosgratis.com/v3/games/thumbnails/9815_1.jpg
-build the bridge: https://www2.minijuegosgratis.com/v3/games/thumbnails/208906_1.jpg
-commando: https://www4.minijuegosgratis.com/v3/games/thumbnails/231447_1.jpg
-crush the castle: https://www2.minijuegosgratis.com/v3/games/thumbnails/12751_1.jpg
-crush the castle 2: https://gamemedia.armorgames.com/6137/icn_heroimage.png
-crush the castle players pack: https://www4.minijuegosgratis.com/v3/games/thumbnails/13673_1.jpg
-cursed treasure: https://imgs2.dab3games.com/cursed-treasure-game.png
-dad n me: https://www2.minijuegosgratis.com/v3/games/thumbnails/4645_1.jpg
-demolition city 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/13919_1.jpg
-dino run: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/777ba4f6c817ab66516f768a111109d8/dino-run-logo.png
-dont escape 3: https://www1.minijuegosgratis.com/v3/games/thumbnails/210360_1.jpg
-duck life 4: https://www3.minijuegosgratis.com/v3/games/thumbnails/20283_1.jpg
-electricman 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/7517_1.jpg
-empires of arkeia: https://www2.minijuegosgratis.com/v3/games/thumbnails/21783_1.jpg
+boxhead the zombie wars: /capas/arquivos/flash/boxhead-the-zombie-wars-302b589d09.jpg
+build the bridge: /capas/arquivos/flash/build-the-bridge-861cbab5da.jpg
+commando: /capas/arquivos/flash/commando-f4d305ddd6.jpg
+crush the castle: /capas/arquivos/flash/crush-the-castle-5cbf2e240f.jpg
+crush the castle 2: /capas/arquivos/flash/crush-the-castle-2-1fe985815a.png
+crush the castle players pack: /capas/arquivos/flash/crush-the-castle-players-pack-69d834e844.jpg
+cursed treasure: /capas/arquivos/flash/cursed-treasure-d97920d48c.webp
+dad n me: /capas/arquivos/flash/dad-n-me-996f0bb25f.jpg
+demolition city 2: /capas/arquivos/flash/demolition-city-2-9ecc9d4f6e.jpg
+dino run: /capas/arquivos/flash/dino-run-bab61860d5.jpg
+dont escape 3: /capas/arquivos/flash/dont-escape-3-21b2346f67.jpg
+duck life 4: /capas/arquivos/flash/duck-life-4-59fcdbae3b.webp
+electricman 2: /capas/arquivos/flash/electricman-2-205760d748.jpg
+empires of arkeia: /capas/arquivos/flash/empires-of-arkeia-da067c5c31.jpg
 epic battle fantasy: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-extreme pamplona: https://www1.minijuegosgratis.com/v3/games/thumbnails/8449_1.jpg
-factory balls: https://www4.minijuegosgratis.com/v3/games/thumbnails/9109_1.jpg
-flash sonic: https://img.flashlegacy.com/game-icons/35bLrk3qO7/320x180.webp
-fnaf sister location: https://img.flashlegacy.com/game-icons/d2pXNngX51/320x180.webp
-gotham city rush: https://www1.minijuegosgratis.com/v3/games/thumbnails/20583_1.jpg
-gravity duck: https://www1.minijuegosgratis.com/v3/games/thumbnails/16147_1.jpg
-hobo: https://www4.minijuegosgratis.com/v3/games/thumbnails/11391_1.jpg
-jelly go: https://www4.minijuegosgratis.com/v3/games/thumbnails/200711_1.jpg
-johnny upgrade: https://www4.minijuegosgratis.com/v3/games/thumbnails/21163_1.jpg
-learn to fly 3: https://www4.minijuegosgratis.com/v3/games/thumbnails/213675_1.jpg
-line rider: https://www4.minijuegosgratis.com/v3/games/thumbnails/7159_1.jpg
-noitcelfer: https://gamemedia.armorgames.com/13095/icn_heroimage.png
-papa louie when pizzas attack: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/f54dee3512ad75e89cc256c6bec22f06/papa-louie-when-pizzas-attack-logo.jpeg
-papas pizzeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/377fd7d97c2b2f4fe25618ccffcc601b/papas-pizzeria-logo.jfif
-penguin diner: https://www4.minijuegosgratis.com/v3/games/thumbnails/9651_1.jpg
-penguin diner 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/14715_1.jpg
-pipe riders: https://www3.minijuegosgratis.com/v3/games/thumbnails/17975_1.jpg
-pocket fighter nova: https://www5.minijuegosgratis.com/v3/games/thumbnails/15367_1.jpg
-qwop: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4505b7f21e8c84510ee1c33e5e469165/qwop-logo.jpeg
-raze: https://gamemedia.armorgames.com/5395/icn_heroimage.png
-riddle school: https://img.flashlegacy.com/game-icons/PMAEA6kLg0/320x180.webp
-riddle school 2: https://img.flashlegacy.com/game-icons/ol3E3WVEJY/320x180.webp
-riddle school 3: https://www4.minijuegosgratis.com/v3/games/thumbnails/9881_1.jpg
-riddle school 4: https://img.flashlegacy.com/game-icons/d2pXN4vL51/320x180.webp
-riddle school 5: https://www3.minijuegosgratis.com/v3/games/thumbnails/215722_1.jpg
-riddle transfer: https://img.flashlegacy.com/game-icons/lK2LjjrLzm/320x180.webp
-riddle transfer 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/215341_1.jpg
+extreme pamplona: /capas/arquivos/flash/extreme-pamplona-5fc372b455.jpg
+factory balls: /capas/arquivos/flash/factory-balls-a298f4affb.jpg
+flash sonic: /capas/arquivos/flash/flash-sonic-784b290dac.webp
+fnaf sister location: /capas/arquivos/flash/fnaf-sister-location-8bf393ca2b.webp
+gotham city rush: /capas/arquivos/flash/gotham-city-rush-5217b56799.webp
+gravity duck: /capas/arquivos/flash/gravity-duck-d1a0ca309f.jpg
+hobo: /capas/arquivos/flash/hobo-27bfaa9124.webp
+jelly go: /capas/arquivos/flash/jelly-go-621d9a6c67.webp
+johnny upgrade: /capas/arquivos/flash/johnny-upgrade-8246363d08.webp
+learn to fly 3: /capas/arquivos/flash/learn-to-fly-3-4760e88b44.webp
+line rider: /capas/arquivos/flash/line-rider-cc1625b087.webp
+noitcelfer: /capas/arquivos/flash/noitcelfer-6ee9bedb8b.png
+papa louie when pizzas attack: /capas/arquivos/flash/papa-louie-when-pizzas-attack-2a37e4041e.jpg
+papas pizzeria: /capas/arquivos/flash/papas-pizzeria-3b64ee3e67.jpg
+penguin diner: /capas/arquivos/flash/penguin-diner-7a0d9ee212.webp
+penguin diner 2: /capas/arquivos/flash/penguin-diner-2-80e9fa847a.webp
+pipe riders: /capas/arquivos/flash/pipe-riders-407d533185.jpg
+pocket fighter nova: /capas/arquivos/flash/pocket-fighter-nova-0eefe8ce36.jpg
+qwop: /capas/arquivos/flash/qwop-758d707057.jpg
+raze: /capas/arquivos/flash/raze-0ac3e2ccd6.png
+riddle school: /capas/arquivos/flash/riddle-school-89ad825ccc.webp
+riddle school 2: /capas/arquivos/flash/riddle-school-2-368d441041.webp
+riddle school 3: /capas/arquivos/flash/riddle-school-3-71bd0ba806.jpg
+riddle school 4: /capas/arquivos/flash/riddle-school-4-6a5b627670.webp
+riddle school 5: /capas/arquivos/flash/riddle-school-5-52efa8c01c.jpg
+riddle transfer: /capas/arquivos/flash/riddle-transfer-8444d9da16.webp
+riddle transfer 2: /capas/arquivos/flash/riddle-transfer-2-f00754f08b.jpg
 rollercoaster creator: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 scrap metal heroes: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-shift: https://www5.minijuegosgratis.com/v3/games/thumbnails/9557_1.jpg
+shift: /capas/arquivos/flash/shift-aaa48f6700.webp
 shift 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-shift 3: https://www1.minijuegosgratis.com/v3/games/thumbnails/10687_1.jpg
-shopping cart hero: https://www3.minijuegosgratis.com/v3/games/thumbnails/12161_1.jpg
-shopping cart hero 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/20315_1.jpg
-snail bob: https://www4.minijuegosgratis.com/v3/games/thumbnails/18241_1.jpg
-sonny: https://www5.minijuegosgratis.com/v3/games/thumbnails/3797_1.jpg
-steambirds: https://www4.minijuegosgratis.com/v3/games/thumbnails/14867_1.jpg
-storm the house: https://www5.minijuegosgratis.com/v3/games/thumbnails/3947_1.jpg
+shift 3: /capas/arquivos/flash/shift-3-2edaa8c4be.webp
+shopping cart hero: /capas/arquivos/flash/shopping-cart-hero-daaab21338.webp
+shopping cart hero 3: /capas/arquivos/flash/shopping-cart-hero-3-2a146e420d.webp
+snail bob: /capas/arquivos/flash/snail-bob-6e3392acd5.jpg
+sonny: /capas/arquivos/flash/sonny-0662af9671.jpg
+steambirds: /capas/arquivos/flash/steambirds-1714941e6a.jpg
+storm the house: /capas/arquivos/flash/storm-the-house-e9dbdec307.jpg
 storm the house 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-strike force heroes: https://www1.minijuegosgratis.com/v3/games/thumbnails/21627_1.jpg
-strikeforce kitty: https://www5.minijuegosgratis.com/v3/games/thumbnails/204253_1.jpg
-strikeforce kitty 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/206779_1.jpg
-strikeforce kitty last stand: https://gamemedia.armorgames.com/17800/icn_heroimage.png
+strike force heroes: /capas/arquivos/flash/strike-force-heroes-50ff0a38b2.webp
+strikeforce kitty: /capas/arquivos/flash/strikeforce-kitty-3d1cf1f348.jpg
+strikeforce kitty 2: /capas/arquivos/flash/strikeforce-kitty-2-0742df2bfd.jpg
+strikeforce kitty last stand: /capas/arquivos/flash/strikeforce-kitty-last-stand-196989909f.png
 sugar sugar: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-sugar sugar 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/21807_1.jpg
-sugar sugar 3: https://gamemedia.armorgames.com/17769/icn_heroimage.png
-summon the hero: https://imgs2.dab3games.com/summon-the-hero1076.png
-super mario 63: https://www1.minijuegosgratis.com/v3/games/thumbnails/11683_1.jpg
-super mario flash 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/200401_1.jpg
-the impossible quiz: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3cd96c99-46c1-4ff0-b04a-82381ea07349/the-impossible-quiz-logo.png
-the impossible quiz 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/674fcb03268972a3a154e67bab44b70a/the-impossible-quiz-2-logo.jpeg
+sugar sugar 2: /capas/arquivos/flash/sugar-sugar-2-40fbc9e87a.jpg
+sugar sugar 3: /capas/arquivos/flash/sugar-sugar-3-e5136c0955.png
+summon the hero: /capas/arquivos/flash/summon-the-hero-a475dd29ef.webp
+super mario 63: /capas/arquivos/flash/super-mario-63-6f52995eee.webp
+super mario flash 2: /capas/arquivos/flash/super-mario-flash-2-9bfbcb23c3.webp
+the impossible quiz: /capas/arquivos/flash/the-impossible-quiz-26fee50bd9.png
+the impossible quiz 2: /capas/arquivos/flash/the-impossible-quiz-2-64afd3fee8.jpg
 the last stand: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-the world's hardest game: https://www3.minijuegosgratis.com/v3/games/thumbnails/17593_1.jpg
-the world's hardest game 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/17601_1.jpg
+the world's hardest game: /capas/arquivos/flash/the-world-s-hardest-game-cfa19a12af.webp
+the world's hardest game 2: /capas/arquivos/flash/the-world-s-hardest-game-2-21ce83720b.webp
 thing thing: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-thing thing 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/4971_1.jpg
-thing thing arena: https://www3.minijuegosgratis.com/v3/games/thumbnails/5741_1.jpg
-Toxic: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c4dc35d7d05f6cee8745267a43edfc12/toxic-logo.png
-toxic 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/11579_1.jpg
-truck loader: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/e115ce49e7a1ddf315cfef76e8a8d00c/truck-loader-logo.png
-truck loader 4: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/fd251a8775d6e414898e1a12492b30d6/truck-loader-4-logo.png
-truck loader 5: https://imgs2.dab3games.com/truck-loader-5-game.png
-wake up the box 4: https://gamemedia.armorgames.com/13331/icn_heroimage.png
-warfare 1917: https://www2.minijuegosgratis.com/v3/games/thumbnails/11159_1.jpg
-wonderputt: https://gamemedia.armorgames.com/12302/icn_heroimage.png
-zombotron: https://www3.minijuegosgratis.com/v3/games/thumbnails/18451_1.jpg
-learn to fly: https://img.flashlegacy.com/game-icons/JdVqQZdXv9/320x180.webp
-motherload: https://img.flashlegacy.com/game-icons/JdVqQ55qv9/320x180.webp
-age of defense 8: https://www.flashbackarcade.net/logos/age-of-defense-8.png
-animator: https://www.flashbackarcade.net/logos/animator.png
-animator 2: https://www.flashbackarcade.net/logos/animator-2.png
-bloons super monkey: https://www.flashbackarcade.net/logos/bloons-super-monkey.png
-bloons tower defence: https://www.flashbackarcade.net/logos/bloons-tower-defence.png
-bloons tower defence 2: https://browsercraft.com/img/games/covers/bloons-td-2.webp
-bloons tower defence 3: https://browsercraft.com/img/games/covers/bloons-td-3.webp
-bloons tower defence 4: https://browsercraft.com/images/games/covers/bloons-td-4.jpg
-bloons tower defence 5: https://browsercraft.com/img/games/covers/bloons-td-5.webp
-boxhead 2play rooms: https://www1.minijuegosgratis.com/v3/games/thumbnails/8333_7_sq.jpg
-desktop tower defense: https://images.launchbox-app.com/d48da71d-2fa1-443a-9509-64950fc3dcf3.png
-dont shoot the puppy: https://media.indiedb.com/images/members/4/3294/3293228/profile/flare.gif
-elephant quest: https://www4.minijuegosgratis.com/v3/games/thumbnails/17741_7_sq.jpg
-fish tales 2: https://www.flashbackarcade.net/logos/fish-tales-2.png
-fish tales deluxe edition: https://www.flashbackarcade.net/logos/fish-tales-deluxe-edition.png
-henry stickmin breaking the bank: https://www.flashbackarcade.net/logos/henry-stickmin-breaking-the-bank.png
-henry stickmin escaping the prison: https://www.flashbackarcade.net/logos/henry-stickmin-escaping-the-prison.png
-henry stickmin stealing the diamond: https://www.flashbackarcade.net/logos/henry-stickmin-stealing-the-diamond.png
-hobo 2: https://img.flashlegacy.com/game-icons/62ME6ppqkW/320x180.webp
+thing thing 2: /capas/arquivos/flash/thing-thing-2-a1c7445b94.jpg
+thing thing arena: /capas/arquivos/flash/thing-thing-arena-ca79f6d05a.jpg
+Toxic: /capas/arquivos/flash/toxic-fd14e0a645.jpg
+toxic 2: /capas/arquivos/flash/toxic-2-c0bfa6d478.jpg
+truck loader: /capas/arquivos/flash/truck-loader-89255df108.png
+truck loader 4: /capas/arquivos/flash/truck-loader-4-0c7fd9a4f3.png
+truck loader 5: /capas/arquivos/flash/truck-loader-5-b32887c261.webp
+wake up the box 4: /capas/arquivos/flash/wake-up-the-box-4-6ed115a14e.png
+warfare 1917: /capas/arquivos/flash/warfare-1917-d46bfb94c1.webp
+wonderputt: /capas/arquivos/flash/wonderputt-e701ef2a56.png
+zombotron: /capas/arquivos/flash/zombotron-06470af1ed.jpg
+learn to fly: /capas/arquivos/flash/learn-to-fly-26de499d4b.webp
+motherload: /capas/arquivos/flash/motherload-4e5f01a5f7.webp
+age of defense 8: /capas/arquivos/flash/age-of-defense-8-4efaeaf07e.png
+animator: /capas/arquivos/flash/animator-a8c0d8a256.png
+animator 2: /capas/arquivos/flash/animator-2-c6908563e7.png
+bloons super monkey: /capas/arquivos/flash/bloons-super-monkey-272ebabbb0.png
+bloons tower defence: /capas/arquivos/flash/bloons-tower-defence-0229c64a97.png
+bloons tower defence 2: /capas/arquivos/flash/bloons-tower-defence-2-a87d241ead.webp
+bloons tower defence 3: /capas/arquivos/flash/bloons-tower-defence-3-577805c0bd.webp
+bloons tower defence 4: /capas/arquivos/flash/bloons-tower-defence-4-565889099d.jpg
+bloons tower defence 5: /capas/arquivos/flash/bloons-tower-defence-5-e3d33bfc7c.webp
+boxhead 2play rooms: /capas/arquivos/flash/boxhead-2play-rooms-779a4aed26.webp
+desktop tower defense: /capas/arquivos/flash/desktop-tower-defense-c8d1f827ec.png
+dont shoot the puppy: /capas/arquivos/flash/dont-shoot-the-puppy-5c97ecfbc1.gif
+elephant quest: /capas/arquivos/flash/elephant-quest-c8b58f9763.jpg
+fish tales 2: /capas/arquivos/flash/fish-tales-2-4e043a3137.png
+fish tales deluxe edition: /capas/arquivos/flash/fish-tales-deluxe-edition-addbdbf7a0.png
+henry stickmin breaking the bank: /capas/arquivos/flash/henry-stickmin-breaking-the-bank-a882796b80.png
+henry stickmin escaping the prison: /capas/arquivos/flash/henry-stickmin-escaping-the-prison-9b33aa8180.png
+henry stickmin stealing the diamond: /capas/arquivos/flash/henry-stickmin-stealing-the-diamond-edb2cbdf78.png
+hobo 2: /capas/arquivos/flash/hobo-2-786e300601.webp
 hobo 3: https://img.pog.com/cloud/y8-thumbs/18830/big.gif
-interactive buddy: https://images.launchbox-app.com//7d9c9f87-98f7-490e-ba4a-9a81930e3e35.png
-learn 2 fly: https://browsercraft.com/images/games/covers/learn-to-fly-2.jpg
-mad arrow: https://img.bubblebox.com/mad-arrow-240.jpg
-madness interactive: https://browsercraft.com/img/games/covers/madness-interactive.webp
-nanaca crash: https://www4.minijuegosgratis.com/v3/games/thumbnails/3789_7_sq.jpg
-pandemic 2: https://www.canopian.com/media/icons/pandemic2.jpg
-pc breakdown: https://cdn2.kongcdn.com/game_icons/0049/4938/PC-Breakdown_1.jpg?i10c=img.resize%28width%3A250%29
-portal flash: https://www2.minijuegosgratis.com/v3/games/thumbnails/217936_7_sq.jpg
-snake: https://www2.minijuegosgratis.com/v3/games/thumbnails/1619_7_sq.jpg
-stick rpg: https://images.launchbox-app.com//0623922d-0cab-4ca7-93fd-75f7f67dcf5c.jpg
-super mario bros crossover 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/200515_7_sq.jpg
-the fancy pants adventure 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/7765_7_sq.jpg
-super mario bros crossover 3: https://www.numuki.com/game/card/super-mario-crossover-3-977.webp
-super mario flash 4: https://www.flashbackarcade.net/logos/super-mario-flash-4.png
-the fancy pants adventure 1: https://www.numuki.com/game/card/the-fancy-pants-adventures-2559.webp
-showdown: https://upload.wikimedia.org/wikipedia/en/1/11/UltimateShowdown_GroupShot.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original
-super mario flash by povetpu games: https://archive.org/serve/adobeflash-supermarioflash/adobeflash-supermarioflash_screenshot.gif
-super mario flash by smf creator: https://static.wikia.nocookie.net/levelpalace/images/9/96/SMF_title.png/revision/latest?cb=20170707084928
-super mario flash 4: https://www.flashbackarcade.net/logos/super-mario-flash-4.png
-the fancy pants adventure 3: https://www.speedrun.com/static/game/o6glo9d2/cover.png?v=41f2f64
-turtle: https://i.ytimg.com/vi/mSEdsuvl5SI/maxresdefault.jpg
+interactive buddy: /capas/arquivos/flash/interactive-buddy-1798d10a85.png
+learn 2 fly: /capas/arquivos/flash/learn-2-fly-9e006398f7.jpg
+mad arrow: /capas/arquivos/flash/mad-arrow-cc8daa265b.jpg
+madness interactive: /capas/arquivos/flash/madness-interactive-3a129fb913.webp
+nanaca crash: /capas/arquivos/flash/nanaca-crash-64aaf932c2.jpg
+pandemic 2: /capas/arquivos/flash/pandemic-2-19afc66b89.jpg
+pc breakdown: /capas/arquivos/flash/pc-breakdown-2cec6e438d.avif
+portal flash: /capas/arquivos/flash/portal-flash-b857896ac3.jpg
+snake: /capas/arquivos/flash/snake-7047da9fec.jpg
+stick rpg: /capas/arquivos/flash/stick-rpg-8dbde21337.jpg
+super mario bros crossover 3: /capas/arquivos/flash/super-mario-bros-crossover-3-50294cc75d.webp
+the fancy pants adventure 2: /capas/arquivos/flash/the-fancy-pants-adventure-2-0ce1a84aaa.jpg
+super mario bros crossover 3: /capas/arquivos/flash/super-mario-bros-crossover-3-07af456461.webp
+super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.png
+the fancy pants adventure 1: /capas/arquivos/flash/the-fancy-pants-adventure-1-527a80206d.webp
+showdown: /capas/arquivos/flash/showdown-e5a6e02808.png
+super mario flash by povetpu games: /capas/arquivos/flash/super-mario-flash-by-povetpu-games-1a9343f8b8.gif
+super mario flash by smf creator: /capas/arquivos/flash/super-mario-flash-by-smf-creator-6385da9f8b.webp
+super mario flash 4: /capas/arquivos/flash/super-mario-flash-4-1f4f45aebc.png
+the fancy pants adventure 3: /capas/arquivos/flash/the-fancy-pants-adventure-3-92285d3d8c.webp
+turtle: /capas/arquivos/flash/turtle-61af86bdc8.jpg
 
-vex: https://picon.ngfiles.com/609000/flash_609073_card.webp?f1689251481
+vex: /capas/arquivos/flash/vex-1723f1f785.webp

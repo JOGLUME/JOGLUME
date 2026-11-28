@@ -1,435 +1,435 @@
 # Capas verificadas
-1 on 1 soccer: https://www2.minijuegosgratis.com/v3/games/thumbnails/7461_1.jpg
-10 minutes till dawn: https://www3.minijuegosgratis.com/v3/games/thumbnails/241376_1.jpg
-1v1.lol: https://imgs2.dab3games.com/1v1-lol-game30.png
-2048: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/cb8c967c-4a78-4ffa-8506-cbac69746f4f/2048-logo.png
-3D flight simulator: https://www1.minijuegosgratis.com/v3/games/thumbnails/226175_1.jpg
-3d free kick: https://imgs2.dab3games.com/3d-free-kick-game.jpg
-Achievement Unlocked 2: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT23CyNjELv_ZoIb7cistQHO2pBk03788oW2o4IeRZFqNoi5Li0j79gXps&s=10
-Achievement Unlocked 3: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr4jRT357c-gpxuP0426RP6KSJF3NaHsNSGi05Yxb6LaVorInvBNMrICQ&s=10
-Achievement Unlocked: https://jayisgames.com/images/psychotronic_achievementunlocked_title.gif
-age of war 2: https://imgs2.dab3games.com/age-of-war-2430.png
-Age of War: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=94,height=94,fit=cover,f=auto/daa4e209c1087cca68f8882c8d2c0f02/age-of-war-logo.png
-alien hominid: https://www3.minijuegosgratis.com/v3/games/thumbnails/413_1.jpg
-among us: https://www5.minijuegosgratis.com/v3/games/thumbnails/236378_1.jpg
-angry birds showdown: https://www1.minijuegosgratis.com/v3/games/thumbnails/256194_1.jpg
-angry birds space: https://www1.minijuegosgratis.com/v3/games/thumbnails/22229_1.jpg
-angry birds: https://www1.minijuegosgratis.com/v3/games/thumbnails/17597_1.jpg
-awesome tanks 2: https://gamemedia.armorgames.com/13711/icn_heroimage.png
-awesome tanks: https://gamemedia.armorgames.com/12812/icn_heroimage.png
-backrooms: https://www5.minijuegosgratis.com/v3/games/thumbnails/241638_1.jpg
-bacon may die: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/17df6b00cb00e8f35b846081a8b7b24d/bacon-may-die-logo.png
-bad ice cream 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/fdc7b1932bbc1b9e90c21fb0706be765/bad-ice-cream-2-logo.png
-bad ice cream 3: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/85cc703e2494ba5cff2091e93424c580/bad-ice-cream-3-logo.png
-bad ice cream: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/1cdb5c1a8c09ec5f8052a6c12bf6c79b/bad-ice-cream-logo.png
-baldis basics: https://imgs2.dab3games.com/baldi-basics-game-ft.png
-bank robbery 2: https://www4.minijuegosgratis.com/v3/games/thumbnails/243793_1.jpg
-bank robbery 3: https://www5.minijuegosgratis.com/v3/games/thumbnails/245429_1.jpg
-basket random: https://imgs2.dab3games.com/basket-random-game15.png
-basketball legends: https://www3.minijuegosgratis.com/v3/games/thumbnails/216215_1.jpg
-basketball stars: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/bc02c9cdfc5b424ddf343b01edf791ce/basketball-stars-logo.png
-big ice tower tiny square: https://www2.minijuegosgratis.com/v3/games/thumbnails/222940_1.jpg
-big tower tiny square 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/39ac52c2875b60b19bd398b533d6f3ea/big-tower-tiny-square-2-logo.png
-big tower tiny square: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b866722b6e785c2ae8dcb0c5bc288b8d/big-tower-tiny-square-logo.png
-blocky snakes: https://www3.minijuegosgratis.com/v3/games/thumbnails/228782_1.jpg
-bloons TD 3: https://imgs2.dab3games.com/bloons-td-3100.png
-bloons TD 4: https://imgs2.dab3games.com/bloons-td-422.png
-bloons TD 5: https://gamemedia.armorgames.com/17839/icn_heroimage.png
-bloons TD: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b92e2d42ddd56ac985096773c09a0936/bloons-td-logo.png
-bloons: https://imgs2.dab3games.com/bloons-game483.png
+1 on 1 soccer: /capas/arquivos/html5/1-on-1-soccer-0183400906.webp
+10 minutes till dawn: /capas/arquivos/html5/10-minutes-till-dawn-e25aec8c66.jpg
+1v1.lol: /capas/arquivos/html5/1v1-lol-2fa10682a2.png
+2048: /capas/arquivos/html5/2048-103d20842c.png
+3D flight simulator: /capas/arquivos/html5/3d-flight-simulator-dae4c5c3b2.jpg
+3d free kick: /capas/arquivos/html5/3d-free-kick-e374cee751.jpg
+Achievement Unlocked 2: /capas/arquivos/html5/achievement-unlocked-2-60012066ae.jpg
+Achievement Unlocked 3: /capas/arquivos/html5/achievement-unlocked-3-6747aa0208.jpg
+Achievement Unlocked: /capas/arquivos/html5/achievement-unlocked-03fd14a532.gif
+age of war 2: /capas/arquivos/html5/age-of-war-2-d7236a420b.webp
+Age of War: /capas/arquivos/html5/age-of-war-f0f64460d0.avif
+alien hominid: /capas/arquivos/html5/alien-hominid-bd84dd9ad0.webp
+among us: /capas/arquivos/html5/among-us-d752d765c8.webp
+angry birds showdown: /capas/arquivos/html5/angry-birds-showdown-2b754da3d6.webp
+angry birds space: /capas/arquivos/html5/angry-birds-space-9744dbad79.jpg
+angry birds: /capas/arquivos/html5/angry-birds-9d9cc3f203.webp
+awesome tanks 2: /capas/arquivos/html5/awesome-tanks-2-991ff96119.png
+awesome tanks: /capas/arquivos/html5/awesome-tanks-9c611e844e.png
+backrooms: /capas/arquivos/html5/backrooms-05b729103f.webp
+bacon may die: /capas/arquivos/html5/bacon-may-die-c49fc830e5.png
+bad ice cream 2: /capas/arquivos/html5/bad-ice-cream-2-2d9155d2ea.jpg
+bad ice cream 3: /capas/arquivos/html5/bad-ice-cream-3-3d3eb465d0.jpg
+bad ice cream: /capas/arquivos/html5/bad-ice-cream-846f04d2c1.jpg
+baldis basics: /capas/arquivos/html5/baldis-basics-5406fd5971.webp
+bank robbery 2: /capas/arquivos/html5/bank-robbery-2-994adec86a.jpg
+bank robbery 3: /capas/arquivos/html5/bank-robbery-3-b87ccfbd7b.webp
+basket random: /capas/arquivos/html5/basket-random-a978434051.png
+basketball legends: /capas/arquivos/html5/basketball-legends-de4908c3c8.jpg
+basketball stars: /capas/arquivos/html5/basketball-stars-2374c79ecd.png
+big ice tower tiny square: /capas/arquivos/html5/big-ice-tower-tiny-square-b302d3105b.webp
+big tower tiny square 2: /capas/arquivos/html5/big-tower-tiny-square-2-b97bd18385.jpg
+big tower tiny square: /capas/arquivos/html5/big-tower-tiny-square-a9ecae54c3.png
+blocky snakes: /capas/arquivos/html5/blocky-snakes-ad23d746f5.jpg
+bloons TD 3: /capas/arquivos/html5/bloons-td-3-2d7ebe6817.webp
+bloons TD 4: /capas/arquivos/html5/bloons-td-4-824bfe5459.webp
+bloons TD 5: /capas/arquivos/html5/bloons-td-5-a9d1aaa67c.png
+bloons TD: /capas/arquivos/html5/bloons-td-21d8051098.jpg
+bloons: /capas/arquivos/html5/bloons-d39b12ba31.webp
 bloxorz: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-blumgi racers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/dbeb9170182271f87ecd5626b68a73aa/blumgi-racers-logo.png
-blumgi rocket: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/672fb98802b00740e3c885cb2b31fc51/blumgi-rocket-logo.png
-bob the robber 2: https://imgs2.dab3games.com/bob-the-robber-2-game.png
-bob the robber 5: https://imgs2.dab3games.com/bob-the-robber-5-game-ti1.jpg
-bob the robber: https://imgs2.dab3games.com/bob-the-robber-game.jpg
-bouncy motors: https://imgs2.dab3games.com/bouncy-motors-ft72.png
+blumgi racers: /capas/arquivos/html5/blumgi-racers-09d4d7d2c2.jpg
+blumgi rocket: /capas/arquivos/html5/blumgi-rocket-654e3363d2.png
+bob the robber 2: /capas/arquivos/html5/bob-the-robber-2-c30e85a185.webp
+bob the robber 5: /capas/arquivos/html5/bob-the-robber-5-ac3e650c6b.jpg
+bob the robber: /capas/arquivos/html5/bob-the-robber-ccb4e1b96b.jpg
+bouncy motors: /capas/arquivos/html5/bouncy-motors-ab171f13b6.png
 boxhead the zombie wars: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-boxing random: https://imgs2.dab3games.com/boxing-random-game43.png
-breaking the bank: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/0f80f3388aabb6153981b749df08c7fc6048d5234a40e9e88d7afc73178b451e/breaking-the-bank-logo.png
-bubble shooter: https://tcf.admeen.org/game/500/307/80x80/bubble-shooter.avif
-bubble tanks 2: https://gamemedia.armorgames.com/1920/icn_heroimage.png
+boxing random: /capas/arquivos/html5/boxing-random-035b5b6db5.png
+breaking the bank: /capas/arquivos/html5/breaking-the-bank-64df678b4b.png
+bubble shooter: /capas/arquivos/html5/bubble-shooter-de8d49c718.avif
+bubble tanks 2: /capas/arquivos/html5/bubble-tanks-2-2fe025a3ba.png
 bubble tanks: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-build the bridge: https://www2.minijuegosgratis.com/v3/games/thumbnails/208906_1.jpg
-burrito bison launcha libre: https://www4.minijuegosgratis.com/v3/games/thumbnails/217998_1.jpg
+build the bridge: /capas/arquivos/html5/build-the-bridge-861cbab5da.jpg
+burrito bison launcha libre: /capas/arquivos/html5/burrito-bison-launcha-libre-05b5364ac2.webp
 canabalt: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-capybara clicker: https://imgs2.dab3games.com/capa-clicker45.png
+capybara clicker: /capas/arquivos/html5/capybara-clicker-0cdd27dbdb.png
 chaos faction 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-checkers: https://imgs2.dab3games.com/checkers-game.jpg
-circloO 2: https://imgs2.dab3games.com/circloo-2-game.png
-circloO: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/971353830f129fd3f1446398792e6997/circloo-logo.png
-clash of vikings: https://imgs2.dab3games.com/clash-of-vikings-game.jpg
-cleanup io: https://www5.minijuegosgratis.com/v3/games/thumbnails/229560_1.jpg
-cluster rush: https://www2.minijuegosgratis.com/v3/games/thumbnails/227682_1.jpg
+checkers: /capas/arquivos/html5/checkers-eb6b6787a0.jpg
+circloO 2: /capas/arquivos/html5/circloo-2-2697adb4ab.webp
+circloO: /capas/arquivos/html5/circloo-4c4a7f74e6.jpg
+clash of vikings: /capas/arquivos/html5/clash-of-vikings-3f68b110fe.jpg
+cleanup io: /capas/arquivos/html5/cleanup-io-2b9e9c7c35.jpg
+cluster rush: /capas/arquivos/html5/cluster-rush-158e14e5e9.webp
 commando 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 commando: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-cookie clicker: https://imgs2.dab3games.com/cookie-clicker-game.png
-crazy cars: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/2bc8004fcbb4387908a636e2a9d9ab4a/crazy-cars-logo.png
-crazy crash landing: https://www1.minijuegosgratis.com/v3/games/thumbnails/252520_1.jpg
-crazy motorcycle: https://imgs2.dab3games.com/mine-bike-ft46.png
-crossy road: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/76fc1b000203faf71b77a75b10022142/crossy-road-logo.png
-crush the castle 2: https://gamemedia.armorgames.com/6137/icn_heroimage.png
-crush the castle players pack: https://www4.minijuegosgratis.com/v3/games/thumbnails/13673_1.jpg
-crush the castle: https://imgs2.dab3games.com/crush-the-castle-game.png
+cookie clicker: /capas/arquivos/html5/cookie-clicker-7c8547e910.webp
+crazy cars: /capas/arquivos/html5/crazy-cars-5b6becc181.jpg
+crazy crash landing: /capas/arquivos/html5/crazy-crash-landing-523bc40483.webp
+crazy motorcycle: /capas/arquivos/html5/crazy-motorcycle-57d0852b65.png
+crossy road: /capas/arquivos/html5/crossy-road-034559a3b4.jpg
+crush the castle 2: /capas/arquivos/html5/crush-the-castle-2-1fe985815a.webp
+crush the castle players pack: /capas/arquivos/html5/crush-the-castle-players-pack-69d834e844.jpg
+crush the castle: /capas/arquivos/html5/crush-the-castle-027c37e704.webp
 cursed treasure: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-cut the rope 2: https://imgs2.dab3games.com/cut-the-rope-2-game-rzg.jpg
-cut the rope time travel: https://www2.minijuegosgratis.com/v3/games/thumbnails/209122_1.jpg
-cut the rope: https://imgs2.dab3games.com/cut-the-rope-2-game-rzg.jpg
-dad n me: https://www2.minijuegosgratis.com/v3/games/thumbnails/4645_1.jpg
-dadish 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/6ed55cd1536c1db201504ccf1b2fb5af/dadish-2-logo.png
-dadish 3: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/85dc73df88e2a56087f7f98217c92721/dadish-3-logo.png
-dadish: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/6bb56bc01338e59c549454759281f4bf/dadish-logo.jpeg
-deadly descent: https://www4.minijuegosgratis.com/v3/games/thumbnails/247679_1.jpg
-death chase: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/f8b1efb6-98f2-4ec6-9d65-59f4b34061bc/death-chase-logo.png
-death run 3D: https://www3.minijuegosgratis.com/v3/games/thumbnails/206385_1.jpg
+cut the rope 2: /capas/arquivos/html5/cut-the-rope-2-e3cec3c854.jpg
+cut the rope time travel: /capas/arquivos/html5/cut-the-rope-time-travel-fc1de02718.webp
+cut the rope: /capas/arquivos/html5/cut-the-rope-cc05619fea.jpg
+dad n me: /capas/arquivos/html5/dad-n-me-996f0bb25f.webp
+dadish 2: /capas/arquivos/html5/dadish-2-d9aae68abd.jpg
+dadish 3: /capas/arquivos/html5/dadish-3-97f1833032.jpg
+dadish: /capas/arquivos/html5/dadish-1a87696377.jpg
+deadly descent: /capas/arquivos/html5/deadly-descent-b4dd8714f1.webp
+death chase: /capas/arquivos/html5/death-chase-4f83117044.jpg
+death run 3D: /capas/arquivos/html5/death-run-3d-d9018e7a09.jpg
 demolition city 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-demolition derby crash racing: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/23bf0335ca2fb802241afe654f997fe9/demolition-derby-crash-racing-logo.png
-dino run: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/777ba4f6c817ab66516f768a111109d8/dino-run-logo.png
-dont escape 2: https://gamemedia.armorgames.com/17657/icn_heroimage.png
-dont escape 3: https://gamemedia.armorgames.com/17813/icn_heroimage.png
-dont escape: https://gamemedia.armorgames.com/15214/icn_heroimage.png
-doodle jump: https://imgs2.dab3games.com/doodle-jump-game-2wt.jpg
-doom: https://www2.minijuegosgratis.com/v3/games/thumbnails/2337_1.jpg
-draw climber: https://imgs2.dab3games.com/draw-climber-game-ft.png
-dreadhead parkour: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/5f983c03072b3e1997e214130a98a199/dreadhead-parkour-logo.png
-drift boss: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/baf55f009fd63dd63c760a5dcfe79615/drift-boss-logo.png
-drive mad: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/591d984dcac4fb694f3f8195bb8f6118/drive-mad-logo.png
-duck life 2: https://www5.minijuegosgratis.com/v3/games/thumbnails/249603_1.jpg
-duck life 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/249605_1.jpg
-duck life 4: https://www3.minijuegosgratis.com/v3/games/thumbnails/20283_1.jpg
-duck life: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d0048d89-e4fa-4adb-9c77-adc51e4e1c6b/duck-life-logo.png
-ducklings io: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/a55d935638969875b674471530c0e0a1/ducklings-io-logo.png
-eagle ride: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/384075776683597e6bbd2fee4508035c/eagle-ride-logo.png
-earn to die: https://gamemedia.armorgames.com/12635/icn_heroimage.png
-eggy car: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/31c77e068ee7affb4b077adb88f4435c/eggy-car-logo.png
-elastic face: https://imgs2.dab3games.com/elastic-face-game2.png
-electricman 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/7517_1.jpg
-empires of arkeia: https://www2.minijuegosgratis.com/v3/games/thumbnails/21783_1.jpg
+demolition derby crash racing: /capas/arquivos/html5/demolition-derby-crash-racing-03ebfe8927.png
+dino run: /capas/arquivos/html5/dino-run-bab61860d5.jpg
+dont escape 2: /capas/arquivos/html5/dont-escape-2-e8c9d0eb1c.webp
+dont escape 3: /capas/arquivos/html5/dont-escape-3-1c838fae73.png
+dont escape: /capas/arquivos/html5/dont-escape-70d6f46d3b.png
+doodle jump: /capas/arquivos/html5/doodle-jump-8562d7996c.jpg
+doom: /capas/arquivos/html5/doom-3d6aad3be1.jpg
+draw climber: /capas/arquivos/html5/draw-climber-de71ca7682.webp
+dreadhead parkour: /capas/arquivos/html5/dreadhead-parkour-f535f0e485.jpg
+drift boss: /capas/arquivos/html5/drift-boss-6ce61f57c2.png
+drive mad: /capas/arquivos/html5/drive-mad-14d4c92001.png
+duck life 2: /capas/arquivos/html5/duck-life-2-829ae5a3d8.webp
+duck life 3: /capas/arquivos/html5/duck-life-3-19cf1e612f.webp
+duck life 4: /capas/arquivos/html5/duck-life-4-59fcdbae3b.webp
+duck life: /capas/arquivos/html5/duck-life-db74e82ef1.png
+ducklings io: /capas/arquivos/html5/ducklings-io-864b59131c.jpg
+eagle ride: /capas/arquivos/html5/eagle-ride-e748d4c3f0.jpg
+earn to die: /capas/arquivos/html5/earn-to-die-70cafdc1ab.png
+eggy car: /capas/arquivos/html5/eggy-car-0ad10f6142.png
+elastic face: /capas/arquivos/html5/elastic-face-f4888e51b8.webp
+electricman 2: /capas/arquivos/html5/electricman-2-205760d748.webp
+empires of arkeia: /capas/arquivos/html5/empires-of-arkeia-da067c5c31.jpg
 epic battle fantasy: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-escape road 3: https://www2.minijuegosgratis.com/v3/games/thumbnails/256892_1.jpg
-escaping the prison: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b0940b784e8eb55a3e40327e1afb42d5256045bf6601515f02c6fe45ab49e56c/escaping-the-prison-logo.png
-eugenes life: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/91b04c55833b081b68886bc46bc7cec3/eugenes-life-logo.png
+escape road 3: /capas/arquivos/html5/escape-road-3-0331555da6.webp
+escaping the prison: /capas/arquivos/html5/escaping-the-prison-3631c3029b.png
+eugenes life: /capas/arquivos/html5/eugenes-life-a7cd0885f6.png
 exit path: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-extreme pamplona: https://www1.minijuegosgratis.com/v3/games/thumbnails/8449_1.jpg
-factory balls: https://www4.minijuegosgratis.com/v3/games/thumbnails/9109_1.jpg
-fireblob: https://www1.minijuegosgratis.com/v3/games/thumbnails/238309_1.jpg
-fireboy and watergirl 2: https://imgs2.dab3games.com/fireboy-watergirl-2-game-ft.png
-fireboy and watergirl 3: https://imgs2.dab3games.com/fireboy-and-watergirl-3-game.jpg
-fireboy and watergirl 4: https://imgs2.dab3games.com/fireboy-watergirl-kiss-new.png
-fireboy and watergirl: https://tcf.admeen.org/game/13000/12674/80x80/fireboy-and-watergirl-1-forest-temple.avif
-flappy bird: https://imgs2.dab3games.com/flappy-birds-game.jpg
-fleeing the complex: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4e0cead7fe859cc9ce2a80ea46dd16c8c9be25f574ed2d0b82f27cb911d81b36/fleeing-the-complex-logo.png
-fnaf 2: https://store-images.s-microsoft.com/image/apps.18293.13578174030071833.ced2a7cf-09b3-4d12-8621-229829d1aa41.eb904133-f4a5-44f7-8298-20d85e074878
-football bros: https://www3.minijuegosgratis.com/v3/games/thumbnails/252286_1.jpg
-football legends: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c6e0f5e01cd4cbd95ec12dd54c881a89/football-legends-logo.png
+extreme pamplona: /capas/arquivos/html5/extreme-pamplona-5fc372b455.jpg
+factory balls: /capas/arquivos/html5/factory-balls-a298f4affb.webp
+fireblob: /capas/arquivos/html5/fireblob-917d932206.jpg
+fireboy and watergirl 2: /capas/arquivos/html5/fireboy-and-watergirl-2-2ef1fe7210.webp
+fireboy and watergirl 3: /capas/arquivos/html5/fireboy-and-watergirl-3-d59fb8fceb.jpg
+fireboy and watergirl 4: /capas/arquivos/html5/fireboy-and-watergirl-4-6091f0cc0b.webp
+fireboy and watergirl: /capas/arquivos/html5/fireboy-and-watergirl-3b91266990.avif
+flappy bird: /capas/arquivos/html5/flappy-bird-e12325ab64.jpg
+fleeing the complex: /capas/arquivos/html5/fleeing-the-complex-e49e79cbd2.png
+fnaf 2: /capas/arquivos/html5/fnaf-2-44c81256ce.jpg
+football bros: /capas/arquivos/html5/football-bros-4f3bdb5ae7.webp
+football legends: /capas/arquivos/html5/football-legends-eb954add5f.png
 fragger: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-free rider 3: https://www5.minijuegosgratis.com/v3/games/thumbnails/23743_1.jpg
-friday night funkin: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/0cd0c8bc4dc15c069dba7ccfb6809f6d/friday-night-funkin-logo.png
-fruit ninja: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c4dc286c30b8fbde45a0b5d4fe6f2146/fruit-ninja-logo.png
-funny mad racing: https://www3.minijuegosgratis.com/v3/games/thumbnails/247473_1.jpg
-funny shooter 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/894abba63a6b23fed823f404831f444f/funny-shooter-2-logo.jpeg
-gemcraft: https://gamemedia.armorgames.com/1716/icn_heroimage.png
-geometry dash lite: https://imgs2.dab3games.com/geo-lite-game34.png
-geometry dash: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/a99ca47ce2baa9c0e44061445b430ba5/geometry-dash-logo.png
-geometry vibes: https://www5.minijuegosgratis.com/v3/games/thumbnails/251880_1.jpg
-get on top: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3078616e30ecc5f326bd8e6cad728a03/get-on-top-logo.png
-getaway shootout: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/7e6806e76a4f8ad5b7a8ab8d1d42a74b/getaway-shootout-logo.png
-granny: https://www4.minijuegosgratis.com/v3/games/thumbnails/229316_1.jpg
+free rider 3: /capas/arquivos/html5/free-rider-3-65c0a40526.webp
+friday night funkin: /capas/arquivos/html5/friday-night-funkin-758a568292.png
+fruit ninja: /capas/arquivos/html5/fruit-ninja-393e777077.jpg
+funny mad racing: /capas/arquivos/html5/funny-mad-racing-a6b3ae53c9.jpg
+funny shooter 2: /capas/arquivos/html5/funny-shooter-2-c6d1365f38.jpg
+gemcraft: /capas/arquivos/html5/gemcraft-ee86381678.png
+geometry dash lite: /capas/arquivos/html5/geometry-dash-lite-c1fd5a1ad9.webp
+geometry dash: /capas/arquivos/html5/geometry-dash-bd8fad5ef5.png
+geometry vibes: /capas/arquivos/html5/geometry-vibes-92157fe493.webp
+get on top: /capas/arquivos/html5/get-on-top-eb990f5374.png
+getaway shootout: /capas/arquivos/html5/getaway-shootout-88b7ce8e9b.png
+granny: /capas/arquivos/html5/granny-397c3409fe.webp
 gravity duck: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-guess their answer: https://imgs2.dab3games.com/guesanswer18.png
-hanger 2: https://imgs2.dab3games.com/hanger-2-game.png
-happy wheels: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/bdeea6562dcab80a1905969266b0de38/happy-wheels-logo.png
-helix jump: https://imgs2.dab3games.com/helix-jump-game-ft.png
-highway traffic: https://imgs2.dab3games.com/highway-traffic-game944.png
-hill climb racing lite: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b87616bb88c0e3cb4c150c59fdc767fa/hill-climb-racing-lite-logo.png
+guess their answer: /capas/arquivos/html5/guess-their-answer-3c9add185f.png
+hanger 2: /capas/arquivos/html5/hanger-2-b955d2a5d9.webp
+happy wheels: /capas/arquivos/html5/happy-wheels-1385b53e17.jpg
+helix jump: /capas/arquivos/html5/helix-jump-50bd2e4b75.webp
+highway traffic: /capas/arquivos/html5/highway-traffic-d29fa33c47.webp
+hill climb racing lite: /capas/arquivos/html5/hill-climb-racing-lite-24435a6f01.jpg
 hobo: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-hole io: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/6a2eb719b17f667cda6680a8bb2f4e40/hole-io-logo.jfif
-house of hazards: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/0609b0ba2889859b21cf47ca205818fe/house-of-hazards-logo.png
-hover racer drive: https://www1.minijuegosgratis.com/v3/games/thumbnails/253161_1.jpg
-idle breakout: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/59a42104cf89164d41ed231574452322/idle-breakout-logo.png
-infiltrating the airship: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/680d89360540e68fb8d45babd5441c7d95e4879a1e9cd7d28399ff1f52616481/infiltrating-the-airship-logo.png
-iron snout: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/7a7e22aab4280a3e2268a9005a42f986/iron-snout-logo.png
-jacksmith: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ebe99c6629baa3ea5f4d9c13f36a37bb/jacksmith-logo.png
-jelly go: https://www4.minijuegosgratis.com/v3/games/thumbnails/200711_1.jpg
-jetpack joyride: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d5d34cb9ce7b617b93338982aa0958ab/jetpack-joyride-logo.png
-johnny trigger: https://imgs2.dab3games.com/johnny-trigger-game.png
-johnny upgrade: https://imgs2.dab3games.com/johnny-upgrade-game.png
-jumping shell: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/8c089d8a9ee0c1715ce06261d27ab0a4/jumping-shell-logo.png
-karate bros: https://www4.minijuegosgratis.com/v3/games/thumbnails/252328_1.jpg
-kart bros: https://www4.minijuegosgratis.com/v3/games/thumbnails/253883_1.jpg
-kingdom rush: https://gamemedia.armorgames.com/12141/icn_heroimage.png
-learn to fly 2: https://imgs2.dab3games.com/learn-fly-216.png
-learn to fly 3: https://gamemedia.armorgames.com/17987/icn_heroimage.png
-learn to fly idle: https://www1.minijuegosgratis.com/v3/games/thumbnails/203260_1.jpg
-learn to fly: https://imgs2.dab3games.com/learn-to-fly13.png
-level devil: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/701e10b108ed7a0c68c738c46c9a705a/level-devil-logo.png
-line rider: https://www4.minijuegosgratis.com/v3/games/thumbnails/7159_1.jpg
-little alchemy 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/89025597b6c25bc9a444459fa0b3eb9a/little-alchemy-2-logo.jpg
-madalin stunt cars 2: https://www5.minijuegosgratis.com/v3/games/thumbnails/216593_1.jpg
-madness project nexus: https://www4.minijuegosgratis.com/v3/games/thumbnails/20657_1.jpg
-merge round racers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/95591e5bccd80fec43b4f7ae5b9a40c1/merge-round-racers-logo.png
-Minecraft — Alpha 1.2.6: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Beta 1.3: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Indev: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Versão 1.12 WASM: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Versão 1.12: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Versão 1.5: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Versão 1.8 WASM: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-Minecraft — Versão 1.8: https://store-images.s-microsoft.com/image/apps.53095.13850085746326678.06e2dc5c-7997-46e9-a8e6-0e48b57cb13b.419e3c9d-9dd3-4a28-a9f3-a12350215871
-minesweeper: https://imgs2.dab3games.com/minesweeper-game.jpg
-monkey mart: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/93142510b4eb8a5b81fc264e31c00b88/monkey-mart-logo.png
+hole io: /capas/arquivos/html5/hole-io-a39578af76.jpg
+house of hazards: /capas/arquivos/html5/house-of-hazards-371b667870.jpg
+hover racer drive: /capas/arquivos/html5/hover-racer-drive-a5a54d1a49.jpg
+idle breakout: /capas/arquivos/html5/idle-breakout-e2d9ee7ad5.png
+infiltrating the airship: /capas/arquivos/html5/infiltrating-the-airship-bfa70546f8.jpg
+iron snout: /capas/arquivos/html5/iron-snout-dd1f4482c2.png
+jacksmith: /capas/arquivos/html5/jacksmith-76c7fb61cc.jpg
+jelly go: /capas/arquivos/html5/jelly-go-621d9a6c67.webp
+jetpack joyride: /capas/arquivos/html5/jetpack-joyride-97b69e9d08.png
+johnny trigger: /capas/arquivos/html5/johnny-trigger-5fa6dac996.webp
+johnny upgrade: /capas/arquivos/html5/johnny-upgrade-caaaaeaeec.webp
+jumping shell: /capas/arquivos/html5/jumping-shell-7c3e394696.png
+karate bros: /capas/arquivos/html5/karate-bros-2930dcd6f9.jpg
+kart bros: /capas/arquivos/html5/kart-bros-8fd26488d8.webp
+kingdom rush: /capas/arquivos/html5/kingdom-rush-da5e5f2d81.webp
+learn to fly 2: /capas/arquivos/html5/learn-to-fly-2-5d489737ca.png
+learn to fly 3: /capas/arquivos/html5/learn-to-fly-3-5d8214d3a2.png
+learn to fly idle: /capas/arquivos/html5/learn-to-fly-idle-1ea31787e5.jpg
+learn to fly: /capas/arquivos/html5/learn-to-fly-3dcf6d51a7.png
+level devil: /capas/arquivos/html5/level-devil-f4d0fe8c2e.png
+line rider: /capas/arquivos/html5/line-rider-cc1625b087.webp
+little alchemy 2: /capas/arquivos/html5/little-alchemy-2-fbe6a83d9d.jpg
+madalin stunt cars 2: /capas/arquivos/html5/madalin-stunt-cars-2-f1491658ba.jpg
+madness project nexus: /capas/arquivos/html5/madness-project-nexus-8654a38559.webp
+merge round racers: /capas/arquivos/html5/merge-round-racers-35e8e3a70c.png
+Minecraft — Alpha 1.2.6: /capas/arquivos/html5/minecraft-alpha-1-2-6-a18caf434c.jpg
+Minecraft — Beta 1.3: /capas/arquivos/html5/minecraft-beta-1-3-fa2c533746.jpg
+Minecraft — Indev: /capas/arquivos/html5/minecraft-indev-8f416cbd9b.jpg
+Minecraft — Versão 1.12 WASM: /capas/arquivos/html5/minecraft-vers-o-1-12-wasm-d412d15b95.jpg
+Minecraft — Versão 1.12: /capas/arquivos/html5/minecraft-vers-o-1-12-d4bdbbf241.jpg
+Minecraft — Versão 1.5: /capas/arquivos/html5/minecraft-vers-o-1-5-f3d63419a5.jpg
+Minecraft — Versão 1.8 WASM: /capas/arquivos/html5/minecraft-vers-o-1-8-wasm-3e07b60b7e.jpg
+Minecraft — Versão 1.8: /capas/arquivos/html5/minecraft-vers-o-1-8-3fb226423c.jpg
+minesweeper: /capas/arquivos/html5/minesweeper-b0bab7d631.jpg
+monkey mart: /capas/arquivos/html5/monkey-mart-fddb159ec0.jpg
 monster slayers: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-monster tracks: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/41c7ae4db13e7d7596bb0528f40a4012/monster-tracks-logo.png
-motherload: https://www1.minijuegosgratis.com/v3/games/thumbnails/3091_1.jpg
-moto x3m 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/213509_1.jpg
-moto x3m pool party: https://tcf.admeen.org/game/17500/17004/200x123/moto-x3m-pool-party.jpg
-moto x3m spooky land: https://tcf.admeen.org/game/17500/17153/200x123/moto-x3m-6-spooky-land.jpg
-moto x3m winter: https://cdn.jogos360.com.br/mo/to/moto-x3m-4-winter-d.jpg?height=200&width=200
-moto x3m: https://tcf.admeen.org/game/15500/15014/80x80/moto-x3m.avif
-murder: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/baccf9660bfb476fe2c8ae9f5a2ec4d2/murder-logo.png
-noitcelfer: https://gamemedia.armorgames.com/13095/icn_heroimage.png
-opposite day: https://www1.minijuegosgratis.com/v3/games/thumbnails/249687_1.jpg
-ovo: https://www4.minijuegosgratis.com/v3/games/thumbnails/226826_1.jpg
-pac man: https://www4.minijuegosgratis.com/v3/games/thumbnails/207858_1.jpg
-pacman: https://www2.minijuegosgratis.com/v3/games/thumbnails/2399_1.jpg
-papa louie when pizzas attack: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/f54dee3512ad75e89cc256c6bec22f06/papa-louie-when-pizzas-attack-logo.jpeg
-papas bakeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/19ab3ab9c8c60afe5fe115269106fcd9/papas-bakeria-logo.png
-papas burgeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4fad37685af404ca0f987d927358ab79/papas-burgeria-logo.jfif
-papas cheeseria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/dba66f3ebbf814e758579987d62c1b35/papas-cheeseria-logo.jpeg
-papas cupcakeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/94373042e426d38ffec1bccdd1c06be4/papas-cupcakeria-logo.png
-papas donuteria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ac42fc62543c257861731ffbf401bf75/papas-donuteria-logo.png
-papas freezeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/fe7c19da32800855dfb8f039adfe353b/papas-freezeria-logo.png
-papas hot doggeria: https://gamemedia.armorgames.com/14293/icn_heroimage.png
-papas pancakeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/29ee26d83d0e533f31629e8195e9b1db/papas-pancakeria-logo.png
-papas pastaria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b412fa2255f0dd1098b6759f71824cd7/papas-pastaria-logo.png
-papas pizzeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/377fd7d97c2b2f4fe25618ccffcc601b/papas-pizzeria-logo.jfif
-papas scooperia: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/7da94623f93b04e8cf801e6a0803fb76/papas-scooperia-logo.png
-papas sushiria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/cfd5ae6652950cfeb5b4cc0ffe41ed81/papas-sushiria-logo.png
-papas taco mia: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/23d4da6c498c3cd513da4e0144a0e767/papas-taco-mia-logo.png
-papas wingeria: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/0ef4d3c4bd35cc2e9b65f3da07448fc2/papas-wingeria-logo.jfif
-paper io 2: https://imgs2.dab3games.com/site-image.png
-parking fury 2: https://www3.minijuegosgratis.com/v3/games/thumbnails/217856_1.jpg
-parking fury 3: https://imgs2.dab3games.com/parking-fury-3-game.jpg
-parking fury: https://tcf.admeen.org/game/16000/15959/200x123/parking-fury.jpg
-penguin diner 2: https://imgs2.dab3games.com/penguin-diner-27625.png
-penguin diner: https://imgs2.dab3games.com/penguin-diner8948.png
-ping pong chaos: https://www2.minijuegosgratis.com/v3/games/thumbnails/221909_1.jpg
+monster tracks: /capas/arquivos/html5/monster-tracks-830894559e.jpg
+motherload: /capas/arquivos/html5/motherload-19b6699a46.jpg
+moto x3m 2: /capas/arquivos/html5/moto-x3m-2-6b622e4c2e.jpg
+moto x3m pool party: /capas/arquivos/html5/moto-x3m-pool-party-10da68c5b2.jpg
+moto x3m spooky land: /capas/arquivos/html5/moto-x3m-spooky-land-4a2ab02dfa.jpg
+moto x3m winter: /capas/arquivos/html5/moto-x3m-winter-d2d73dd39a.webp
+moto x3m: /capas/arquivos/html5/moto-x3m-b4b7cda068.avif
+murder: /capas/arquivos/html5/murder-2b960bb9d4.png
+noitcelfer: /capas/arquivos/html5/noitcelfer-6ee9bedb8b.webp
+opposite day: /capas/arquivos/html5/opposite-day-2d6d01a3f8.jpg
+ovo: /capas/arquivos/html5/ovo-1e8028d1a3.jpg
+pac man: /capas/arquivos/html5/pac-man-1efd63bfa9.webp
+pacman: /capas/arquivos/html5/pacman-0a3c3f06f7.webp
+papa louie when pizzas attack: /capas/arquivos/html5/papa-louie-when-pizzas-attack-2a37e4041e.jpg
+papas bakeria: /capas/arquivos/html5/papas-bakeria-9e2b152972.png
+papas burgeria: /capas/arquivos/html5/papas-burgeria-c48063cc88.jpg
+papas cheeseria: /capas/arquivos/html5/papas-cheeseria-80bb4f129c.jpg
+papas cupcakeria: /capas/arquivos/html5/papas-cupcakeria-81a957a484.jpg
+papas donuteria: /capas/arquivos/html5/papas-donuteria-d94fcc1c31.jpg
+papas freezeria: /capas/arquivos/html5/papas-freezeria-bca08b44bb.jpg
+papas hot doggeria: /capas/arquivos/html5/papas-hot-doggeria-153ab5a6f0.png
+papas pancakeria: /capas/arquivos/html5/papas-pancakeria-136a909603.jpg
+papas pastaria: /capas/arquivos/html5/papas-pastaria-41373e5b48.jpg
+papas pizzeria: /capas/arquivos/html5/papas-pizzeria-3b64ee3e67.jpg
+papas scooperia: /capas/arquivos/html5/papas-scooperia-5027b53ddd.jpg
+papas sushiria: /capas/arquivos/html5/papas-sushiria-db7c52682a.jpg
+papas taco mia: /capas/arquivos/html5/papas-taco-mia-d39a2779fe.jpg
+papas wingeria: /capas/arquivos/html5/papas-wingeria-108b5d3123.jpg
+paper io 2: /capas/arquivos/html5/paper-io-2-8773598ed5.webp
+parking fury 2: /capas/arquivos/html5/parking-fury-2-9522ce5043.jpg
+parking fury 3: /capas/arquivos/html5/parking-fury-3-1be69556e9.jpg
+parking fury: /capas/arquivos/html5/parking-fury-ee85b954b0.jpg
+penguin diner 2: /capas/arquivos/html5/penguin-diner-2-8031024042.webp
+penguin diner: /capas/arquivos/html5/penguin-diner-1a1675f367.webp
+ping pong chaos: /capas/arquivos/html5/ping-pong-chaos-afbca7d49e.jpg
 pipe riders: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-plants vs zombies: https://imgs2.dab3games.com/plants-vs-zombies-game.png
-plonky: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4d646bfabbb46a408fee7b1325b25200/plonky-logo.png
-pocket fighter nova: https://www5.minijuegosgratis.com/v3/games/thumbnails/15367_1.jpg
-polytrack: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/1f03e11a55d301fbaab4408e8ec721e0/polytrack-logo.png
-poor bunny: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b879100262e0821907e97a2eaf97a2bf/poor-bunny-logo.png
-pou: https://imgs2.dab3games.com/pou-game.png
-qwop: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4505b7f21e8c84510ee1c33e5e469165/qwop-logo.jpeg
-ragdoll archers: https://www5.minijuegosgratis.com/v3/games/thumbnails/245659_1.jpg
-ragdoll hit: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3c892779be9dabb3589586c83ad3eeed/ragdoll-hit-logo.png
-ragdoll soccer: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/dd66aa2614cb92033592ea7314cc9a4c/ragdoll-soccer-logo.png
-raze 2: https://gamemedia.armorgames.com/12275/icn_heroimage.png
-raze: https://gamemedia.armorgames.com/5395/icn_heroimage.png
-red ball 4 vol 1: https://tcf.admeen.org/game/15000/14518/200x123/red-ball-4-volume-1.avif
-red ball 4 vol 2: https://img.flashlegacy.com/game-icons/2MKqpWwLoY/320x180.webp
-red ball 4 vol 3: https://tcf.admeen.org/game/14000/13726/200x123/red-ball-4-volume-3.avif
+plants vs zombies: /capas/arquivos/html5/plants-vs-zombies-b5cec5cd01.webp
+plonky: /capas/arquivos/html5/plonky-f929392b31.jpg
+pocket fighter nova: /capas/arquivos/html5/pocket-fighter-nova-0eefe8ce36.webp
+polytrack: /capas/arquivos/html5/polytrack-e16c355f33.png
+poor bunny: /capas/arquivos/html5/poor-bunny-58a91a5149.jpg
+pou: /capas/arquivos/html5/pou-7e1687e4af.webp
+qwop: /capas/arquivos/html5/qwop-758d707057.jpg
+ragdoll archers: /capas/arquivos/html5/ragdoll-archers-309fc1233a.webp
+ragdoll hit: /capas/arquivos/html5/ragdoll-hit-15cd893000.png
+ragdoll soccer: /capas/arquivos/html5/ragdoll-soccer-8c2da0f306.png
+raze 2: /capas/arquivos/html5/raze-2-8c192ecf17.png
+raze: /capas/arquivos/html5/raze-0ac3e2ccd6.webp
+red ball 4 vol 1: /capas/arquivos/html5/red-ball-4-vol-1-90e1e9608a.avif
+red ball 4 vol 2: /capas/arquivos/html5/red-ball-4-vol-2-502043ae0b.webp
+red ball 4 vol 3: /capas/arquivos/html5/red-ball-4-vol-3-d9c59b8644.avif
 red remover: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-retro bowl college: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d98547374c4129bf441b754d495e41aa/retro-bowl-college-logo.png
-retro bowl: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ee9ca3764ef4289a48a1ebf457ef605441ed1f35a0f2eb12707a70d609e53686/retro-bowl-logo.png
-retro highway: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/0813034b35951437f764d4fe8c6d1a22/retro-highway-logo.png
-retro ping pong: https://imgs2.dab3games.com/retro-ping-pong-4923582.png
-riddle school 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/241190_1.jpg
-riddle school 3: https://www4.minijuegosgratis.com/v3/games/thumbnails/9881_1.jpg
-riddle school 5: https://www3.minijuegosgratis.com/v3/games/thumbnails/215722_1.jpg
-rocket soccer derby: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/e521bbbf13a6480b60d75421e7edc8d8d0e1edadaccd7d43438864b62a74088a/rocket-soccer-derby-logo.png
+retro bowl college: /capas/arquivos/html5/retro-bowl-college-5e93ff0fa8.png
+retro bowl: /capas/arquivos/html5/retro-bowl-fff85422bc.jpg
+retro highway: /capas/arquivos/html5/retro-highway-d573afbef4.png
+retro ping pong: /capas/arquivos/html5/retro-ping-pong-447116adb2.webp
+riddle school 2: /capas/arquivos/html5/riddle-school-2-6d02f2d4cb.jpg
+riddle school 3: /capas/arquivos/html5/riddle-school-3-71bd0ba806.webp
+riddle school 5: /capas/arquivos/html5/riddle-school-5-52efa8c01c.webp
+rocket soccer derby: /capas/arquivos/html5/rocket-soccer-derby-0bcc21a6a8.png
 rollercoaster creator: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-rooftop run: https://imgs2.dab3games.com/rooftop-run-ft158.png
-rooftop snipers 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/895b299e7e49558ca383b23648314860/rooftop-snipers-2-logo.png
-rooftop snipers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c127771edb0e821e4109b7058ae3f094/rooftop-snipers-logo.jpeg
-rubiks cube: https://www3.minijuegosgratis.com/v3/games/thumbnails/233087_1.jpg
-run 3: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d3c19e9b-9b7b-4a54-9cb5-6188a5bd7d3b/run-3-logo.png
-run: https://imgs2.dab3games.com/run-game11.png
-sandbox city: https://imgs2.dab3games.com/sandbox-city-ft198.png
+rooftop run: /capas/arquivos/html5/rooftop-run-891b34181b.webp
+rooftop snipers 2: /capas/arquivos/html5/rooftop-snipers-2-297064164a.jpg
+rooftop snipers: /capas/arquivos/html5/rooftop-snipers-f45bf1b68c.jpg
+rubiks cube: /capas/arquivos/html5/rubiks-cube-0886922d1e.jpg
+run 3: /capas/arquivos/html5/run-3-a2223bf23e.jpg
+run: /capas/arquivos/html5/run-ca45258e95.webp
+sandbox city: /capas/arquivos/html5/sandbox-city-dade4cf6d5.webp
 scrap metal heroes: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 shift 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 shift 3: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 shift 4: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-shift: https://gamemedia.armorgames.com/751/icn_heroimage.png
-shopping cart hero 3: https://www3.minijuegosgratis.com/v3/games/thumbnails/20315_1.jpg
-shopping cart hero: https://imgs2.dab3games.com/shopping-cart-hero-game.png
-short life: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d144b13b-fb27-48b8-b373-d57a9a7fff33/short-life-logo.png
-six cats under: https://www5.minijuegosgratis.com/v3/games/thumbnails/234447_1.jpg
-slope 3: https://www2.minijuegosgratis.com/v3/games/thumbnails/248617_1.jpg
-slope: https://imgs2.dab3games.com/slope-game.jpg
-slow roads: https://imgs2.dab3games.com/slow-roads-game43.png
+shift: /capas/arquivos/html5/shift-98d6bf3950.png
+shopping cart hero 3: /capas/arquivos/html5/shopping-cart-hero-3-2a146e420d.webp
+shopping cart hero: /capas/arquivos/html5/shopping-cart-hero-eb7c2626ad.webp
+short life: /capas/arquivos/html5/short-life-380bca32aa.jpg
+six cats under: /capas/arquivos/html5/six-cats-under-5f042477b5.webp
+slope 3: /capas/arquivos/html5/slope-3-2cb4b1bdea.webp
+slope: /capas/arquivos/html5/slope-b940b51e3b.jpg
+slow roads: /capas/arquivos/html5/slow-roads-e08de348cc.png
 snail bob 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-snail bob 3: https://www2.minijuegosgratis.com/v3/games/thumbnails/22963_1.jpg
-snail bob 5: https://imgs2.dab3games.com/snail-bob-5-game.jpg
-snail bob 6: https://imgs2.dab3games.com/snail-bob-6-game.jpg
-snail bob 7: https://imgs2.dab3games.com/snail-bob-7-game.jpg
-snail bob 8: https://imgs2.dab3games.com/snail-bob-8-game.jpg
-snail bob: https://imgs2.dab3games.com/snail-bob-game-2kb.jpg
-snow road: https://www1.minijuegosgratis.com/v3/games/thumbnails/255614_1.jpg
-snowball io: https://imgs2.dab3games.com/snowball-io-game.png
-soccer bros: https://www3.minijuegosgratis.com/v3/games/thumbnails/247795_1.jpg
-soccer random: https://imgs2.dab3games.com/soccer-random-game40.png
+snail bob 3: /capas/arquivos/html5/snail-bob-3-8c2fc9901d.webp
+snail bob 5: /capas/arquivos/html5/snail-bob-5-fa17eea766.jpg
+snail bob 6: /capas/arquivos/html5/snail-bob-6-38dcd923c1.jpg
+snail bob 7: /capas/arquivos/html5/snail-bob-7-77f010e9ec.jpg
+snail bob 8: /capas/arquivos/html5/snail-bob-8-10442ac630.jpg
+snail bob: /capas/arquivos/html5/snail-bob-c3a1378c18.jpg
+snow road: /capas/arquivos/html5/snow-road-4a3298dfdb.webp
+snowball io: /capas/arquivos/html5/snowball-io-38ec477dfe.webp
+soccer bros: /capas/arquivos/html5/soccer-bros-6292997cd0.webp
+soccer random: /capas/arquivos/html5/soccer-random-b7770eefca.webp
 sonny 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 sonny: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-space is key 2: https://gamemedia.armorgames.com/13047/icn_heroimage.png
+space is key 2: /capas/arquivos/html5/space-is-key-2-f7cdef75f0.png
 space is key: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-space waves: https://www4.minijuegosgratis.com/v3/games/thumbnails/252853_1.jpg
-spacebar clicker: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/260bfad4c30bf54a0727abf26309633f/spacebar-clicker-logo.png
-speed stars: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/04f09e51e79fd1b6a5cc974b504d6379/speed-stars-logo.png
-sprunki: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/dbd7ba230b41cc5506ca089e6cee1f90/sprunki-logo.png
-stack: https://imgs2.dab3games.com/stack9486.png
-stacktris: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ba04eca05c362b04deec44651e86e39a/stacktris-logo.png
-state io: https://www2.minijuegosgratis.com/v3/games/thumbnails/240494_1.jpg
-stealing the diamond: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/df942cb27fd6d1be99cbc496550825cb50a0a4c057476ce5cc350141b0ac7ada/stealing-the-diamond-logo.png
+space waves: /capas/arquivos/html5/space-waves-b3b8a6733c.webp
+spacebar clicker: /capas/arquivos/html5/spacebar-clicker-ecb2bcc91d.png
+speed stars: /capas/arquivos/html5/speed-stars-1902409cdb.png
+sprunki: /capas/arquivos/html5/sprunki-ad63f912a9.jpg
+stack: /capas/arquivos/html5/stack-9bce1741fc.webp
+stacktris: /capas/arquivos/html5/stacktris-16f76ef340.jpg
+state io: /capas/arquivos/html5/state-io-eefb81ec92.webp
+stealing the diamond: /capas/arquivos/html5/stealing-the-diamond-854ff64ab2.png
 steambirds: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-stick archers battle: https://www4.minijuegosgratis.com/v3/games/thumbnails/240392_1.jpg
-stick fighter: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b584ae5c620cdc9761f9dcd28f82dc21/stick-fighter-logo.png
-stick merge: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3b3f4aeacf600fd3910f1c3d513c0636/stick-merge-logo.png
-stickman hook: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/99e090d154caf30f3625df7e456d5984/stickman-hook-logo.png
+stick archers battle: /capas/arquivos/html5/stick-archers-battle-e794167f6c.jpg
+stick fighter: /capas/arquivos/html5/stick-fighter-8484006439.jpg
+stick merge: /capas/arquivos/html5/stick-merge-21065ad82c.png
+stickman hook: /capas/arquivos/html5/stickman-hook-1d07c9ee93.jpg
 storm the house 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 storm the house: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-strike force heroes: https://gamemedia.armorgames.com/13367/icn_heroimage.png
-strikeforce kitty 2: https://gamemedia.armorgames.com/17643/icn_heroimage.png
-strikeforce kitty last stand: https://gamemedia.armorgames.com/17800/icn_heroimage.png
-strikeforce kitty league: https://gamemedia.armorgames.com/17901/icn_heroimage.png
-strikeforce kitty: https://gamemedia.armorgames.com/16008/icn_heroimage.png
-sugar sugar 2: https://gamemedia.armorgames.com/13460/icn_heroimage.png
-sugar sugar 3: https://gamemedia.armorgames.com/17769/icn_heroimage.png
+strike force heroes: /capas/arquivos/html5/strike-force-heroes-110b1359fa.png
+strikeforce kitty 2: /capas/arquivos/html5/strikeforce-kitty-2-9b5d14e6c3.png
+strikeforce kitty last stand: /capas/arquivos/html5/strikeforce-kitty-last-stand-196989909f.webp
+strikeforce kitty league: /capas/arquivos/html5/strikeforce-kitty-league-bd7dfef27d.png
+strikeforce kitty: /capas/arquivos/html5/strikeforce-kitty-bd3fcf405e.png
+sugar sugar 2: /capas/arquivos/html5/sugar-sugar-2-b8d4d9b29a.png
+sugar sugar 3: /capas/arquivos/html5/sugar-sugar-3-e5136c0955.webp
 sugar sugar: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-summon the hero: https://imgs2.dab3games.com/summon-the-hero1076.png
-super bike the champion: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/637e9d97391d771eb633c1091c05b66f/super-bike-the-champion-logo.png
-super liquid soccer: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/17788bea90fd61ae9b76916383514aa2/super-liquid-soccer-logo.png
-super mario 63: https://www1.minijuegosgratis.com/v3/games/thumbnails/11683_1.jpg
-super mario flash 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/200401_1.jpg
-super smash flash: https://www2.minijuegosgratis.com/v3/games/thumbnails/6763_1.jpg
-super star car: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/8376e3a632b640cd3e9ca53b9963000a/super-star-car-logo.jpeg
-table tennis world tour: https://imgs2.dab3games.com/table-tennis-world-tour-ft84.png
-tag: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/32d2b1401c7a86c61fae5afeed977b37/tag-logo.png
-tap road: https://www4.minijuegosgratis.com/v3/games/thumbnails/251660_1.jpg
-temple of boom: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d710fe8830d731072485a582881605ea/temple-of-boom-logo.png
-temple run 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/b5c8b617f65be7cc4d56dd3657590ae7/temple-run-2-logo.png
-territorial io: https://www3.minijuegosgratis.com/v3/games/thumbnails/235881_1.jpg
-tetris: https://imgs2.dab3games.com/tetris-game-online.jpg
-the impossible quiz 2: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/674fcb03268972a3a154e67bab44b70a/the-impossible-quiz-2-logo.jpeg
-the impossible quiz: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3cd96c99-46c1-4ff0-b04a-82381ea07349/the-impossible-quiz-logo.png
+summon the hero: /capas/arquivos/html5/summon-the-hero-a475dd29ef.webp
+super bike the champion: /capas/arquivos/html5/super-bike-the-champion-4c073d0b3a.jpg
+super liquid soccer: /capas/arquivos/html5/super-liquid-soccer-548c9b6f18.png
+super mario 63: /capas/arquivos/html5/super-mario-63-6f52995eee.webp
+super mario flash 2: /capas/arquivos/html5/super-mario-flash-2-9bfbcb23c3.webp
+super smash flash: /capas/arquivos/html5/super-smash-flash-af9db1f8d6.jpg
+super star car: /capas/arquivos/html5/super-star-car-446b43b1e1.jpg
+table tennis world tour: /capas/arquivos/html5/table-tennis-world-tour-5dde80b597.webp
+tag: /capas/arquivos/html5/tag-b69b006b02.jpg
+tap road: /capas/arquivos/html5/tap-road-3523ab6e4a.jpg
+temple of boom: /capas/arquivos/html5/temple-of-boom-7dfdd260cc.png
+temple run 2: /capas/arquivos/html5/temple-run-2-8622767b56.png
+territorial io: /capas/arquivos/html5/territorial-io-759ab7685f.webp
+tetris: /capas/arquivos/html5/tetris-f671f84663.jpg
+the impossible quiz 2: /capas/arquivos/html5/the-impossible-quiz-2-64afd3fee8.jpg
+the impossible quiz: /capas/arquivos/html5/the-impossible-quiz-26fee50bd9.png
 the last stand 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 the last stand: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-the world's hardest game 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/17601_1.jpg
-the world's hardest game: https://www3.minijuegosgratis.com/v3/games/thumbnails/17593_1.jpg
-they are coming: https://imgs2.dab3games.com/they-are-coming-game45.png
+the world's hardest game 2: /capas/arquivos/html5/the-world-s-hardest-game-2-21ce83720b.webp
+the world's hardest game: /capas/arquivos/html5/the-world-s-hardest-game-cfa19a12af.webp
+they are coming: /capas/arquivos/html5/they-are-coming-afb89d53ef.webp
 thing thing 2: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 thing thing arena: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 thing thing: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
 this is the only level too: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-this is the only level: https://gamemedia.armorgames.com/4309/icn_heroimage.png
-time shooter 2: https://www2.minijuegosgratis.com/v3/games/thumbnails/240290_1.jpg
-tiny fishing: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c8cb366d52fc2a67fb313c344efdbc9e/tiny-fishing-logo.png
-tomb of the mask: https://www4.minijuegosgratis.com/v3/games/thumbnails/229180_1.jpg
-toxic 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/11579_1.jpg
-Toxic: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/c4dc35d7d05f6cee8745267a43edfc12/toxic-logo.png
-trap the cat: https://imgs2.dab3games.com/trap-the-cat-ft96.png
-trivia crack: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/8fe1b52b0dce26510d0ebf4cbb484aaf/trivia-crack-logo.png
-truck loader 4: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/fd251a8775d6e414898e1a12492b30d6/truck-loader-4-logo.png
-truck loader 5: https://imgs2.dab3games.com/truck-loader-5-game.png
-truck loader: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/e115ce49e7a1ddf315cfef76e8a8d00c/truck-loader-logo.png
-tube jumpers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/866c01d7-d1fe-48b0-bcbf-bf5656c036d8/tube-jumpers-logo.png
-tunnel rush: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/2094926076b7aa8264cace220ce5decc/tunnel-rush-logo.png
-unicycle hero: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/4089ea8322c7fe8a5416ef5ee237ea53/unicycle-hero-logo.png
+this is the only level: /capas/arquivos/html5/this-is-the-only-level-e08c9d18d5.png
+time shooter 2: /capas/arquivos/html5/time-shooter-2-3183f914a4.webp
+tiny fishing: /capas/arquivos/html5/tiny-fishing-a0e408eb4b.jpg
+tomb of the mask: /capas/arquivos/html5/tomb-of-the-mask-43e7eabee8.jpg
+toxic 2: /capas/arquivos/html5/toxic-2-c0bfa6d478.webp
+Toxic: /capas/arquivos/html5/toxic-fd14e0a645.jpg
+trap the cat: /capas/arquivos/html5/trap-the-cat-bc7b926f74.png
+trivia crack: /capas/arquivos/html5/trivia-crack-7370ec47d5.png
+truck loader 4: /capas/arquivos/html5/truck-loader-4-0c7fd9a4f3.png
+truck loader 5: /capas/arquivos/html5/truck-loader-5-b32887c261.webp
+truck loader: /capas/arquivos/html5/truck-loader-89255df108.png
+tube jumpers: /capas/arquivos/html5/tube-jumpers-fd07c0cb40.jpg
+tunnel rush: /capas/arquivos/html5/tunnel-rush-64db9d3ab8.jpg
+unicycle hero: /capas/arquivos/html5/unicycle-hero-53b5cdc80a.png
 upgrade complete: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-vex 4: https://imgs2.dab3games.com/vex-4-game.jpg
-vex 5: https://imgs2.dab3games.com/vex-5-game.png
-vex 6: https://imgs2.dab3games.com/vex-6-game-big.png
-vex 7: https://imgs2.dab3games.com/vex-72880.png
-vex 8: https://imgs2.dab3games.com/vex-8-game-ft16.png
-vex x3m 2: https://www1.minijuegosgratis.com/v3/games/thumbnails/252464_1.jpg
-vex x3m: https://imgs2.dab3games.com/vex-x3m-1373484.png
-wake up the box 4: https://gamemedia.armorgames.com/13331/icn_heroimage.png
-war the knights: https://imgs2.dab3games.com/war-the-knights-ft1845.png
-warfare 1917: https://gamemedia.armorgames.com/2267/icn_heroimage.png
-we become what we behold: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/a0929e5428c5af2666c9eeb3a0441d4c/we-become-what-we-behold-logo.png
-wheelie bike: https://imgs2.dab3games.com/wheelie-bike-game.png
-wheely 2: https://imgs2.dab3games.com/wheely-2-game.jpg
-wheely 3: https://gamemedia.armorgames.com/15915/icn_heroimage.png
-wheely 4: https://tcf.admeen.org/game/15000/14826/200x123/wheely-4-time-travel.jpg
-wheely 5: https://cdn.jogos360.com.br/wh/ee/wheely-5-armageddon-d.jpg?height=200&width=200
-wheely 6: https://www1.minijuegosgratis.com/v3/games/thumbnails/211402_1.jpg
-wheely 7: https://imgs2.dab3games.com/wheely-7-game.jpg
-wheely 8: https://imgs2.dab3games.com/wheely-8-game.jpg
-wheely: https://gamemedia.armorgames.com/14373/icn_heroimage.png
-wonderputt: https://gamemedia.armorgames.com/12302/icn_heroimage.png
-wordle unlimited: https://imgs2.dab3games.com/wordle-unlimited-game46.png
-worlds hardest game: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/61368b108e1e8625e6f7b2daccb98324/worlds-hardest-game-logo.png
-wrestle bros: https://www2.minijuegosgratis.com/v3/games/thumbnails/245811_1.jpg
-yohoho io: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/9b373b5219cd66a82389d81d7cda8e23/yohoho-io-logo.jpeg
-zombie rush: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/ce219d03b723f2d07e4d3c00d1cd104a/zombie-rush-logo.png
+vex 4: /capas/arquivos/html5/vex-4-6dfccfe238.jpg
+vex 5: /capas/arquivos/html5/vex-5-e0ed77d7bf.webp
+vex 6: /capas/arquivos/html5/vex-6-69804215bf.webp
+vex 7: /capas/arquivos/html5/vex-7-b443389434.webp
+vex 8: /capas/arquivos/html5/vex-8-bcb9c7c505.webp
+vex x3m 2: /capas/arquivos/html5/vex-x3m-2-b885ad3912.jpg
+vex x3m: /capas/arquivos/html5/vex-x3m-00824711bb.webp
+wake up the box 4: /capas/arquivos/html5/wake-up-the-box-4-6ed115a14e.webp
+war the knights: /capas/arquivos/html5/war-the-knights-f8635dce8e.webp
+warfare 1917: /capas/arquivos/html5/warfare-1917-69aa3e5c13.png
+we become what we behold: /capas/arquivos/html5/we-become-what-we-behold-db495e916f.png
+wheelie bike: /capas/arquivos/html5/wheelie-bike-7994ba6a88.webp
+wheely 2: /capas/arquivos/html5/wheely-2-4234144916.jpg
+wheely 3: /capas/arquivos/html5/wheely-3-6dd91afc9a.png
+wheely 4: /capas/arquivos/html5/wheely-4-d5270d9e1a.jpg
+wheely 5: /capas/arquivos/html5/wheely-5-205f6010c6.webp
+wheely 6: /capas/arquivos/html5/wheely-6-81f86884c5.webp
+wheely 7: /capas/arquivos/html5/wheely-7-3043848315.jpg
+wheely 8: /capas/arquivos/html5/wheely-8-7ce9d581d1.jpg
+wheely: /capas/arquivos/html5/wheely-df2b61d9e2.png
+wonderputt: /capas/arquivos/html5/wonderputt-e701ef2a56.webp
+wordle unlimited: /capas/arquivos/html5/wordle-unlimited-b77789f598.webp
+worlds hardest game: /capas/arquivos/html5/worlds-hardest-game-ee3569f2f6.jpg
+wrestle bros: /capas/arquivos/html5/wrestle-bros-608b193bc3.webp
+yohoho io: /capas/arquivos/html5/yohoho-io-e1223a216e.jpg
+zombie rush: /capas/arquivos/html5/zombie-rush-9769fc1908.jpg
 zombotron: https://cache.armorgames.com/images/ag3/sharing-is-caring.png
-zrist: https://imgs2.dab3games.com/zrist2913.png
-12 mini battles: https://cdn.jogos360.com.br/12/mi/12-minibattles-d.jpg?aspect_ratio=1%3A1&height=200&width=200
-google dino: https://cdn.jogos360.com.br/di/no/dino-chrome-d.jpg?aspect_ratio=1%3A1&height=200&width=200
+zrist: /capas/arquivos/html5/zrist-c2c094c8d1.png
+12 mini battles: /capas/arquivos/html5/12-mini-battles-0be290b793.webp
+google dino: /capas/arquivos/html5/google-dino-425ba8c75a.webp
 
-snail bob 4: https://tcf.admeen.org/game/13000/12999/200x123/snail-bob-4.avif
-1 on 1 tennis: https://agar.cc/games/wp-content/uploads/2025/05/1-on-1-tennis.jpg
-2048 cupcakes: https://play-lh.googleusercontent.com/QyYjuZkEbcDGDT_NH_2bcph41Tgk9SfDtOpVK7Y5jz0i63pW11AZhVCCKM2OQeX07S05TXLxhYbZVG4kbRqC
-subway surfers: https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/51546e43d8d4e544f5a4fa0341d958d3/subway-surfers-logo.png
-bad piggies: https://play-lh.googleusercontent.com/iXET8vmU1PZJ5BepnivZ7016tDgxhmNZUXc6xN8nbimnRl_-jWvmtONxS5Y069JshzKKZgZPIZ4S4u0URySLEQ=w240-h480
-candy crush: https://play-lh.googleusercontent.com/JvMhIxuwArVmcMReJQB8PIEB1MIQNMGf9j5i914JtkBrHrA55K-nMUIVlYCa7SXAdHtzLtsycEo6NpXeHFxLwvI=w240-h480
-bitlife: https://play-lh.googleusercontent.com/OUxOR0RdpWoxSlOFEz8H4HrRPxHo7Cf5OHDIp7jxINJStAHB_ed7MyhiJWeTf5fbKveatgSQZK7vtKb7q3ISeCg=w240-h480
-melon playground: https://play-lh.googleusercontent.com/9KgS1cF6vWMF9Fl25S36bKr8zDh0ddkTOeN7WpBcQAE-pKfahG2DjUxbQ8sespNoe3KW3qbcaVD8H6DfNys6=w240-h480
-9007199254740992: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRU2vdqeXTmyu-w8rqj1HBbf8GKXOBAUfUOc2GLScrUkUg8UNaVVaZljTl&s=10
-ages of conflict: https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2186320/header.jpg?t=1794129875
-8 ball classic: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/146.png
-agar io lite: https://arcadewebsite.com/screenshots/agar-iolite.jpg
-bad parenting: https://img.itch.zone/aW1nLzE4MjEwNDQ5LnBuZw==/original/JNYuz2.png
-bad time simulator: https://browsercraft.com/images/games/covers/bad-time-simulator-sans-fight.jpg
-baseball bros: https://browsercraft.com/img/games/covers/baseball-bros.webp
-basket bros: https://browsercraft.com/images/games/covers/basket-bros.jpg
-big neon tower tiny square: https://img.itch.zone/aW1nLzU5Mjc1MDkucG5n/original/aP1aII.png
-bow masters: https://amazinggames.io/images/bowmasters.png
-boxel rebound: https://m.toogame.com/b/images/boxel-rebound-game.jpg
-bit planes: https://img.bubblebox.com/bit-planes-240.jpg
-car drawing: https://browsergamers.gg/cdn/images/banners/car-drawing-game-game-cover.webp?fit=crop&format=auto&q=75&w=1200
-car king arena: https://games.serp.co/img/car-king-arena.png
-choppy orc: https://images.igdb.com/igdb/image/upload/t_1080p/co2nnk.jpg
-coreball: https://67clicker.io/data/image/game/coreball-game/coreball-game.png
-crazy cattle 3D: https://speedstarsfree.io/data/image/crazy-cattle-3d.jpg
-drift hunters pro: https://drifthunters2.io/data/image/game/drift-hunters-pro/drift-hunters-pro.png
-escape road: https://imgs.crazygames.com/escape-road-asm_1x1/20250724105032/escape-road-asm_1x1-cover?format=auto&metadata=none&quality=70
-escape road 2: https://browsercraft.com/img/games/covers/escape-road-2.webp
-evil glitch: https://img.gamebrain.co/games/859/evil_glitch_agar3s_2017_13_xl.jpg
-chess: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/151.png
-fancy pants adventure 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/334.png
-gladi hoppers: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/4.png
-granny 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/125.png
-ice dodo: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/5.png
-ovo 2: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/2.png
-ovo 3 dimensions: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/3.png
-snow rider: https://hfmanor.com/image/Snow%20Rider%203D
-tanuki sunset: https://hfmanor.com/image/tanuki-sunset
-fancy pants adventure: https://images.sftcdn.net/images/t_app-cover-l%2Cf_auto/p/ebd74c86-46ad-11e7-a2f3-1d7871e390ce/3073880023/fancy-pants-adventures-screenshot.png
+snail bob 4: /capas/arquivos/html5/snail-bob-4-afe74a794e.avif
+1 on 1 tennis: /capas/arquivos/html5/1-on-1-tennis-41208acc26.jpg
+2048 cupcakes: /capas/arquivos/html5/2048-cupcakes-25053252fb.png
+subway surfers: /capas/arquivos/html5/subway-surfers-1efb4b74fa.png
+bad piggies: /capas/arquivos/html5/bad-piggies-29e1feb10b.png
+candy crush: /capas/arquivos/html5/candy-crush-3da390137b.png
+bitlife: /capas/arquivos/html5/bitlife-8b3d1bdf03.png
+melon playground: /capas/arquivos/html5/melon-playground-d55a0b5837.png
+9007199254740992: /capas/arquivos/html5/9007199254740992-7d6e684161.jpg
+ages of conflict: /capas/arquivos/html5/ages-of-conflict-772562e9a7.jpg
+8 ball classic: /capas/arquivos/html5/8-ball-classic-edd917e588.png
+agar io lite: /capas/arquivos/html5/agar-io-lite-d9e5370c54.jpg
+bad parenting: /capas/arquivos/html5/bad-parenting-25968436bb.png
+bad time simulator: /capas/arquivos/html5/bad-time-simulator-2d81defc0b.jpg
+baseball bros: /capas/arquivos/html5/baseball-bros-b536b6c3c9.webp
+basket bros: /capas/arquivos/html5/basket-bros-5334bbf4d3.jpg
+big neon tower tiny square: /capas/arquivos/html5/big-neon-tower-tiny-square-5acda8e8bb.png
+bow masters: /capas/arquivos/html5/bow-masters-3543d14fdb.png
+boxel rebound: /capas/arquivos/html5/boxel-rebound-794e3d87ea.jpg
+bit planes: /capas/arquivos/html5/bit-planes-4cad5d6d64.jpg
+car drawing: /capas/arquivos/html5/car-drawing-bd700a4bbc.webp
+car king arena: /capas/arquivos/html5/car-king-arena-5e0e57cba7.png
+choppy orc: /capas/arquivos/html5/choppy-orc-a70730b9ae.jpg
+coreball: /capas/arquivos/html5/coreball-17679ba479.png
+crazy cattle 3D: /capas/arquivos/html5/crazy-cattle-3d-4c7275de8a.jpg
+drift hunters pro: /capas/arquivos/html5/drift-hunters-pro-f29d2c9a90.png
+escape road: /capas/arquivos/html5/escape-road-92246bc57c.avif
+escape road 2: /capas/arquivos/html5/escape-road-2-f5c4952410.webp
+evil glitch: /capas/arquivos/html5/evil-glitch-4ed7e8b58d.webp
+chess: /capas/arquivos/html5/chess-f91db85891.png
+fancy pants adventure 2: /capas/arquivos/html5/fancy-pants-adventure-2-438a7f6e78.png
+gladi hoppers: /capas/arquivos/html5/gladi-hoppers-7481723446.jpg
+granny 2: /capas/arquivos/html5/granny-2-322914da71.png
+ice dodo: /capas/arquivos/html5/ice-dodo-4c6d18d213.png
+ovo 2: /capas/arquivos/html5/ovo-2-d00f34bc5a.png
+ovo 3 dimensions: /capas/arquivos/html5/ovo-3-dimensions-22e3a89a43.png
+snow rider: /capas/arquivos/html5/snow-rider-cb6b5ec82f.png
+tanuki sunset: /capas/arquivos/html5/tanuki-sunset-7c60e5a3e6.png
+fancy pants adventure: /capas/arquivos/html5/fancy-pants-adventure-01b8790990.avif
 flood runner 2: https://gamegfx.spielaffe.de/images/game/386/386101/41064_the-flood-runner-2.png
 flood runner 3: https://dinosaur-game.io/data/image/game/flood-runner-3.png
-flood runner 4: https://dinosaurgames.gg/data/image/game/flood-runner-4/flood-runner-4.png
-fnaf: https://m.media-amazon.com/images/I/81+P6YZOiBL.png
-fnaf 3: https://play-lh.googleusercontent.com/eViOi0sPsrubDYe3NCyfUzfM7z1M7gmf-8sMl7tgyPrZveteUqy_eVQoToS_eh2SvueIAvowyWBFTQaL_jQlhBo=s0-br30
-fnaf 4: https://image.api.playstation.com/vulcan/img/cfn/11307lJXV6jMrabrKwzNFK94riCQC90Ogs2z0X1LWyX9oDA0W1zmbIw3V-eLTiw-q-kW_7MfwoEOQH-ZEVPPuRX1gDM0TYhw.png
-funny battle: https://cdn2.y8.com/cloudimage/383387/file/w380h285_webp-28b6b94b740441d2b1197c5b16f87a12.webp
-funny battle 2: https://cdn2.y8.com/cloudimage/12151/file/w380h285_webp-ffdf34581ece372d6dd0ea82f06ac505.webp
-google baseball: https://cdn.jsdelivr.net/gh/freebuisness/covers@main/257.png
-fnaf sister location: https://static.wikia.nocookie.net/fnaf-sister-location/images/c/c4/SLIcon.jpg/revision/latest?cb=20160801195954
-idle dice: https://faf-game.github.io/assets/images/idle-dice%402x.webp
-kittytoy: https://browsercraft.com/img/games/covers/kittytoy.webp
-noob miner: https://play-lh.googleusercontent.com/VBokkqNOsMJOFd-iw759pmtm1yh-xbkbKTZ5KBcokCb-QD4rAkQUF_3NkHe0Uz2tCLCwrgfIgE6AKLCYYMv7Baw=w240-h480
+flood runner 4: /capas/arquivos/html5/flood-runner-4-4a1e810a2e.png
+fnaf: /capas/arquivos/html5/fnaf-fd68d61139.png
+fnaf 3: /capas/arquivos/html5/fnaf-3-17cbdf5890.png
+fnaf 4: /capas/arquivos/html5/fnaf-4-f432e763e2.webp
+funny battle: /capas/arquivos/html5/funny-battle-5482dda433.webp
+funny battle 2: /capas/arquivos/html5/funny-battle-2-dc1c332232.webp
+google baseball: /capas/arquivos/html5/google-baseball-2b80789f47.jpg
+fnaf sister location: /capas/arquivos/html5/fnaf-sister-location-0974e11445.webp
+idle dice: /capas/arquivos/html5/idle-dice-5b7a0dc8e2.webp
+kittytoy: /capas/arquivos/html5/kittytoy-3426a66b2b.webp
+noob miner: /capas/arquivos/html5/noob-miner-94f6127ccf.png
 openTTD: https://images.pcgamingwiki.com/7/79/OpenTTD_Cover.jpg
-picos school: https://browsercraft.com/images/games/covers/picos-school.jpg
-pixel speedrun: https://img.gamebrain.co/games/535/pixel_speedrun_vendara_2021_1_xl.jpg
-run 2: https://playgamesinbrowser.com/_astro/cover.Cfdyz0bY_ZGifoY.webp
-slope 2 player: https://captcha-game.com/covers/slope-2-player.jpg
-sm 63: https://images.launchbox-app.com//55adaa3d-d9fc-4938-9d3b-5f8212ba6c7b.jpg
+picos school: /capas/arquivos/html5/picos-school-05382de438.jpg
+pixel speedrun: /capas/arquivos/html5/pixel-speedrun-1ac04e6131.webp
+run 2: /capas/arquivos/html5/run-2-a46dfcee0b.webp
+slope 2 player: /capas/arquivos/html5/slope-2-player-b1af2e89dd.jpg
+sm 63: /capas/arquivos/html5/sm-63-1e763a30d5.jpg
 sand game: https://img.youtube.com/vi/5Ka3tbbT-9E/maxresdefault.jpg
-sm 64: https://www.mariowiki.com/images/3/3e/Super_Mario_64_Boxart.png
-superhot: https://images.launchbox-app.com/31841d30-92af-475c-8ac9-d07370f94475.jpg
-tetrominoes: https://img.itch.zone/aW1nLzg1ODIyNDIucG5n/original/nS2hT2.png
-there is no g: https://browsercraft.com/images/games/covers/there-is-no-game.jpg
-time shooter 3: https://static.keygames.com/0/115960/101937/672x448/time-shooter-3-swat.webp
-volley random: https://imgs.crazygames.com/auto-covers/volley-random_1x1?format=auto&metadata=none&quality=100&width=1200
+sm 64: /capas/arquivos/html5/sm-64-3f08e2294c.png
+superhot: /capas/arquivos/html5/superhot-1ab88c9ef3.jpg
+tetrominoes: /capas/arquivos/html5/tetrominoes-9c4cf90445.png
+there is no g: /capas/arquivos/html5/there-is-no-g-2b6051deb4.jpg
+time shooter 3: /capas/arquivos/html5/time-shooter-3-641b21c9ad.webp
+volley random: /capas/arquivos/html5/volley-random-c97125d081.avif
