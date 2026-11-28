@@ -1,8 +1,7 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 45 jogos
+# Total: 44 jogos
 
-HTML5 | bit planes
 HTML5 | car drawing
 HTML5 | car king arena
 HTML5 | chess
