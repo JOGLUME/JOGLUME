@@ -1,17 +1,17 @@
 # CAPAS VAZIAS — HTML5 + FLASH
 # Jogos sem nenhuma capa compatível cadastrada.
-# Total: 16 jogos
+# Total: 7 jogos
 
-HTML5 | idle dice
-HTML5 | kittytoy
-HTML5 | noob miner
-HTML5 | openTTD
-HTML5 | picos school
-HTML5 | pixel speedrun
-HTML5 | run 2
+
+
+
+
+
+
+
 HTML5 | sand game
-HTML5 | slope 2 player
-HTML5 | sm 63
+
+
 HTML5 | sm 64
 HTML5 | superhot
 HTML5 | tetrominoes
