@@ -178,6 +178,36 @@ function getCoverSystem(type) {
     return COVER_CONFIG.systems[type] || null;
 }
 
+const manualCoverIndexes = new Map();
+
+async function getManualCover(game) {
+    const platform = game?.type || "html5";
+    if (!/^(html5|flash|gba|gb|nes|snes|segaMD|psx|arcade|psp)$/.test(platform)) return null;
+    if (!manualCoverIndexes.has(platform)) {
+        const request = fetch(`/capas/${platform}/capa.txt`, { cache: "force-cache" })
+            .then(response => {
+                if (!response.ok) throw new Error("Lista manual de capas indisponível");
+                return response.text();
+            })
+            .then(text => text.split(/\\r?\\n/).map(line => {
+                const separator = line.indexOf(":");
+                if (separator < 1) return null;
+                const name = line.slice(0, separator).trim();
+                const url = line.slice(separator + 1).trim();
+                if (!name || !/^(https?:\\/\\/|\\/capas\\/arquivos\\/)/i.test(url)) return null;
+                return { name, url, key: normalizeCoverName(name) };
+            }).filter(Boolean));
+        manualCoverIndexes.set(platform, request);
+        request.catch(() => manualCoverIndexes.delete(platform));
+    }
+    const entries = await manualCoverIndexes.get(platform);
+    const target = normalizeCoverName(game?.name);
+    const exact = entries.find(entry => entry.key === target);
+    if (exact) return exact;
+    const family = entries.filter(entry => entry.key.length >= 5 && target.startsWith(entry.key + " "));
+    return family.sort((a, b) => b.key.length - a.key.length)[0] || null;
+}
+
 function getCoverIndex(system) {
     if (coverIndexes.has(system)) return coverIndexes.get(system);
 
