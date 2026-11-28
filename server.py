@@ -591,7 +591,9 @@ def load_manual_covers(platform):
                 name, url = line.split(":", 1)
                 name = name.strip()
                 url = url.strip()
-                if not name or not re.match(r"^https?://", url, re.IGNORECASE):
+                is_external = bool(re.match(r"^https?://", url, re.IGNORECASE))
+                is_local = url.startswith("/capas/arquivos/") and ".." not in url.split("/")
+                if not name or not (is_external or is_local):
                     continue
                 entries.append({"name": name, "url": url})
     except (OSError, UnicodeError):
