@@ -75,6 +75,10 @@ def init_save_db():
                 created_at INTEGER NOT NULL
             );
             CREATE INDEX IF NOT EXISTS save_versions_lookup ON save_versions(user_id, game_id, created_at DESC);
+            CREATE TABLE IF NOT EXISTS multiplayer_invites (
+                code TEXT PRIMARY KEY, target TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS multiplayer_invites_expiry ON multiplayer_invites(expires_at);
         """)
         db.execute("INSERT OR IGNORE INTO settings(key, value) VALUES('session_secret', ?)", (secrets.token_urlsafe(48),))
 
@@ -654,6 +658,8 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/ps2" or parsed.path.startswith("/ps2/"):
             return self.handle_ps2_proxy(parsed.path, parsed.query)
+        if parsed.path.startswith("/j/"):
+            return self.handle_short_invite(parsed.path.rsplit("/", 1)[-1])
         if parsed.path == "/api/rom-proxy":
             target = parse_qs(parsed.query).get("url", [""])[0]
             return self.handle_rom_proxy(target)
@@ -673,6 +679,64 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
                 cover = find_automatic_cover(query)
             return self.send_json({"image": cover, "query": query, "platform": platform, "source": f"capas/{platform}/capa.txt" if cover else None})
         return super().do_GET()
+
+    def handle_create_short_invite(self):
+        if not check_same_origin(self):
+            return self.send_json({"error": "Origem não autorizada."}, 403)
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 8000:
+                return self.send_json({"error": "Convite inválido."}, 400)
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            target = payload.get("url", "") if isinstance(payload, dict) else ""
+            if not isinstance(target, str) or len(target) > 6000:
+                return self.send_json({"error": "Convite inválido."}, 400)
+            parsed = urlparse(target)
+            params = parse_qs(parsed.query)
+            fragment = parse_qs(parsed.fragment)
+            now = int(time.time())
+            expires = int((params.get("expires") or fragment.get("expires") or ["0"])[0])
+            if (parsed.scheme not in ("http", "https") or parsed.netloc.lower() != self.headers.get("Host", "").lower()
+                    or parsed.path != "/emuladores/mgba-multiplayer/index.html"
+                    or (params.get("online") or [""])[0] != "join"
+                    or not (params.get("peer") or [""])[0]
+                    or not (fragment.get("token") or [""])[0]
+                    or not (fragment.get("session") or [""])[0]
+                    or expires <= now or expires > now + 660):
+                return self.send_json({"error": "Este convite não é válido ou já expirou."}, 400)
+            with SAVE_DB_LOCK, save_db() as db:
+                db.execute("DELETE FROM multiplayer_invites WHERE expires_at <= ?", (now,))
+                code = ""
+                for _ in range(8):
+                    candidate = secrets.token_hex(3)
+                    if not db.execute("SELECT 1 FROM multiplayer_invites WHERE code=?", (candidate,)).fetchone():
+                        code = candidate
+                        break
+                if not code:
+                    return self.send_json({"error": "Não foi possível criar o link curto."}, 503)
+                db.execute("INSERT INTO multiplayer_invites(code, target, expires_at, created_at) VALUES(?, ?, ?, ?)",
+                           (code, target, expires, now))
+            forwarded = self.headers.get("X-Forwarded-Proto", "https")
+            scheme = "https" if forwarded == "https" or "up.railway.app" in self.headers.get("Host", "") else "http"
+            return self.send_json({"code": code, "url": f"{scheme}://{self.headers.get('Host')}/j/{code}", "expiresAt": expires})
+        except (ValueError, TypeError, json.JSONDecodeError):
+            return self.send_json({"error": "Não foi possível processar o convite."}, 400)
+
+    def handle_short_invite(self, code):
+        if not re.fullmatch(r"[a-f0-9]{6}", code or ""):
+            return self.send_error(404, "Convite não encontrado")
+        now = int(time.time())
+        with SAVE_DB_LOCK, save_db() as db:
+            row = db.execute("SELECT target, expires_at FROM multiplayer_invites WHERE code=?", (code,)).fetchone()
+            if row and row["expires_at"] <= now:
+                db.execute("DELETE FROM multiplayer_invites WHERE code=?", (code,))
+                row = None
+        if not row:
+            return self.send_error(404, "Convite expirado ou não encontrado")
+        self.send_response(302)
+        self.send_header("Location", row["target"])
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
 
     def handle_rom_proxy(self, target):
         parsed = urlparse(target)
@@ -769,6 +833,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/api/multiplayer/short-link": return self.handle_create_short_invite()
         if parsed.path == "/api/save-cloud/google": return self.handle_google_login()
         if parsed.path != "/api/catalog":
             return self.send_json({"error": "Endpoint não encontrado."}, 404)
