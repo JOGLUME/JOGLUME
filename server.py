@@ -430,6 +430,9 @@ def find_image_search_cover(game_name, platform=""):
     query = f'"{game_name}" {game_term} cover'
     searchers = (duckduckgo_image_search, bing_image_search)
 
+    fallback = None
+    requested_words = {word for word in normalized.split() if len(word) > 1}
+
     for searcher in searchers:
         try:
             results = searcher(query)
@@ -438,30 +441,27 @@ def find_image_search_cover(game_name, platform=""):
 
         for item in results[:30]:
             image_url = item.get("url", "")
-            title = normalize_search_text(item.get("title", ""))
-            if not image_url or not title:
+            if not image_url or not validate_cover_image(image_url):
                 continue
 
-            requested_words = {word for word in normalized.split() if len(word) > 1}
+            title = normalize_search_text(item.get("title", ""))
             result_words = set(title.split())
             matched = requested_words & result_words
             coverage = len(matched) / max(1, len(requested_words))
-            if len(requested_words) >= 2 and (len(matched) < 2 or coverage < 0.75):
-                continue
-            if len(requested_words) == 1 and not matched:
-                continue
-            if not validate_cover_image(image_url):
-                continue
-
-            return {
+            candidate = {
                 "name": game_name,
                 "url": image_url,
-                "match": "image-search",
+                "match": "image-search" if matched else "image-search-fallback",
                 "source": urlparse(item.get("source_url") or image_url).netloc,
                 "page": item.get("source_url") or ""
             }
 
-    return None
+            if fallback is None:
+                fallback = candidate
+            if not requested_words or coverage >= 0.5 or len(matched) >= 2:
+                return candidate
+
+    return fallback
 
 
 def find_automatic_cover(game_name, platform=""):
