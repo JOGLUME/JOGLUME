@@ -1523,47 +1523,6 @@ function hideSourceProgress() {
     }
 }
 
-const FLASH_SOURCE_RENAMES = {
-    "Flash/FF202c.swf": "Flash/Freeway fury.swf",
-    "Flash/FPAWorld35188.swf": "Flash/The fancy pants adventure 3.swf",
-    "Flash/MD2010_6202c.swf": "Flash/Madness 2010.swf",
-    "Flash/MadnessGame_ULTIMATE0e40.swf": "Flash/Madness ULTIMATE.swf"
-};
-
-function migrateRenamedSourceGames(source, currentPaths) {
-    if (source.id !== "flash-pack-alefe") return;
-
-    for (const [oldPath, newPath] of Object.entries(FLASH_SOURCE_RENAMES)) {
-        if (!currentPaths.has(newPath)) continue;
-
-        const game = games.find(item =>
-            (item.sourceId === source.id && item.path === oldPath)
-            || (Array.isArray(item.sourceRefs) && item.sourceRefs.some(reference =>
-                reference.sourceId === source.id && reference.path === oldPath
-            ))
-        );
-        if (!game) continue;
-
-        const filename = newPath.split("/").pop();
-        const newName = normalizeName(filename);
-        const newUrl = buildRawURL(source.owner, source.repo, source.branch || "main", newPath);
-
-        if (game.sourceId === source.id && game.path === oldPath) {
-            game.path = newPath;
-            game.name = newName;
-            game.url = newUrl;
-        }
-
-        if (Array.isArray(game.sourceRefs)) {
-            game.sourceRefs = game.sourceRefs.map(reference =>
-                reference.sourceId === source.id && reference.path === oldPath
-                    ? { ...reference, path: newPath, url: newUrl, source: source.name }
-                    : reference
-            );
-        }
-    }
-}
-
 async function loadDirectory(source, options = {}) {
     if (!source.enabled && !options.force) return 0;
 
@@ -1606,8 +1565,11 @@ async function loadDirectory(source, options = {}) {
             .slice(0, CONFIG.maxGamesPerSource);
 
         const currentSourcePaths = new Set(supportedFiles);
-        migrateRenamedSourceGames(source, currentSourcePaths);
-        removeSourceGameEntries(source.id, path => !currentSourcePaths.has(path));
+        if (source.id === "flash-pack-alefe") {
+            removeSourceGameEntries(source.id);
+        } else {
+            removeSourceGameEntries(source.id, path => !currentSourcePaths.has(path));
+        }
 
         let added = 0;
         let updated = 0;
