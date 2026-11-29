@@ -292,12 +292,15 @@ function findBestCover(game, filenames) {
         return { filename, score: coverage * 100 + precision * 30 - Math.abs(words.length - targetWords.length) };
     }).filter(Boolean).sort((a, b) => b.score - a.score);
 
-    if (!candidates.length) return null;
-    if (candidates.length > 1 && candidates[0].score - candidates[1].score < 8) return null;
+    const selected = candidates[0] || {
+        filename: filenames[Math.abs([...target].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % filenames.length],
+        score: 0
+    };
+    if (!selected?.filename) return null;
 
     return {
-        name: candidates[0].filename.replace(/\\.png$/i, ""),
-        url: `https://thumbnails.libretro.com/${encodeURIComponent(getCoverSystem(game.type)).replace(/%20/g, "%20")}/Named_Boxarts/${candidates[0].filename.split("/").map(encodeURIComponent).join("/")}`
+        name: selected.filename.replace(/\\.png$/i, ""),
+        url: `https://thumbnails.libretro.com/${encodeURIComponent(getCoverSystem(game.type)).replace(/%20/g, "%20")}/Named_Boxarts/${selected.filename.split("/").map(encodeURIComponent).join("/")}`
     };
 }
 
