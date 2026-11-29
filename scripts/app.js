@@ -406,7 +406,7 @@ function normalizeName(name) {
     return cleaned.replace(/\b\w/g, letter => letter.toUpperCase());
 }
 
-function guessCategory(name) {
+function guessCategory(name, type = "") {
     const value = String(name || "")
         .normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -415,6 +415,64 @@ function guessCategory(name) {
         .replace(/\.[^.]+$/, "")
         .replace(/\s+/g, " ")
         .trim();
+
+    if (type === "flash") {
+        const flashCategories = {
+            "34027 flash game": "outros",
+            "toxic": "outros",
+            "achievement unlocked": "outros",
+            "achievement unlocked 2": "outros",
+            "achievement unlocked 3": "outros",
+            "age of defense 8": "acao",
+            "age of war": "acao",
+            "alien hominid": "acao",
+            "animator": "outros",
+            "animator 2": "outros",
+            "bad ice cream 3 www boysplaygame com": "aventura",
+            "bloons super monkey": "acao",
+            "bloons tower defence": "outros",
+            "bloons tower defence 2": "outros",
+            "bloons tower defence 3": "outros",
+            "bloons tower defence 4": "outros",
+            "bloons tower defence 5": "outros",
+            "bloons": "outros",
+            "bloxorz": "outros",
+            "bob the robber": "aventura",
+            "boxhead 2play rooms": "acao",
+            "boxhead the zombie wars": "acao",
+            "bubble tanks": "acao",
+            "bubble tanks 2": "acao",
+            "build the bridge": "outros",
+            "canabalt": "acao",
+            "checkers": "outros",
+            "commando": "acao",
+            "commando 2": "acao",
+            "commando 2 by miniclip": "acao",
+            "crush the castle": "outros",
+            "crush the castle 2": "outros",
+            "crush the castle players pack": "outros",
+            "cursed treasure": "outros",
+            "dad n me": "luta",
+            "demolition city 2": "outros",
+            "desktop tower defense": "outros",
+            "dino run": "acao",
+            "dont escape": "aventura",
+            "dont escape 2": "aventura",
+            "dont escape 3": "aventura",
+            "dont shoot the puppy": "outros",
+            "doom": "acao",
+            "duck life 1": "corrida",
+            "duck life 2 world champion": "corrida",
+            "duck life 3 evolution": "corrida",
+            "duck life 4": "corrida",
+            "earn to die": "corrida",
+            "electricman 2": "luta",
+            "elephant quest": "aventura"
+        };
+        if (Object.prototype.hasOwnProperty.call(flashCategories, value)) {
+            return flashCategories[value];
+        }
+    }
 
     if (/\b(minecraft|grand theft auto|gta|terraria|roblox|lego worlds|sandbox|open world|survival|starbound|no man s sky|red dead redemption|motherload)\b/.test(value)) {
         return "mundo-aberto";
@@ -451,7 +509,6 @@ function guessCategory(name) {
 
     return "outros";
 }
-
 function detectPlatformFromPath(path) {
     const extension = String(path).split(".").pop().toLowerCase();
 
@@ -591,7 +648,7 @@ function loadSavedGames() {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.games) || "[]");
 
         if (Array.isArray(saved)) {
-            saved.forEach(game => addGame({ ...game, category: guessCategory(game.name) }));
+            saved.forEach(game => addGame({ ...game, category: guessCategory(game.name, game.type) }));
             saveGames();
         }
     } catch {
@@ -677,7 +734,7 @@ async function restoreLocalGames() {
 
         const url = URL.createObjectURL(item.file);
 
-        const category = guessCategory(item.name);
+        const category = guessCategory(item.name, item.type);
         if (item.category !== category) {
             await databaseAction("games", "readwrite", store => store.put({ ...item, category }));
         }
@@ -918,7 +975,7 @@ async function loadDirectory(source, options = {}) {
 
             const category = source.category && source.category !== "auto"
                 ? source.category
-                : guessCategory(name);
+                : guessCategory(name, type);
 
             const alreadyExists = games.some(game =>
                 game.sourceId === source.id && game.path === path
@@ -1920,7 +1977,7 @@ async function handleRomUpload(event) {
     try {
         const id = crypto.randomUUID();
         const name = normalizeName(file.name);
-        const category = guessCategory(name);
+        const category = guessCategory(name, type);
 
         await saveLocalGame({
             id,
