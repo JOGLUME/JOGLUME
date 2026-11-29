@@ -649,18 +649,44 @@ def find_manual_cover(game_name, platform):
             if candidate and candidate == requested_key:
                 return {"name": entry["name"], "url": entry["url"], "match": "normalized-exact"}
 
-    family_roots = {"fnaf", "minecraft", "subway surfers", "sonic", "mario", "kirby", "pokemon", "zelda", "donkey kong", "final fight", "street fighter", "mortal kombat", "metroid", "castlevania", "final fantasy", "duck life"}
+    family_roots = (
+        "subway surfers", "duck life", "minecraft", "final fantasy",
+        "street fighter", "mortal kombat", "donkey kong", "final fight",
+        "castlevania", "pokemon", "kirby", "zelda", "sonic", "mario", "fnaf", "metroid"
+    )
+
+    def franchise_root(value):
+        for root in family_roots:
+            if value == root or value.startswith(root + " "):
+                return root
+        return ""
+
+    target_root = franchise_root(target_key)
+    if target_root:
+        family_matches = [
+            (candidate, entry)
+            for candidate, entry in normalized_entries
+            if franchise_root(candidate) == target_root
+        ]
+        if family_matches:
+            exact_root = next(
+                ((candidate, entry) for candidate, entry in family_matches if candidate == target_root),
+                None
+            )
+            candidate, entry = exact_root or family_matches[0]
+            return {
+                "name": entry["name"],
+                "url": entry["url"],
+                "match": "series-fallback",
+                "matched_family": target_root
+            }
+
     family_matches = [
         (candidate, entry)
         for candidate, entry in normalized_entries
-        if candidate and (
-            (candidate in family_roots and any(key.startswith(candidate + " ") for key in [target_key, *alias_keys]))
-            or (
-                len(candidate) >= 8
-                and len(candidate.split()) >= 2
-                and any(key.startswith(candidate + " ") for key in [target_key, *alias_keys])
-            )
-        )
+        if candidate and len(candidate) >= 8
+        and len(candidate.split()) >= 2
+        and target_key.startswith(candidate + " ")
     ]
     if family_matches:
         candidate, entry = max(family_matches, key=lambda item: len(item[0]))
