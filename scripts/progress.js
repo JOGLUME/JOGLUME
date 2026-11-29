@@ -272,7 +272,7 @@
             return;
         }
         container.innerHTML = sessions.map(session => {
-            const status = session.status === "failed" ? "Falha ao iniciar" : session.status === "interrupted" ? "Sessão interrompida" : session.status === "loading" ? "Carregando" : "Finalizada";
+            const status = session.status === "failed" ? "Falha ao iniciar" : session.status === "interrupted" ? "Sessão interrompida" : session.status === "loading" ? "Carregando" : session.status === "playing" ? "Em andamento" : "Finalizada";
             return '<article class="progress-history-row"><div><strong>' + escapeHTML(session.name) + '</strong><small>' + escapeHTML(session.platform.toUpperCase()) + ' · ' + escapeHTML(formatDate(session.startedAt)) + '</small></div><div class="progress-history-meta"><span>' + escapeHTML(formatDuration(session.durationMs || 0)) + '</span><small>' + status + '</small></div></article>';
         }).join("");
     }
