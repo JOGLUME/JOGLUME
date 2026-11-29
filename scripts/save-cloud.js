@@ -105,15 +105,19 @@
         window.EJS_onSaveUpdate = async event => {
             if (!event || !event.save) return;
             try {
-                await fetch(API + "/saves/" + id, {
+                const response = await fetch(API + "/saves/" + id, {
                     method: "PUT", credentials: "same-origin",
                     headers: { "Content-Type": "application/octet-stream", "X-Game-Name": encodeURIComponent((game && game.name) || "Jogo"), "X-Game-Platform": platform || (game && game.type) || "unknown", "X-Save-Filename": id + ".srm" },
                     body: event.save
                 });
-                window.parent.postMessage({ type: "joglume-save-synced", gameId: id }, window.location.origin);
+                if (response.ok) {
+                    window.JoglumeProgress?.markSaveAvailable();
+                    window.parent.postMessage({ type: "joglume-save-synced", gameId: id }, window.location.origin);
+                }
             } catch {}
         };
         window.EJS_onGameStart = async () => {
+            window.JoglumeProgress?.markReady();
             const emulator = window.EJS_emulator;
             const manager = emulator && emulator.gameManager;
             if (!manager || !manager.FS) return;
