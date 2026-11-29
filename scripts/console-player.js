@@ -98,6 +98,7 @@ function addRecent(game) {
     renderRecent();
 }
 function stopEmulator(preserveUrl = null) {
+    if (activeGame) window.JoglumeProgress?.finish("finished");
     if (loaderScript) { loaderScript.remove(); loaderScript = null; }
     $("#game").innerHTML = "";
     if (activeObjectUrl && activeObjectUrl.startsWith("blob:") && activeObjectUrl !== preserveUrl) URL.revokeObjectURL(activeObjectUrl);
@@ -118,6 +119,7 @@ function startEmulator(game) {
     }
     stopEmulator(game.url);
     activeGame = game;
+    window.JoglumeProgress?.start(game, SYSTEM.key);
     activeObjectUrl = game.url.startsWith("blob:") ? game.url : null;
     $("#screen-placeholder").hidden = true;
     $("#game-title").textContent = game.name.toUpperCase();
@@ -141,7 +143,7 @@ function startEmulator(game) {
     loaderScript.async = true;
     loaderScript.crossOrigin = "anonymous";
     loaderScript.onload = () => setStatus("EMULADOR INICIADO");
-    loaderScript.onerror = () => { setStatus("ERRO AO INICIAR"); toast("Não foi possível carregar o EmulatorJS. Verifique sua conexão.", true); };
+    loaderScript.onerror = () => { window.JoglumeProgress?.finish("failed"); setStatus("ERRO AO INICIAR"); toast("Não foi possível carregar o EmulatorJS. Verifique sua conexão.", true); };
     document.body.appendChild(loaderScript);
 }
 function extensionOf(value) {
@@ -189,6 +191,14 @@ function init() {
         if (!window.crossOriginIsolated) setStatus("SERVIDOR ESPECIAL NECESSÁRIO");
     }
     renderSources(); renderLibrary(); renderRecent();
+    const resumeId = new URLSearchParams(location.search).get("resume");
+    if (resumeId) {
+        const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === SYSTEM.key);
+        if (entry?.url) {
+            history.replaceState(null, "", location.pathname);
+            startEmulator({ name: entry.name, url: entry.url, persistUrl: entry.url, source: entry.source });
+        }
+    }
     const pendingKey = `fm_pending_${SYSTEM.key}`;
     const pending = readJSON(pendingKey, null);
     if (pending && (SYSTEM.key !== "psp" || window.crossOriginIsolated)) {
