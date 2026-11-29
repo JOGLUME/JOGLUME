@@ -565,8 +565,8 @@ function guessCategory(name, type = "") {
             "the impossible quiz": "outros",
             "the last stand 2": "acao",
             "the last stand": "acao",
-            "the world s hardest game 2": "outros",
-            "the world s hardest game": "outros",
+            "the world's hardest game 2": "outros",
+            "the world's hardest game": "outros",
             "riddle school 2": "aventura"
         };
         if (Object.prototype.hasOwnProperty.call(flashCategories, value)) {
