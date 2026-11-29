@@ -1428,7 +1428,7 @@ function buildRawURL(owner, repo, branch, path) {
 
 function buildHTMLGameURL(owner, repo, branch, path) {
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${encodeURIComponent(branch)}/${encodedPath}`;
+    return `https://raw.githack.com/${owner}/${repo}/${encodeURIComponent(branch)}/${encodedPath}`;
 }
 
 function isSupportedGameFile(path) {
