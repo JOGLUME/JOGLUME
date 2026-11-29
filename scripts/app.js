@@ -464,6 +464,7 @@ function normalizeName(name) {
         "belialchapter2": "Belial: Chapter 2",
         "belialchapter25": "Belial: Chapter 2.5",
         "bikemania": "Bike Mania",
+        "mania": "Bike Mania",
         "billiardblitz2": "Billiard Blitz 2",
         "blobink2": "Blobink 2",
         "bloody fun day202c": "Bloody Fun Day",
