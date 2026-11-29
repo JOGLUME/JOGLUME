@@ -175,6 +175,7 @@ function addRecent(game) {
 }
 
 function stopEmulator(preserveUrl = null) {
+    if (activeGame) window.JoglumeProgress?.finish("finished");
     if (loaderScript) {
         loaderScript.remove();
         loaderScript = null;
@@ -199,6 +200,7 @@ function startEmulator(game) {
 
     stopEmulator(game.url);
     activeGame = game;
+    window.JoglumeProgress?.start(game, SYSTEM.key);
     activeObjectUrl = game.url.startsWith("blob:") ? game.url : null;
 
     $("#screen-placeholder").hidden = true;
@@ -224,6 +226,7 @@ function startEmulator(game) {
     loaderScript.async = true;
     loaderScript.onload = () => setStatus("EMULADOR INICIADO");
     loaderScript.onerror = () => {
+        window.JoglumeProgress?.finish("failed");
         setStatus("ERRO AO INICIAR");
         toast("Não foi possível carregar o EmulatorJS. Verifique sua conexão.", true);
     };
@@ -367,6 +370,14 @@ function init() {
     renderSources();
     renderLibrary();
     renderRecent();
+    const resumeId = new URLSearchParams(location.search).get("resume");
+    if (resumeId) {
+        const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === SYSTEM.key);
+        if (entry?.url) {
+            history.replaceState(null, "", location.pathname);
+            startEmulator({ name: entry.name, url: entry.url, persistUrl: entry.url, source: entry.source });
+        }
+    }
 }
 
 document.addEventListener("DOMContentLoaded", init);
