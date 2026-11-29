@@ -91,6 +91,7 @@
             try {
                 const response = await fetch(API + "/saves", { credentials: "same-origin", cache: "no-store" });
                 const data = await response.json();
+                window.JoglumeProgress?.markSavesAvailable(data.saves || []);
                 list.innerHTML = data.saves && data.saves.length
                     ? data.saves.map(save => '<div class="save-cloud-row"><div><strong>' + escapeHTML(save.game_name) + '</strong><small>' + escapeHTML(save.platform) + ' · ' + new Date(save.updated_at * 1000).toLocaleString("pt-BR") + ' · ' + formatBytes(save.size) + '</small></div><span>Sincronizado</span></div>').join("")
                     : '<p class="save-cloud-note">Nenhum save sincronizado ainda. Jogue um título compatível e use o salvamento do próprio jogo.</p>';
