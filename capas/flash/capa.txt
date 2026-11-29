@@ -176,3 +176,8 @@ bikemania: https://img.bambousoft.com/jeux/b/BikeMania_r.jpg
 billiards: https://assets.funnygames.org/7/5427/58491/1344x896/billiards-game.jpg
 bloody fun day202c: https://cdn.mobygames.com/screenshots/16697078-bloody-fun-day-browser-a-golden-egg.png
 bloodyrage202c: https://images.igdb.com/igdb/image/upload/t_1080p_2x/scw70m.jpg
+blobink2: https://gamegfx.spielaffe.de/images/game/128/128749/39378_blobink-2.png
+battlegear unlocked202c: https://thumbnails.gamenora.com/Battle%20Gear.webp
+battlegear2 final202c: https://thumbnails.gamenora.com/Battle%20Gear.webp
+battleship: https://static.keygames.com/2/114682/100429/1024x1024/battleship-1.webp
+billiardblitz2: https://cdn2.y8.com/cloudimage/164973/file/w180h135_webp-bc3d3f351795aa3e925972705dd864f8.webp
