@@ -3191,6 +3191,17 @@ async function initializeJoglume() {
                 }
             }
         }
+
+        const flashSourceRefreshKey = "joglume_flash_pack_name_cleanup_v1";
+        if (localStorage.getItem(flashSourceRefreshKey) !== "true") {
+            const flashSource = sources.find(source => source.id === "flash-pack-alefe");
+            if (flashSource) {
+                await loadDirectory(flashSource, { force: true, refresh: true });
+                if (flashSource.status === "active") {
+                    localStorage.setItem(flashSourceRefreshKey, "true");
+                }
+            }
+        }
     } catch (error) {
         console.error("Banco de dados:", error);
         showToast("Não foi possível reconstruir a biblioteca.", "error");
