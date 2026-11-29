@@ -188,7 +188,7 @@ async function getManualCover(game) {
     const platform = game?.type || "html5";
     if (!/^(html5|flash|gba|gb|nes|snes|segaMD|psx|arcade|psp)$/.test(platform)) return null;
     if (!manualCoverIndexes.has(platform)) {
-        const request = fetch(`/capas/${platform}/capa.txt?v=20261129-library2`, { cache: "no-cache" })
+        const request = fetch(`/capas/${platform}/capa.txt?v=20261129-library5`, { cache: "no-cache" })
             .then(response => {
                 if (!response.ok) throw new Error("Lista manual de capas indisponível");
                 return response.text();
@@ -208,13 +208,27 @@ async function getManualCover(game) {
     const target = normalizeCoverName(game?.name);
     const exact = entries.find(entry => entry.key === target);
     if (exact) return exact;
-    const familyRoots = new Set([
-        "fnaf", "minecraft", "subway surfers", "sonic", "mario", "kirby",
-        "pokemon", "zelda", "donkey kong", "final fight", "street fighter",
-        "mortal kombat", "metroid", "castlevania", "final fantasy", "duck life"
-    ]);
+    const familyRoots = [
+        "subway surfers", "duck life", "minecraft", "final fantasy",
+        "street fighter", "mortal kombat", "donkey kong", "final fight",
+        "castlevania", "pokemon", "kirby", "zelda", "sonic", "mario", "fnaf", "metroid"
+    ];
+    const rootOf = value => {
+        const root = familyRoots.find(item => value === item || value.startsWith(item + " "));
+        if (!root) return "";
+        return root;
+    };
+    const targetRoot = rootOf(target);
+    if (targetRoot) {
+        const family = entries.filter(entry => rootOf(entry.key) === targetRoot);
+        if (family.length) {
+            const exactFranchise = family.find(entry => entry.key === targetRoot);
+            return exactFranchise || family[0];
+        }
+    }
     const family = entries.filter(entry =>
-        (familyRoots.has(entry.key) || (entry.key.length >= 8 && entry.key.split(" ").length >= 2))
+        entry.key.length >= 8
+        && entry.key.split(" ").length >= 2
         && target.startsWith(entry.key + " ")
     );
     return family.sort((a, b) => b.key.length - a.key.length)[0] || null;
@@ -840,6 +854,11 @@ function getGameOrigin(game) {
     return game.origin || (game.sourceId ? "github" : "url");
 }
 
+function isMinecraftGame(game) {
+    const identity = normalizeCoverName([game?.name, game?.path, game?.url].filter(Boolean).join(" "));
+    return /(^| )minecraft( |$)/.test(identity);
+}
+
 function gameIdentityKey(game) {
     const name = normalizeCoverName(game?.name);
     const type = String(game?.type || "").toLowerCase();
@@ -866,6 +885,7 @@ function addGame(game) {
         if (item.url === game.url) return true;
         if (game.sourceId && item.sourceId === game.sourceId && item.path === game.path) return true;
         if (!identity || item.local || game.local) return false;
+        if (isMinecraftGame(item) || isMinecraftGame(game)) return false;
         return gameIdentityKey(item) === identity && Boolean(item.sourceId || game.sourceId);
     });
 
@@ -1809,11 +1829,20 @@ function renderAll() {
 
 /* NAVIGATION */
 
-function navigateTo(page) {
+function navigateTo(page, preserveCategory = false) {
     const target = document.getElementById(`page-${page}`);
     if (!target) return;
 
-    $$(".page").forEach(item => item.classList.remove("active"));
+    if (page === "library" && !preserveCategory) {
+        currentCategory = "todos";
+        currentFilter = "todos";
+        $(".filter-button").forEach(button => {
+            button.classList.toggle("active", button.dataset.filter === "todos");
+        });
+        $("[data-category]").forEach(button => button.classList.remove("active"));
+    }
+
+    $(".page").forEach(item => item.classList.remove("active"));
     target.classList.add("active");
 
     $$(".nav-item").forEach(item => {
@@ -1859,7 +1888,7 @@ function selectCategory(category) {
         button.classList.toggle("active", button.dataset.filter === "todos");
     });
 
-    navigateTo("library");
+    navigateTo("library", true);
     renderAll();
 }
 
