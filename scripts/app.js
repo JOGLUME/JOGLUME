@@ -1091,14 +1091,20 @@ function addGame(game) {
 
     const type = game.type || "flash";
     const identity = gameIdentityKey({ name: game.name, type });
+    const incomingReference = sourceReference({ ...game, type });
     const existing = games.find(item => {
-        if (game.sourceId && item.sourceId === game.sourceId && item.path === game.path) return true;
+        if (game.sourceId) {
+            const primaryMatch = item.sourceId === game.sourceId && item.path === game.path;
+            const referenceMatch = Array.isArray(item.sourceRefs) && item.sourceRefs.some(reference =>
+                reference.sourceId === game.sourceId && reference.path === game.path
+            );
+            if (primaryMatch || referenceMatch) return true;
+        }
         if (!identity) return false;
         return gameIdentityKey(item) === identity;
     });
 
     if (existing) {
-        const incomingReference = sourceReference({ ...game, type });
         if (incomingReference) {
             const references = Array.isArray(existing.sourceRefs)
                 ? existing.sourceRefs
@@ -1111,7 +1117,14 @@ function addGame(game) {
             existing.sourceRefs = references;
         }
 
-        if (existing.sourceId === game.sourceId && existing.path === game.path) {
+        const sourcePathMatch = Boolean(game.sourceId && (
+            (existing.sourceId === game.sourceId && existing.path === game.path)
+            || (Array.isArray(existing.sourceRefs) && existing.sourceRefs.some(reference =>
+                reference.sourceId === game.sourceId && reference.path === game.path
+            ))
+        ));
+
+        if (sourcePathMatch) {
             existing.name = game.name;
             existing.url = game.url;
             existing.type = type;
