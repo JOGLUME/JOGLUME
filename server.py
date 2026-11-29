@@ -294,7 +294,7 @@ PORTAL_DOMAINS = [
     "hackedfreegames.com", "gamedistribution.com", "gamemonetize.com",
     "friv.com", "kongregate.com", "armorgames.com", "newgrounds.com",
     "miniplay.com", "addictinggames.com", "gamepix.com", "gameflare.com",
-    "silvergames.com", "coolmathgames.com", "1001games.com", "pacogames.com",
+    "silvergames.com", "coolmathgames.com", "1001games.com", "1001jogos.com.br", "clickjogos.com.br", "ojogos.com.br", "pacogames.com",
     "gamaverse.com", "roundgames.com", "numuki.com"
 ]
 
@@ -329,12 +329,13 @@ def validate_cover_image(image_url):
         return False
 
 
-def search_portal_cover(game_name):
+def search_portal_cover(game_name, platform=""):
     normalized = normalize_search_text(game_name)
     if len(normalized) < 2:
         return None
 
-    query = f'"{game_name}" game (' + " OR ".join(f"site:{domain}" for domain in PORTAL_DOMAINS) + ")"
+    game_term = "flash game" if platform == "flash" else "online game"
+    query = f'"{game_name}" "{game_term}" (' + " OR ".join(f"site:{domain}" for domain in PORTAL_DOMAINS) + ")"
     search_url = "https://html.duckduckgo.com/html/?" + urlencode({"q": query})
     try:
         page = request_text(search_url)
@@ -420,8 +421,8 @@ def cover_search_terms(game_name):
     return [game_name]
 
 
-def find_automatic_cover(game_name):
-    key = normalize_search_text(game_name)
+def find_automatic_cover(game_name, platform=""):
+    key = normalize_search_text(game_name) + "|" + str(platform or "")
     if not key:
         return None
     cached = COVER_CACHE.get(key)
@@ -430,7 +431,7 @@ def find_automatic_cover(game_name):
 
     image = None
     for search_name in cover_search_terms(game_name):
-        image = search_portal_cover(search_name)
+        image = search_portal_cover(search_name, platform)
         if image:
             image["requested_name"] = game_name
             image["searched_name"] = search_name
@@ -724,7 +725,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             platform = parse_qs(parsed.query).get("platform", [""])[0].strip()
             cover = find_manual_cover(query, platform)
             if not cover and platform in {"html5", "flash"}:
-                cover = find_automatic_cover(query)
+                cover = find_automatic_cover(query, platform)
             return self.send_json({"image": cover, "query": query, "platform": platform, "source": f"capas/{platform}/capa.txt" if cover else None})
         return super().do_GET()
 
