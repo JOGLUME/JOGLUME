@@ -134,3 +134,6 @@ vex: /capas/arquivos/flash/vex-1723f1f785.webp
 3 foot ninja ii: https://www3.minijuegosgratis.com/v3/games/thumbnails/2931_7_sq.jpg
 abduction: https://www5.minijuegosgratis.com/v3/games/thumbnails/23753_7_sq.jpg
 3 seal bounce: https://cdn.soft112.com/yeti-sports-action/00/00/0G/7S/00000G7SL9/pad_screenshot_5N2A1Q2Z0F.webp
+4wheelmadness: https://simg.jaludo.com/th/0/0/0/1/2/1/m_1213.jpg
+abobo: https://images.launchbox-app.com/9d1f34fa-155f-4557-9b6b-34a9d02d04fa.jpg
+age of war 2: https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co3n2k.jpg
