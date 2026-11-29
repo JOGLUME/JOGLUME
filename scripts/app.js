@@ -891,6 +891,10 @@ function addGame(game) {
     }
 
     const reference = sourceReference({ ...game, type });
+    const references = Array.isArray(game.sourceRefs) ? [...game.sourceRefs] : [];
+    if (reference && !references.some(item => item.sourceId === reference.sourceId && item.path === reference.path)) {
+        references.push(reference);
+    }
     games.push({
         id: game.id || crypto.randomUUID(),
         name: game.name,
@@ -900,7 +904,7 @@ function addGame(game) {
         source: game.source || "personalizado",
         sourceId: game.sourceId || null,
         path: game.path || null,
-        sourceRefs: reference ? [reference] : [],
+        sourceRefs: references,
         origin: game.origin || (game.local ? "local" : "url"),
         icon: "",
         local: Boolean(game.local),
