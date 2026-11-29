@@ -879,6 +879,13 @@ function sourceReference(game) {
 function addGame(game) {
     if (!game || !game.url || !game.name) return false;
 
+    const rawName = String(game.name).trim();
+    if (/^(?:minecraft\s*)?\d+\.\d+(?:\.\d+)?(?:\s+wasm)?$/i.test(rawName)
+        || /^(?:alpha|beta)\s*\d+(?:\.\d+){1,2}$/i.test(rawName)
+        || /^indev$/i.test(rawName)) {
+        game = { ...game, name: normalizeName(rawName) };
+    }
+
     const type = game.type || "flash";
     const identity = gameIdentityKey({ name: game.name, type });
     const existing = games.find(item => {
@@ -1761,7 +1768,15 @@ function getFilteredGames() {
 }
 
 function renderAll() {
-    const featured = games.slice(0, 8);
+    const search = $("#search-input")?.value.trim().toLowerCase() || "";
+    const homeResults = search
+        ? games.filter(game =>
+            game.name.toLowerCase().includes(search) ||
+            game.category.toLowerCase().includes(search) ||
+            game.source.toLowerCase().includes(search)
+        )
+        : games;
+    const featured = homeResults.slice(0, 8);
     const filtered = getFilteredGames();
 
     renderGames($("#featured-games"), featured, "Nenhum jogo disponível.");
