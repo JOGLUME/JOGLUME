@@ -1133,6 +1133,7 @@ function addGame(game) {
             existing.origin = game.origin || existing.origin;
             existing.sourceId = game.sourceId || existing.sourceId;
             existing.path = game.path || existing.path;
+            existing.branch = game.branch || existing.branch;
         } else if (game.category) {
             existing.category = game.category;
         }
@@ -1611,6 +1612,7 @@ async function loadDirectory(source, options = {}) {
                 source: source.name,
                 sourceId: source.id,
                 path,
+                branch,
                 origin: source.custom ? "github" : "native",
                 icon: getPlatformIcon(type)
             });
@@ -2243,7 +2245,7 @@ async function loadHTMLGame(game, content) {
         ? sources.find(item => item.id === game.sourceId)
         : null;
     const gameURL = source && game.path
-        ? buildHTMLGameURL(source.owner, source.repo, source.branch, game.path)
+        ? buildHTMLGameURL(source.owner, source.repo, game.branch || source.branch, game.path)
         : game.url;
 
     if (!game.sourceId || !game.path || !source) {
