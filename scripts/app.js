@@ -1700,7 +1700,7 @@ function createGameCard(game, progressEntry = null) {
                     <button class="play-button" data-play="${escapeHTML(game.id)}">▶ JOGAR</button>
                 </div>
 
-                ${progressEntry ? '<div class="progress-card-details"><small>' + escapeHTML(getPlatformLabel(progressEntry.platform)) + ' · ' + escapeHTML(progressEntry.source) + '</small><small>' + escapeHTML(new Date(progressEntry.lastPlayedAt).toLocaleString("pt-BR")) + ' · ' + (progressEntry.playCount || 1) + ' partida(s)</small><small>' + (progressEntry.saveAvailable ? 'Save de memória sincronizado' : 'Salvamento pelo próprio jogo') + '</small><button type="button" class="progress-resume-button" data-progress-resume="' + escapeHTML(progressEntry.id) + '"' + (progressEntry.url ? '' : ' disabled') + '>' + (progressEntry.url ? 'CONTINUAR' : 'ARQUIVO LOCAL') + '</button></div>' : '<span class="game-source">' + escapeHTML(originNames[origin] || "Biblioteca") + '</span>'}
+                ${progressEntry ? '<div class="progress-card-details"><small>' + escapeHTML(getPlatformLabel(progressEntry.platform)) + ' · ' + escapeHTML(progressEntry.source) + '</small><small>' + (Number(progressEntry.lastPlayedAt) > 0 ? escapeHTML(new Date(progressEntry.lastPlayedAt).toLocaleString("pt-BR")) : 'Data indisponível') + ' · ' + (progressEntry.playCount || 1) + ' partida(s)</small><small>' + (progressEntry.saveAvailable ? 'Save de memória sincronizado' : 'Salvamento pelo próprio jogo') + '</small></div>' : '<span class="game-source">' + escapeHTML(originNames[origin] || "Biblioteca") + '</span>'}
             </div>
         </article>
     `;
@@ -1718,8 +1718,8 @@ function renderProgressCards(container, entries) {
     });
     if (!cards.length && !unmatched.length) { container.innerHTML = '<div class="empty-state">Seus jogos aparecerão aqui depois que você iniciar uma partida.</div>'; return; }
     container.innerHTML = cards.map(item => createGameCard(item.game, item.entry)).join('') + unmatched.map(entry => {
-        const canResume = Boolean(entry.url);
-        return '<article class="progress-game-row"><div class="progress-game-icon">🎮</div><div class="progress-game-info"><strong>' + escapeHTML(entry.name) + '</strong><small>' + escapeHTML(String(entry.platform).toUpperCase()) + ' · ' + escapeHTML(entry.source) + '</small><small>' + escapeHTML(new Date(entry.lastPlayedAt).toLocaleString('pt-BR')) + '</small></div><button type="button" data-progress-resume="' + escapeHTML(entry.id) + '"' + (canResume ? '' : ' disabled') + '>' + (canResume ? 'Continuar' : 'Arquivo local') + '</button></article>';
+        const playedAt = Number(entry.lastPlayedAt) > 0 ? new Date(entry.lastPlayedAt).toLocaleString('pt-BR') : 'Data indisponível';
+        return '<article class="progress-game-row"><div class="progress-game-icon">🎮</div><div class="progress-game-info"><strong>' + escapeHTML(entry.name) + '</strong><small>' + escapeHTML(String(entry.platform).toUpperCase()) + ' · ' + escapeHTML(entry.source) + '</small><small>' + escapeHTML(playedAt) + '</small><small>Este jogo não está disponível na biblioteca atual</small></div></article>';
     }).join('');
     hydrateGameCovers(container, cards.map(item => item.game));
 }
