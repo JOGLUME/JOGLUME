@@ -275,14 +275,33 @@ function getCoverIndex(system) {
 }
 
 function findBestCover(game, filenames) {
-    const target = normalizeCoverName(game.name);
-    if (!target) return null;
+    const target = normalizeCoverName(game?.name);
+    if (!target || !Array.isArray(filenames) || !filenames.length) return null;
 
-    let best = null;
-    let bestScore = 0;
-    let secondScore = 0;
-    const seenTitles = new Set();
-    return null;
+    const ignored = new Set(["the", "and", "of", "a", "an", "for", "with", "game"]);
+    const targetWords = target.split(" ").filter(word => !ignored.has(word));
+    if (!targetWords.length) return null;
+
+    const candidates = filenames.map(filename => {
+        const title = String(filename).replace(/\\.png$/i, "");
+        const normalized = normalizeCoverName(title);
+        const words = normalized.split(" ").filter(word => !ignored.has(word));
+        if (!normalized || !words.length) return null;
+        if (normalized === target) return { filename, score: 1000 };
+        const matched = targetWords.filter(word => words.includes(word));
+        const coverage = matched.length / targetWords.length;
+        const precision = matched.length / Math.max(1, words.length);
+        if (coverage < 1 || precision < 0.72) return null;
+        return { filename, score: coverage * 100 + precision * 30 - Math.abs(words.length - targetWords.length) };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+
+    if (!candidates.length) return null;
+    if (candidates.length > 1 && candidates[0].score - candidates[1].score < 8) return null;
+
+    return {
+        name: candidates[0].filename.replace(/\\.png$/i, ""),
+        url: `https://thumbnails.libretro.com/${encodeURIComponent(getCoverSystem(game.type)).replace(/%20/g, "%20")}/Named_Boxarts/${candidates[0].filename.split("/").map(encodeURIComponent).join("/")}`
+    };
 }
 
 async function loadGameCover(game, cover, skipCache = false) {
@@ -317,6 +336,19 @@ async function loadGameCover(game, cover, skipCache = false) {
         if (candidate && await showImage(candidate)) {
             game.coverUrl = candidate.url;
             return;
+        }
+    } catch {
+    }
+
+    try {
+        const system = getCoverSystem(game.type);
+        if (system) {
+            const filenames = await getCoverIndex(system);
+            const automaticCover = findBestCover(game, filenames);
+            if (automaticCover && await showImage(automaticCover)) {
+                game.coverUrl = automaticCover.url;
+                return;
+            }
         }
     } catch {
     }
@@ -1383,7 +1415,7 @@ function buildRawURL(owner, repo, branch, path) {
 
 function buildHTMLGameURL(owner, repo, branch, path) {
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    return `https://raw.githack.com/${owner}/${repo}/${encodeURIComponent(branch)}/${encodedPath}`;
+    return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${encodeURIComponent(branch)}/${encodedPath}`;
 }
 
 function isSupportedGameFile(path) {
@@ -1923,20 +1955,23 @@ function getFilteredGames() {
         list = list.filter(game => getGameOrigin(game) === currentSourceFilter);
     }
 
-    const search = $("#search-input")?.value.trim().toLowerCase();
+    const search = normalizeCoverName($("#search-input")?.value || "");
 
     if (search) {
-        list = list.filter(game =>
-            game.name.toLowerCase().includes(search) ||
-            game.category.toLowerCase().includes(search) ||
-            game.source.toLowerCase().includes(search)
-        );
+        list = list.filter(game => normalizeCoverName(game.name).includes(search));
+        list.sort((a, b) => {
+            const aName = normalizeCoverName(a.name);
+            const bName = normalizeCoverName(b.name);
+            const aStarts = aName.startsWith(search) ? 0 : 1;
+            const bStarts = bName.startsWith(search) ? 0 : 1;
+            return aStarts - bStarts || a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" });
+        });
     }
 
     const sort = $("#sort-games")?.value;
 
-    if (sort === "name") {
-        list.sort((a, b) => a.name.localeCompare(b.name));
+    if (!search && sort === "name") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }));
     }
 
     if (sort === "recent") {
@@ -1955,14 +1990,20 @@ function getFilteredGames() {
 }
 
 function renderAll() {
-    const search = $("#search-input")?.value.trim().toLowerCase() || "";
-    const homeResults = search
-        ? games.filter(game =>
-            game.name.toLowerCase().includes(search) ||
-            game.category.toLowerCase().includes(search) ||
-            game.source.toLowerCase().includes(search)
-        )
-        : games;
+    const search = normalizeCoverName($("#search-input")?.value || "");
+    const sortBySearch = list => {
+        const result = search ? list.filter(game => normalizeCoverName(game.name).includes(search)) : [...list];
+        if (search) {
+            result.sort((a, b) => {
+                const aName = normalizeCoverName(a.name);
+                const bName = normalizeCoverName(b.name);
+                return Number(!aName.startsWith(search)) - Number(!bName.startsWith(search))
+                    || a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" });
+            });
+        }
+        return result;
+    };
+    const homeResults = sortBySearch(games);
     const featured = homeResults.slice(0, 8);
     const filtered = getFilteredGames();
 
@@ -1971,31 +2012,31 @@ function renderAll() {
 
     renderGames(
         $("#favorite-games"),
-        games.filter(game => favorites.includes(game.id)),
+        sortBySearch(games.filter(game => favorites.includes(game.id))),
         "Você ainda não possui favoritos."
     );
 
     renderGames(
         $("#recent-games"),
-        recentGames.map(id => games.find(game => game.id === id)).filter(Boolean).slice(0, 4),
+        sortBySearch(recentGames.map(id => games.find(game => game.id === id)).filter(Boolean)).slice(0, 4),
         "Seus jogos recentes aparecerão aqui."
     );
 
     renderGames(
         $("#recent-library"),
-        recentGames.map(id => games.find(game => game.id === id)).filter(Boolean),
+        sortBySearch(recentGames.map(id => games.find(game => game.id === id)).filter(Boolean)),
         "Você ainda não jogou nenhum jogo."
     );
 
     renderGames(
         $("#flash-games"),
-        games.filter(game => game.type === "flash"),
+        sortBySearch(games.filter(game => game.type === "flash")),
         "Nenhum jogo Flash encontrado."
     );
 
     renderGames(
         $("#gba-games"),
-        games.filter(game => game.type === selectedConsole),
+        sortBySearch(games.filter(game => game.type === selectedConsole)),
         `Nenhum jogo ${getPlatformLabel(selectedConsole)} encontrado.`
     );
 
