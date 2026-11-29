@@ -2952,9 +2952,8 @@ async function initializeJoglume() {
 
     renderAll();
 
-    const resumeMatch = location.hash.match(/^#joglume-resume=(.+)$/);
-    if (resumeMatch) {
-        const resumeId = decodeURIComponent(resumeMatch[1]);
+    const resumeId = new URLSearchParams(location.hash.slice(1)).get("joglume-resume");
+    if (resumeId) {
         const resumeGame = games.find(game => String(game.id) === resumeId);
         history.replaceState(null, "", location.pathname + location.search);
         if (resumeGame) openPlayer(resumeGame);
