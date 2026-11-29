@@ -1,11 +1,7 @@
 # Lote 1 — jogos 1 a 100 da fonte Alefe-Marinho/pack/Flash
 # Capas não localizadas após pesquisa; serão mantidas sem imagem e não bloqueiam os próximos lotes.
 1879588324nighthouserescue
-4secondfury202c
-4secondfuryce202c
-50states
 7dwarfsv4
-a goody life 1801844cf
 act1202c
 adventurestory
 AF2202c
@@ -29,7 +25,6 @@ Apples in the Tree202c
 arachnophilia
 arc of templar 17928d0a2
 ArcaneKG
-armor mayhem chronic 1423005b0
 ArrivalInHell1202c
 artillery secure202c
 attractor202c
@@ -44,7 +39,6 @@ Balloon Duel202c
 ballsinspace
 banner 150
 barbarian202c
-basketballslevelpack
 batman
 battlegear unlocked202c
 battlegear2 final202c
