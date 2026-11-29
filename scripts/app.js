@@ -860,7 +860,7 @@ function isMinecraftGame(game) {
 }
 
 function gameIdentityKey(game) {
-    const name = normalizeCoverName(game?.name);
+    const name = String(game?.name ?? "");
     const type = String(game?.type || "").toLowerCase();
     return name && type ? type + "::" + name : "";
 }
@@ -889,11 +889,9 @@ function addGame(game) {
     const type = game.type || "flash";
     const identity = gameIdentityKey({ name: game.name, type });
     const existing = games.find(item => {
-        if (item.url === game.url) return true;
         if (game.sourceId && item.sourceId === game.sourceId && item.path === game.path) return true;
-        if (!identity || item.local || game.local) return false;
-        if (isMinecraftGame(item) || isMinecraftGame(game)) return false;
-        return gameIdentityKey(item) === identity && Boolean(item.sourceId || game.sourceId);
+        if (!identity) return false;
+        return gameIdentityKey(item) === identity;
     });
 
     if (existing) {
@@ -910,7 +908,7 @@ function addGame(game) {
             existing.sourceRefs = references;
         }
 
-        if (existing.url === game.url || (existing.sourceId === game.sourceId && existing.path === game.path)) {
+        if (existing.sourceId === game.sourceId && existing.path === game.path) {
             existing.name = game.name;
             existing.url = game.url;
             existing.type = type;
