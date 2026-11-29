@@ -226,3 +226,4 @@ BillBot2202c: https://browsercraft.com/images/games/covers/light-bot.jpg
 7dwarfsv4: https://cdn1.kongcdn.com/game_icons/0038/9540/icon200x200.png?i10c=img.resize%28width%3A250%29
 beastgame ng0770: https://cdn3.kongcdn.com/game_icons/0052/3144/3546801691_250px_Color_icon_purplesvg_answer_6_xlarge.png?i10c=img.resize%28width%3A250%29
 AF2202c: https://img1.daumcdn.net/thumb/R1280x0/?fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbrzGBa%2Fbtstx48XT0G%2FQvBBxkr0wPhgdCMbNrJb31%2Fimg.png&scode=mtistory2
+AIH2202c: /capas/arquivos/flash/alien-hominid-bd84dd9ad0.webp
