@@ -1971,7 +1971,7 @@ function getFilteredGames() {
         list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR", { sensitivity: "base" }));
     }
 
-    if (sort === "recent") {
+    if (!search && sort === "recent") {
         list.sort((a, b) => {
             const aIndex = recentGames.indexOf(a.id);
             const bIndex = recentGames.indexOf(b.id);
@@ -1979,7 +1979,7 @@ function getFilteredGames() {
         });
     }
 
-    if (sort === "platform") {
+    if (!search && sort === "platform") {
         list.sort((a, b) => a.type.localeCompare(b.type));
     }
 
