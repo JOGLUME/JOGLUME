@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/semantic.css?v=20261127-3">
 
     <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <script src="scripts/progress.js?v=20261129-progress1" defer></script>
     <script src="scripts/save-cloud.js" defer></script>
     <script src="scripts/app.js?v=20261129-library9" defer></script>
 <script src="scripts/navigation.js?v=20261128-sidebar4" defer></script>
@@ -371,6 +372,7 @@
                             Seus jogos recentes aparecerão aqui.
                         </div>
                     </div>
+                    <div class="progress-continue-list" id="progress-home-continue" aria-live="polite"></div>
 
                 </section>
 
@@ -464,6 +466,21 @@
                     <h1>Recentemente jogados</h1>
                     <p>Continue de onde você parou.</p>
                 </div>
+
+                <section class="progress-section">
+                    <div class="section-heading">
+                        <div><span class="section-subtitle">RETOMADA</span><h2>Continuar jogando</h2><p>Abra novamente um jogo que você iniciou recentemente. Saves compatíveis são carregados pelo emulador.</p></div>
+                    </div>
+                    <div class="progress-continue-list" id="progress-continue" aria-live="polite"></div>
+                </section>
+
+                <section class="progress-section">
+                    <div class="section-heading">
+                        <div><span class="section-subtitle">SESSÕES</span><h2>Histórico de partidas</h2><p>Tempo de jogo registrado enquanto esta página esteve ativa.</p></div>
+                        <button type="button" class="text-button" id="clear-progress-history">Limpar histórico</button>
+                    </div>
+                    <div class="progress-history-list" id="progress-history" aria-live="polite"></div>
+                </section>
 
                 <div class="game-grid" id="recent-library"></div>
 
