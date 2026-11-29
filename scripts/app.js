@@ -32,6 +32,7 @@ const DIRECTORIES = [
         branch: "master",
         path: "offline",
         url: "https://github.com/CoolDude2349/Offline-HTML-Games-Pack/tree/master/offline",
+        required: true,
         category: "auto",
         platform: "html5",
         origin: "native"
@@ -2915,6 +2916,17 @@ async function initializeJoglume() {
         await openDatabase();
         const rebuilt = await rebuildLibraryFromSources();
         if (!rebuilt) await restoreLocalGames();
+
+        const minecraftSourceKey = "fm_minecraft_source_reimport_v1";
+        if (localStorage.getItem(minecraftSourceKey) !== "true") {
+            const minecraftSource = sources.find(source => source.id === "offline-html-games");
+            if (minecraftSource) {
+                await loadDirectory(minecraftSource, { force: true, refresh: true });
+                if (minecraftSource.status === "active") {
+                    localStorage.setItem(minecraftSourceKey, "true");
+                }
+            }
+        }
     } catch (error) {
         console.error("Banco de dados:", error);
         showToast("Não foi possível reconstruir a biblioteca.", "error");
