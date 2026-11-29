@@ -725,12 +725,12 @@ function guessCategory(name, type = "") {
     if (type === "snes") {
         const snesRules = [
             [/\b(international superstar soccer)\b/, "futebol"],
-            [/\b(nba jam|super tennis|pilotwings)\b/, "esportes"],
+            [/\b(nba jam|super tennis|pilotwings|super punch out)\b/, "esportes"],
             [/\b(top gear|super mario kart)\b/, "corrida"],
             [/\b(mortal kombat|street fighter|captain commando|final fight|super double dragon|super punch out|dragon ball z hyper dimension|dragon ball z super butouden|wild guns|teenage mutant ninja turtles iv)\b/, "luta"],
-            [/\b(chrono trigger|final fantasy|earthbound|front mission|harvest moon|ihatovo monogatari|radical dreamers|secret of evermore|secret of mana|shadowrun|soul blazer|tales of phantasia|terranigma|ultima|super mario rpg)\b/, "rpg"],
-            [/\b(zelda|a link to the past|donkey kong country|kirby|mystical ninja|indiana jones|flashback|out of this world|illusion of gaia|clock tower|where in the world is carmen sandiego|super metroid|castlevania|super mario world|super ghouls|judge dredd)\b/, "aventura"],
-            [/\b(star fox|contra|super ghouls|captain america and the avengers|dragon ball z|super metroid|metal slug)\b/, "acao"]
+            [/\b(chrono trigger|final fantasy|earthbound|front mission|secret of evermore|secret of mana|shadowrun|soul blazer|tales of phantasia|terranigma|ultima|super mario rpg)\b/, "rpg"],
+            [/\b(zelda|a link to the past|donkey kong country|mystical ninja|indiana jones|flashback|out of this world|illusion of gaia|clock tower|where in the world is carmen sandiego|super metroid|castlevania|super mario world|ihatovo monogatari|radical dreamers)\b/, "aventura"],
+            [/\b(star fox|contra|super ghouls|captain america and the avengers|dragon ball z|super metroid|metal slug|kirby|judge dredd|wild guns)\b/, "acao"]
         ];
         for (const [pattern, category] of snesRules) {
             if (pattern.test(value)) return category;
@@ -740,14 +740,15 @@ function guessCategory(name, type = "") {
     if (type === "gba") {
         const gbaRules = [
             [/\b(fifa soccer|pro beach soccer)\b/, "futebol"],
-            [/\b(aggressive inline|next generation tennis|tennis masters|tony hawk|super bubble pop)\b/, "esportes"],
+            [/\b(yu gi oh)\b/, "outros"],
+            [/\b(aggressive inline|next generation tennis|tennis masters|tony hawk)\b/, "esportes"],
             [/\b(speedway|crash nitro kart|crazy frog racer|crazy taxi|f zero|motoracer|need for speed|bukkazoom|hugo bukkazoom)\b/, "corrida"],
             [/\b(beyblade|dragon ball z taiketsu|medabots ax|mortal kombat|tekken advance|gekido advance|yu yu hakusho ghostfiles tournament tactics)\b/, "luta"],
             [/\b(breath of fire|final fantasy|golden sun|kingdom hearts|mario and luigi|mother 1|mother 3|pokemon|shining force|shining soul|super robot taisen|sword of mana|tales of phantasia|yu gi oh|yu gi oh|pokemon mystery dungeon)\b/, "rpg"],
             [/\b(grand theft auto|sim city 2000)\b/, "mundo-aberto"],
             [/\b(banjo kazooie|blackthorne|boktai|casper|castlevania|dinotopia|donkey kong country|harry potter|harvest moon|hugo the evil mirror|king kong|kirby|lara croft|love hina|madagascar|metroid|prince of persia|rayman|samurai jack|scooby doo|shaman king master of spirits|spider man|spyro|the hobbit|the legend of zelda|the lord of the rings|wario land|where|avatar the last airbender|fairly oddparents|franklin|care bears|strawberry shortcake|totally spies)\b/, "aventura"],
             [/\b(advance wars|alienators|altered beast|army men|batman|contra advance|crash bandicoot|dead to rights|dragon ball advanced adventure|extreme ghostbusters|ghost rider|gunstar|justice league|medal of honor|mega man|metal slug|metroid fusion|naruto|ninja five|one piece|r type|robotech|star wars|teenage mutant ninja turtles|tom clancy|van helsing|x men|zatchbell)\b/, "acao"],
-            [/\b(cars|ratatouille|open season|the incredibles|planet of the apes|pirates of the caribbean|robot wars|rocket power|nicktoons|gremlins|powerpuff girls|noddy|koala brothers|land before time)\b/, "aventura"]
+            [/\b(ratatouille|open season|planet of the apes|pirates of the caribbean|robot wars|rocket power|nicktoons|gremlins|noddy|koala brothers|land before time)\b/, "aventura"]
         ];
         for (const [pattern, category] of gbaRules) {
             if (pattern.test(value)) return category;
