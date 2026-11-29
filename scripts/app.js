@@ -38,6 +38,20 @@ const DIRECTORIES = [
         origin: "native"
     },
     {
+        id: "flash-pack-alefe",
+        name: "Pack Flash · Alefe-Marinho",
+        owner: "Alefe-Marinho",
+        repo: "pack",
+        branch: "main",
+        path: "Flash",
+        url: "https://github.com/Alefe-Marinho/pack/tree/main/Flash",
+        category: "auto",
+        platform: "flash",
+        extensions: ["swf"],
+        required: true,
+        origin: "native"
+    },
+    {
         id: "flash-games-directory",
         name: "Flash Games Directory",
         owner: "AmmarSAA",
@@ -1042,7 +1056,6 @@ function loadSavedSources() {
                 sources.push(source);
             }
         });
-        sources.forEach(source => { if (source.required) source.enabled = true; });
 
         saveSources();
     } catch {
