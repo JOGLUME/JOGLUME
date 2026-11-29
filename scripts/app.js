@@ -1939,6 +1939,7 @@ function openPlayer(game) {
 
     currentGame = game;
     addRecent(game.id);
+    if (game.type !== "psx" && game.type !== "psp") window.JoglumeProgress?.start(game, game.type);
 
     $("#player-game-title").textContent = game.name;
     $("#player-game-platform").textContent = getPlatformLabel(game.type);
@@ -1981,9 +1982,11 @@ function loadHTMLGame(game, content) {
 
     iframe.onload = () => {
         $("#player-status").textContent = "JOGO HTML5 CARREGADO";
+        window.JoglumeProgress?.markReady();
     };
 
     iframe.onerror = () => {
+        window.JoglumeProgress?.finish("failed");
         $("#player-status").textContent = "ERRO AO CARREGAR";
         showToast("Não foi possível carregar este jogo HTML5.", "error");
     };
@@ -2010,7 +2013,9 @@ function loadFlashGame(game, content) {
 
         player.load(game.url).then(() => {
             $("#player-status").textContent = "JOGO CARREGADO";
+            window.JoglumeProgress?.markReady();
         }).catch(error => {
+            window.JoglumeProgress?.finish("failed");
             console.error(error);
             $("#player-status").textContent = "ERRO AO CARREGAR";
 
@@ -2021,6 +2026,7 @@ function loadFlashGame(game, content) {
         });
 
     } catch (error) {
+        window.JoglumeProgress?.finish("failed");
         console.error(error);
 
         content.innerHTML = `
@@ -2098,7 +2104,7 @@ function loadEmulatorGame(game, content) {
                 window.EJS_onSaveUpdate = async function(event) {
                     if (!event || !event.save) return;
                     try {
-                        await fetch("/api/save-cloud/saves/" + ${JSON.stringify(saveId)}, {
+                        const response = await fetch("/api/save-cloud/saves/" + ${JSON.stringify(saveId)}, {
                             method: "PUT",
                             credentials: "same-origin",
                             headers: {
@@ -2109,9 +2115,11 @@ function loadEmulatorGame(game, content) {
                             },
                             body: event.save
                         });
+                        if (response.ok) window.parent.postMessage({ type: "joglume-save-updated" }, "*");
                     } catch (error) {}
                 };
                 window.EJS_onGameStart = async function() {
+                    window.parent.postMessage({ type: "joglume-game-ready" }, "*");
                     const emulator = window.EJS_emulator;
                     const manager = emulator && emulator.gameManager;
                     if (!manager || !manager.FS) return;
@@ -2143,6 +2151,7 @@ function loadEmulatorGame(game, content) {
     };
 
     iframe.onerror = () => {
+        window.JoglumeProgress?.finish("failed");
         $("#player-status").textContent = "ERRO NO EMULADOR";
         showToast("Falha ao iniciar o EmulatorJS.", "error");
     };
@@ -2153,6 +2162,7 @@ function closePlayer() {
     const content = $("#player-content");
     const emulatorFrame = content.querySelector("iframe");
     modal.classList.add("hidden");
+    window.JoglumeProgress?.finish("finished");
 
     if (emulatorFrame) {
         try {
@@ -2665,6 +2675,12 @@ function addHTML5Options() {
 /* EVENTS */
 
 function initializeEvents() {
+    window.addEventListener("message", event => {
+        if (event.origin !== location.origin) return;
+        if (event.data?.type === "joglume-game-ready") window.JoglumeProgress?.markReady();
+        if (event.data?.type === "joglume-save-updated") window.JoglumeProgress?.markSaveAvailable();
+    });
+    $("#clear-progress-history")?.addEventListener("click", () => window.JoglumeProgress?.clearHistory());
     document.addEventListener("click", event => {
         const pageButton = event.target.closest("[data-page]");
 
@@ -2933,6 +2949,14 @@ async function initializeJoglume() {
     }
 
     renderAll();
+
+    const resumeMatch = location.hash.match(/^#joglume-resume=(.+)$/);
+    if (resumeMatch) {
+        const resumeId = decodeURIComponent(resumeMatch[1]);
+        const resumeGame = games.find(game => String(game.id) === resumeId);
+        history.replaceState(null, "", location.pathname + location.search);
+        if (resumeGame) openPlayer(resumeGame);
+    }
 
     if (localStorage.getItem("fm_library_rebuilt_from_sources_v1") === "true") return;
 
