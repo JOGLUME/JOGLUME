@@ -421,6 +421,49 @@ def cover_search_terms(game_name):
     return [game_name]
 
 
+def find_image_search_cover(game_name, platform=""):
+    normalized = normalize_search_text(game_name)
+    if not normalized:
+        return None
+
+    game_term = "flash game" if platform == "flash" else "html5 game"
+    query = f'"{game_name}" {game_term} cover'
+    searchers = (duckduckgo_image_search, bing_image_search)
+
+    for searcher in searchers:
+        try:
+            results = searcher(query)
+        except Exception:
+            continue
+
+        for item in results[:30]:
+            image_url = item.get("url", "")
+            title = normalize_search_text(item.get("title", ""))
+            if not image_url or not title:
+                continue
+
+            requested_words = {word for word in normalized.split() if len(word) > 1}
+            result_words = set(title.split())
+            matched = requested_words & result_words
+            coverage = len(matched) / max(1, len(requested_words))
+            if len(requested_words) >= 2 and (len(matched) < 2 or coverage < 0.75):
+                continue
+            if len(requested_words) == 1 and not matched:
+                continue
+            if not validate_cover_image(image_url):
+                continue
+
+            return {
+                "name": game_name,
+                "url": image_url,
+                "match": "image-search",
+                "source": urlparse(item.get("source_url") or image_url).netloc,
+                "page": item.get("source_url") or ""
+            }
+
+    return None
+
+
 def find_automatic_cover(game_name, platform=""):
     key = normalize_search_text(game_name) + "|" + str(platform or "")
     if not key:
@@ -436,6 +479,9 @@ def find_automatic_cover(game_name, platform=""):
             image["requested_name"] = game_name
             image["searched_name"] = search_name
             break
+
+    if not image:
+        image = find_image_search_cover(game_name, platform)
 
     COVER_CACHE[key] = {"time": time.time(), "image": image}
     return image
