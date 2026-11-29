@@ -7,7 +7,8 @@
     const MAX_HISTORY = 200;
     const $ = selector => document.querySelector(selector);
     let data = readData();
-    let activeId = sessionStorage.getItem(TAB_KEY) || "";
+    function readTabSession() { try { return sessionStorage.getItem(TAB_KEY) || ""; } catch { return ""; } }
+    let activeId = readTabSession();
     let lastTick = document.visibilityState === "hidden" ? 0 : Date.now();
 
     function readData() {
@@ -61,7 +62,7 @@
     }
 
     function addElapsed(session, now) {
-        if (!session || !lastTick || document.visibilityState === "hidden") return;
+        if (!session || !lastTick) return;
         const elapsed = Math.max(0, Math.min(now - lastTick, 60000));
         session.durationMs = (session.durationMs || 0) + elapsed;
         session.lastActiveAt = now;
@@ -244,6 +245,7 @@
 
     recoverPreviousSession();
     document.addEventListener("click", handleResumeClick);
+    document.addEventListener("click", event => { if (event.target.closest("#clear-progress-history")) clearHistory(); });
     document.addEventListener("visibilitychange", () => {
         const session = data.sessions.find(item => item.id === activeId && !item.endedAt);
         if (!session) return;
