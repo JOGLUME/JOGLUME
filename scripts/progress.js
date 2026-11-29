@@ -154,6 +154,7 @@
         const resumableUrl = originalUrl && !originalUrl.startsWith("blob:") && !originalUrl.startsWith("local:") ? originalUrl : "";
         const entry = {
             id,
+            libraryGameId: String(game.id || options.libraryGameId || ""),
             name: String(game.name || "Jogo sem nome"),
             platform: String(platform),
             source: String(game.source || options.source || platform),
@@ -252,6 +253,10 @@
 
     function renderContinue(container) {
         if (!container) return;
+        if (typeof window.JoglumeRenderProgressCards === "function") {
+            window.JoglumeRenderProgressCards(container, getRecent());
+            return;
+        }
         const entries = getRecent().slice(0, 8);
         if (!entries.length) {
             container.innerHTML = '<div class="empty-state">Seus jogos aparecerão aqui depois que você iniciar uma partida.</div>';
