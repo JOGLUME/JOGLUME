@@ -254,17 +254,14 @@ function getCoverIndex(system) {
 
     const promise = (async () => {
         const repository = system.replace(/\s+/g, "_");
-        const apiURL = `https://api.github.com/repos/libretro-thumbnails/${encodeURIComponent(repository)}/git/trees/master?recursive=1`;
-        const response = await fetch(apiURL, {
-            headers: { Accept: "application/vnd.github+json" },
-            cache: "force-cache"
-        });
-        if (!response.ok) throw new Error("Índice do GitHub indisponível");
-        const tree = await response.json();
-        if (!Array.isArray(tree.tree) || tree.truncated) throw new Error("Índice incompleto");
-        const filenames = tree.tree
-            .filter(entry => entry.type === "blob" && entry.path.startsWith("Named_Boxarts/") && entry.path.toLowerCase().endsWith(".png"))
-            .map(entry => entry.path.slice("Named_Boxarts/".length));
+        const apiURL = `https://data.jsdelivr.com/v1/package/gh/libretro-thumbnails/${encodeURIComponent(repository)}@master/flat`;
+        const response = await fetch(apiURL, { cache: "force-cache" });
+        if (!response.ok) throw new Error("Índice de capas indisponível");
+        const data = await response.json();
+        const filenames = (data.files || [])
+            .map(entry => String(entry.name || "").replace(/^\//, ""))
+            .filter(path => path.startsWith("Named_Boxarts/") && path.toLowerCase().endsWith(".png"))
+            .map(path => path.slice("Named_Boxarts/".length));
         if (!filenames.length) throw new Error("Nenhuma capa encontrada para este console");
         return filenames;
     })();
