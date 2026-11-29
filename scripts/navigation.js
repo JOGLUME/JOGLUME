@@ -4,13 +4,13 @@
   const inPages = location.pathname.includes("/paginas/");
   const home = inPages ? "../index.html" : "index.html";
   const pageItems = [
-    ["gba.html","🕹️","Game Boy Advance"],
+    ["gba.html","🕹️","Emulador GBA"],
     ["gba-multiplayer.html","👥","GBA Multiplayer"],
-    ["snes.html","🟣","Super Nintendo"],
-    ["megadrive.html","🔵","Mega Drive"],
-    ["psx.html","💿","PlayStation 1"],
-    ["psp.html","🎮","PlayStation Portable"],
-    ["ps2.html","💿","PlayStation 2"]
+    ["snes.html","🟣","Emulador SNES"],
+    ["megadrive.html","🔵","Emulador Mega Drive"],
+    ["psx.html","💿","Emulador PS1"],
+    ["psp.html","🎮","Emulador PSP"],
+    ["ps2.html","💿","Emulador PS2"]
   ];
   const pageNames = {
     "gba.html":"Game Boy Advance","gba-multiplayer.html":"GBA Multiplayer",
