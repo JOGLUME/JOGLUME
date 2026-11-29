@@ -5,6 +5,7 @@ const GAMES_KEY = "fm_games_v3";
 const SOURCE_DEFAULTS = [
     { id: "gba-pack-ptbr-ch1n", name: "Pack GBA PT-BR · CH1N", owner: "Alefe-Marinho", repo: "pack", branch: "main", path: "PACK 200 ROMS PT-BR Nintendo Game Boy Advance - CH1N", url: "https://github.com/Alefe-Marinho/pack/tree/main/PACK%20200%20ROMS%20PT-BR%20Nintendo%20Game%20Boy%20Advance%20-%20CH1N", category: "auto", platform: "gba", extensions: ["gba"], required: true, origin: "native" },
     { id: "offline-html-games", name: "Offline HTML Games Pack", owner: "CoolDude2349", repo: "Offline-HTML-Games-Pack", branch: "master", path: "offline", url: "https://github.com/CoolDude2349/Offline-HTML-Games-Pack/tree/master/offline", category: "auto", platform: "html5", origin: "native" },
+    { id: "flash-pack-alefe", name: "Pack Flash · Alefe-Marinho", owner: "Alefe-Marinho", repo: "pack", branch: "main", path: "Flash", url: "https://github.com/Alefe-Marinho/pack/tree/main/Flash", category: "auto", platform: "flash", extensions: ["swf"], required: true, origin: "native" },
     { id: "flash-games-directory", name: "Flash Games Directory", owner: "AmmarSAA", repo: "flash-games-directory", branch: "main", category: "auto", platform: "flash", required: true, origin: "native" },
     { id: "snes-dolchi21", name: "SNES ROMs · Dolchi21", owner: "dolchi21-retroarch", repo: "snes-roms", branch: "master", category: "auto", platform: "snes", extensions: ["zip", "7z"], required: true, origin: "native" },
     { id: "snes-coop", name: "SNES Co-op Retro Games", owner: "hacan359", repo: "co-op-retro-games", branch: "main", path: "roms/snes", url: "https://github.com/hacan359/co-op-retro-games/tree/main/roms/snes", category: "auto", platform: "snes", extensions: ["zip", "7z", "sfc", "smc"], required: true, origin: "native" },
@@ -55,7 +56,7 @@ function loadState() {
         return {
             ...previous,
             ...item,
-            enabled: item.required ? true : (previous.enabled ?? item.enabled),
+            enabled: previous.enabled ?? item.enabled,
             autoUpdate: previous.autoUpdate ?? item.autoUpdate,
             recursive: previous.recursive ?? item.recursive,
             lastUpdated: previous.lastUpdated ?? 0,
@@ -180,7 +181,7 @@ function render() {
         const count = games.filter(game => game.sourceId === source.id).length;
         const status = source.status === "error" ? "Erro" : source.status === "loading" ? "Atualizando" : source.enabled ? (source.required ? "Obrigatória" : "Ativa") : "Desativada";
         const statusClass = source.status === "error" ? "error" : source.enabled ? "" : "disabled";
-        return `<article class="source-card"><div class="source-card-icon">◈</div><div class="source-card-info"><h3>${escapeHTML(source.name)}</h3><p><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener">${escapeHTML(source.url)}</a></p><div class="source-card-meta"><span>${escapeHTML(source.platform || "auto").toUpperCase()}</span><span>${count} jogos salvos</span><span>${source.custom ? "Personalizada" : "Original"}</span>${source.path ? `<span>/${escapeHTML(source.path)}</span>` : ""}</div>${source.lastError ? `<p class="source-error">${escapeHTML(source.lastError)}</p>` : ""}<span class="source-status ${statusClass}">${status}</span>${source.lastUpdated ? `<small>Última atualização: ${new Date(source.lastUpdated).toLocaleString("pt-BR")}</small>` : ""}</div><div class="source-card-actions"><button class="source-action-button" data-refresh="${escapeHTML(source.id)}" ${busy ? "disabled" : ""}>↻ Atualizar</button>${source.required ? "" : `<button class="source-action-button" data-toggle="${escapeHTML(source.id)}">${source.enabled ? "Desativar" : "Ativar"}</button>`}${source.custom ? `<button class="source-action-button danger" data-delete="${escapeHTML(source.id)}">Remover</button>` : ""}</div></article>`;
+        return `<article class="source-card"><div class="source-card-icon">◈</div><div class="source-card-info"><h3>${escapeHTML(source.name)}</h3><p><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener">${escapeHTML(source.url)}</a></p><div class="source-card-meta"><span>${escapeHTML(source.platform || "auto").toUpperCase()}</span><span>${count} jogos salvos</span><span>${source.custom ? "Personalizada" : "Original"}</span>${source.path ? `<span>/${escapeHTML(source.path)}</span>` : ""}</div>${source.lastError ? `<p class="source-error">${escapeHTML(source.lastError)}</p>` : ""}<span class="source-status ${statusClass}">${status}</span>${source.lastUpdated ? `<small>Última atualização: ${new Date(source.lastUpdated).toLocaleString("pt-BR")}</small>` : ""}</div><div class="source-card-actions"><button class="source-action-button" data-refresh="${escapeHTML(source.id)}" ${busy ? "disabled" : ""}>↻ Atualizar</button><button class="source-action-button" data-toggle="${escapeHTML(source.id)}">${source.enabled ? "Desativar" : "Ativar"}</button>${source.custom ? `<button class="source-action-button danger" data-delete="${escapeHTML(source.id)}">Remover</button>` : ""}</div></article>`;
     }).join("");
 }
 async function refreshAll() {
@@ -203,7 +204,6 @@ async function importSources(file) {
         const map = new Map(sources.map(source => [source.id, source]));
         data.sources.forEach(source => map.set(source.id, source));
         sources = [...map.values()];
-        sources.forEach(source => { if (source.required) source.enabled = true; });
         if (Array.isArray(data.games)) data.games.forEach(upsertGame);
         saveSources(); saveGames(); render(); toast("Backup de fontes restaurado.");
     } catch (error) { toast(error.message, true); }
@@ -240,7 +240,6 @@ function init() {
         if (!source) return;
         if (button.dataset.refresh) await updateSource(source);
         if (button.dataset.toggle) {
-            if (source.required) { toast("Esta fonte é obrigatória e não pode ser desativada.", true); return; }
             source.enabled = !source.enabled; saveSources(); render(); if (source.enabled) await updateSource(source);
         }
         if (button.dataset.delete) removeSource(source);
