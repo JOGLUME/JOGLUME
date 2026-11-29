@@ -1,5 +1,5 @@
-# Lote 1 — jogos 1 a 100 da fonte Alefe-Marinho/pack/Flash
-# Capas não localizadas após pesquisa; serão mantidas sem imagem e não bloqueiam os próximos lotes.
+# Lote 1 — pendências dos jogos 1 a 100 da fonte Alefe-Marinho/pack/Flash
+# BLOQUEIO: não iniciar o lote 2 até que todos os jogos abaixo tenham uma capa verificada.
 7dwarfsv4
 act1202c
 AF2202c
