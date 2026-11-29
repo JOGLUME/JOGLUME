@@ -195,6 +195,7 @@ function init() {
     if (resumeId) {
         const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === SYSTEM.key);
         if (entry?.url) {
+            localStorage.removeItem("fm_pending_" + SYSTEM.key);
             history.replaceState(null, "", location.pathname);
             startEmulator({ name: entry.name, url: entry.url, persistUrl: entry.url, source: entry.source });
         }
