@@ -35,9 +35,8 @@
 
     function stableId(platform, game) {
         const supplied = String(game?.id || "");
-        if (supplied) return platform + ":" + supplied;
         const url = String(game?.persistUrl || game?.url || "");
-        const identity = platform + "|" + (url && !url.startsWith("blob:") ? url : String(game?.name || "jogo"));
+        const identity = platform + "|" + (url && !url.startsWith("blob:") && !url.startsWith("local:") ? url : supplied || String(game?.name || "jogo"));
         let hash = 2166136261;
         for (let i = 0; i < identity.length; i++) {
             hash ^= identity.charCodeAt(i);
@@ -84,6 +83,54 @@
         lastTick = 0;
         try { sessionStorage.removeItem(TAB_KEY); } catch { }
         render();
+    }
+
+    function migrateLegacyRecent() {
+        const migrated = [];
+        const known = new Set(data.recent.map(item => item.id));
+        function add(game, platform) {
+            if (!game || !platform) return;
+            const id = stableId(platform, game);
+            if (known.has(id)) return;
+            known.add(id);
+            const rawUrl = String(game.persistUrl || game.url || "");
+            migrated.push({
+                id,
+                name: String(game.name || "Jogo sem nome"),
+                platform,
+                source: String(game.source || platform),
+                url: rawUrl && !rawUrl.startsWith("blob:") && !rawUrl.startsWith("local:") ? rawUrl : "",
+                lastPlayedAt: 0,
+                playCount: 1,
+                saveAvailable: false
+            });
+        }
+        try {
+            const games = JSON.parse(localStorage.getItem("fm_games_v3") || "[]");
+            const recentIds = JSON.parse(localStorage.getItem("fm_recent") || "[]");
+            const byId = new Map((Array.isArray(games) ? games : []).map(game => [String(game.id), game]));
+            (Array.isArray(recentIds) ? recentIds : []).forEach(id => {
+                const game = byId.get(String(id));
+                if (game) add(game, game.type || "html5");
+            });
+        } catch { }
+        const legacyKeys = [
+            ["fm_gba_recent_v1", "gba"],
+            ["fm_snes_recent_v1", "snes"],
+            ["fm_megadrive_recent_v1", "segaMD"],
+            ["fm_psx_recent_v1", "psx"],
+            ["fm_psp_recent_v1", "psp"]
+        ];
+        legacyKeys.forEach(([key, platform]) => {
+            try {
+                const items = JSON.parse(localStorage.getItem(key) || "[]");
+                (Array.isArray(items) ? items : []).forEach(item => add(item, platform));
+            } catch { }
+        });
+        if (migrated.length) {
+            data.recent = [...data.recent, ...migrated].slice(0, MAX_RECENT);
+            persist();
+        }
     }
 
     function recoverPreviousSession() {
@@ -244,6 +291,7 @@
         render();
     }
 
+    migrateLegacyRecent();
     recoverPreviousSession();
     document.addEventListener("click", handleResumeClick);
     document.addEventListener("click", event => { if (event.target.closest("#clear-progress-history")) clearHistory(); });
