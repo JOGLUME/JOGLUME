@@ -196,3 +196,4 @@ attractor202c: https://fgn.cdn.serverable.com/common/flashes/i/a/attractor.jpg
 anothersmallfavor FINALFIN202c: https://www.leetdom.com/img/59/59cb8b0a-9474-4c5e-9c77-4e9383a244c0.png
 avalanche( .albinoblacksheep. ): https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche2( .albinoblacksheep. ): https://www.albinoblacksheep.com/flash/screen/avalanche.png
+bacon: https://cdn1.kongcdn.com/game_icons/0064/8663/Bacon.jpg?i10c=img.resize%28width%3A250%29
