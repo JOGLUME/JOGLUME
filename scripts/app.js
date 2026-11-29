@@ -428,19 +428,74 @@ function showToast(message, type = "success") {
 }
 
 function normalizeName(name) {
-    const cleaned = String(name || "")
-        .replace(/\.[^.]+$/, "")
-        .replace(/[_-]/g, " ")
+    const original = String(name || "").replace(/\.[^.]+$/, "").trim();
+    const overrides = {
+        "agnry face 2": "Agnry Faic 2",
+        "7dwarfsv4": "The Seven Dwarfs",
+        "alice is dead 3 g4202c": "Alice Is Dead 3",
+        "anikasodyssey202c": "Anika's Odyssey",
+        "arrivalinhell1202c": "Arrival in Hell",
+        "billbot2202c": "Light-Bot",
+        "a-goody-life-1801844cf": "A Goody Life",
+        "adventurestory": "Adventure Story",
+        "ageofdefense3": "Age of Defense 3",
+        "airpressure202c": "Air Pressure",
+        "alice2 2final secure202c": "Alice Is Dead 2",
+        "all hollows eve202c": "All Hallow's Eve",
+        "amberialnebulosarealms": "Amberial: Nebulosa Realms",
+        "anakshafemaleassassin stan202c": "Anaksha: Female Assassin",
+        "anothersmallfavor finalfin202c": "Another Small Favor",
+        "antbuster 522817f": "Antbuster",
+        "arc of templar 17928d0a2": "Arc of Templar",
+        "arrowoftime202c": "Arrow of Time",
+        "artillery secure202c": "Artillery",
+        "asmallfavor ng202c": "A Small Favor",
+        "audubon migration game final": "Audubon Migration Game",
+        "backyardbuzzing": "Backyard Buzzing",
+        "baggios magical kicks": "Baggio's Magical Kicks",
+        "balloon invasion retail202c": "Balloon Invasion",
+        "ballsinspace": "Balls in Space",
+        "battalion commander 153389543": "Battalion Commander",
+        "battalion nemesis": "Battalion: Nemesis",
+        "battlegear2 final202c": "Battle Gear 2",
+        "battlegear unlocked202c": "Battle Gear: Unlocked",
+        "beastgame ng0770": "Beast Game",
+        "belialchapter1": "Belial: Chapter 1",
+        "belialchapter2": "Belial: Chapter 2",
+        "belialchapter25": "Belial: Chapter 2.5",
+        "bikemania": "Bike Mania",
+        "billiardblitz2": "Billiard Blitz 2",
+        "blobink2": "Blobink 2",
+        "bloody fun day202c": "Bloody Fun Day",
+        "bloodyblades": "Bloody Blades",
+        "bloodyrage202c": "Bloody Rage",
+        "bloomdefender": "Bloom Defender",
+        "boxhead": "Boxhead: The Zombie Wars",
+        "commando2": "Commando 2",
+        "deanimator": "Deanimator",
+        "desktop tower defense 793128e67": "Desktop Tower Defense",
+        "learn to fly 2 11967fdd9": "Learn to Fly 2",
+        "learn to fly 3 7895ed4": "Learn to Fly 3",
+        "line rider": "Line Rider"
+    };
+    const minecraftVersion = original.replace(/[_-]/g, " ").match(/^(?:minecraft\s*)?(\d+(?:\.\d+){1,2})(\s+wasm)?$/i);
+    if (minecraftVersion) return `Minecraft — Versão ${minecraftVersion[1]}${minecraftVersion[2] ? " WASM" : ""}`;
+    const minecraftAlpha = original.replace(/[_-]/g, " ").match(/^alpha\s*(\d+(?:\.\d+){1,2})$/i);
+    if (minecraftAlpha) return `Minecraft — Alpha ${minecraftAlpha[1]}`;
+    const minecraftBeta = original.replace(/[_-]/g, " ").match(/^beta\s*(\d+(?:\.\d+){1,2})$/i);
+    if (minecraftBeta) return `Minecraft — Beta ${minecraftBeta[1]}`;
+    if (/^indev$/i.test(original)) return "Minecraft — Indev";
+    const overrideKey = original.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+    if (overrides[overrideKey]) return overrides[overrideKey];
+    const cleaned = original
+        .replace(/(?:[_-])?(?:retail|ng|g)?\d{2,}c$/i, "")
+        .replace(/[_-][a-f0-9]{7,}$/i, "")
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/[_-]+/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-    const minecraftVersion = cleaned.match(/^(?:minecraft\s*)?(\d+(?:\.\d+){1,2})(\s+wasm)?$/i);
-    if (minecraftVersion) return `Minecraft — Versão ${minecraftVersion[1]}${minecraftVersion[2] ? " WASM" : ""}`;
-    const minecraftAlpha = cleaned.match(/^alpha\s*(\d+(?:\.\d+){1,2})$/i);
-    if (minecraftAlpha) return `Minecraft — Alpha ${minecraftAlpha[1]}`;
-    const minecraftBeta = cleaned.match(/^beta\s*(\d+(?:\.\d+){1,2})$/i);
-    if (minecraftBeta) return `Minecraft — Beta ${minecraftBeta[1]}`;
-    if (/^indev$/i.test(cleaned)) return "Minecraft — Indev";
-    return cleaned.replace(/\b\w/g, letter => letter.toUpperCase());
+    const acronyms = cleaned.replace(/\b3d\b/gi, "3D");
+    return acronyms.replace(/\b\w/g, letter => letter.toUpperCase());
 }
 
 function guessCategory(name, type = "") {
