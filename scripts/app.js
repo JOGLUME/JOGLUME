@@ -188,7 +188,7 @@ async function getManualCover(game) {
     const platform = game?.type || "html5";
     if (!/^(html5|flash|gba|gb|nes|snes|segaMD|psx|arcade|psp)$/.test(platform)) return null;
     if (!manualCoverIndexes.has(platform)) {
-        const request = fetch(`/capas/${platform}/capa.txt?v=20261128-1`, { cache: "no-cache" })
+        const request = fetch(`/capas/${platform}/capa.txt?v=20261129-library2`, { cache: "no-cache" })
             .then(response => {
                 if (!response.ok) throw new Error("Lista manual de capas indisponível");
                 return response.text();
@@ -790,13 +790,30 @@ function guessCategory(name, type = "") {
 
     return "outros";
 }
-function detectPlatformFromPath(path) {
-    const extension = String(path).split(".").pop().toLowerCase();
+function detectPlatformFromPath(path, preferredPlatform = "") {
+    const value = String(path || "").toLowerCase();
+    const extension = value.split(".").pop();
+
+    if (preferredPlatform && PLATFORM_INFO[preferredPlatform]?.extension.includes(extension)) {
+        return preferredPlatform;
+    }
+
+    if (extension === "cso") return "psp";
+    if (extension === "iso") {
+        if (/(^|[\\/_ -])(psp|playstation portable)([\\/_ -]|$)/i.test(value)) return "psp";
+        return "psx";
+    }
+    if (extension === "bin") {
+        if (/(^|[\\/_ -])(psx|ps1|playstation)([\\/_ -]|$)/i.test(value)) return "psx";
+        return "segaMD";
+    }
+    if (extension === "zip") {
+        if (/(^|[\\/_ -])(arcade|mame|fbneo)([\\/_ -]|$)/i.test(value)) return "arcade";
+        return null;
+    }
 
     for (const [platform, info] of Object.entries(PLATFORM_INFO)) {
-        if (info.extension.includes(extension)) {
-            return platform;
-        }
+        if (info.extension.includes(extension)) return platform;
     }
 
     return null;
@@ -815,37 +832,75 @@ function getGameOrigin(game) {
     return game.origin || (game.sourceId ? "github" : "url");
 }
 
+function gameIdentityKey(game) {
+    const name = normalizeCoverName(game?.name);
+    const type = String(game?.type || "").toLowerCase();
+    return name && type ? type + "::" + name : "";
+}
+
+function sourceReference(game) {
+    if (!game?.sourceId) return null;
+    return {
+        sourceId: game.sourceId,
+        path: game.path || null,
+        url: game.url || "",
+        source: game.source || "Fonte",
+        origin: game.origin || "github"
+    };
+}
+
 function addGame(game) {
     if (!game || !game.url || !game.name) return false;
 
-    const existing = games.find(item =>
-        item.url === game.url ||
-        (game.sourceId && item.sourceId === game.sourceId && item.path === game.path)
-    );
+    const type = game.type || "flash";
+    const identity = gameIdentityKey({ name: game.name, type });
+    const existing = games.find(item => {
+        if (item.url === game.url) return true;
+        if (game.sourceId && item.sourceId === game.sourceId && item.path === game.path) return true;
+        if (!identity || item.local || game.local) return false;
+        return gameIdentityKey(item) === identity && Boolean(item.sourceId || game.sourceId);
+    });
 
     if (existing) {
-        Object.assign(existing, {
-            name: game.name,
-            category: game.category || existing.category,
-            type: game.type || existing.type,
-            source: game.source || existing.source,
-            origin: game.origin || existing.origin,
-            sourceId: game.sourceId || existing.sourceId,
-            path: game.path || existing.path
-        });
+        const incomingReference = sourceReference({ ...game, type });
+        if (incomingReference) {
+            const references = Array.isArray(existing.sourceRefs)
+                ? existing.sourceRefs
+                : [sourceReference(existing)].filter(Boolean);
+            const referenceIndex = references.findIndex(reference =>
+                reference.sourceId === incomingReference.sourceId && reference.path === incomingReference.path
+            );
+            if (referenceIndex >= 0) references[referenceIndex] = incomingReference;
+            else references.push(incomingReference);
+            existing.sourceRefs = references;
+        }
 
+        if (existing.url === game.url || (existing.sourceId === game.sourceId && existing.path === game.path)) {
+            existing.name = game.name;
+            existing.url = game.url;
+            existing.type = type;
+            existing.category = game.category || existing.category;
+            existing.source = game.source || existing.source;
+            existing.origin = game.origin || existing.origin;
+            existing.sourceId = game.sourceId || existing.sourceId;
+            existing.path = game.path || existing.path;
+        } else if (game.category) {
+            existing.category = game.category;
+        }
         return false;
     }
 
+    const reference = sourceReference({ ...game, type });
     games.push({
         id: game.id || crypto.randomUUID(),
         name: game.name,
         url: game.url,
-        type: game.type || "flash",
+        type,
         category: game.category || "outros",
         source: game.source || "personalizado",
         sourceId: game.sourceId || null,
         path: game.path || null,
+        sourceRefs: reference ? [reference] : [],
         origin: game.origin || (game.local ? "local" : "url"),
         icon: "",
         local: Boolean(game.local),
@@ -856,18 +911,52 @@ function addGame(game) {
     return true;
 }
 
-function removeSourceGames(sourceId) {
-    const removedIds = games
-        .filter(game => game.sourceId === sourceId)
-        .map(game => game.id);
+function removeSourceGameEntries(sourceId, shouldRemovePath = () => true) {
+    const removedIds = [];
+    const kept = [];
 
-    games = games.filter(game => game.sourceId !== sourceId);
-    favorites = favorites.filter(id => !removedIds.includes(id));
-    recentGames = recentGames.filter(id => !removedIds.includes(id));
+    games.forEach(game => {
+        const references = Array.isArray(game.sourceRefs)
+            ? game.sourceRefs
+            : [sourceReference(game)].filter(Boolean);
+        const remaining = references.filter(reference =>
+            !(reference.sourceId === sourceId && shouldRemovePath(reference.path))
+        );
 
-    saveFavorites();
-    saveRecent();
+        if (references.length && !remaining.length && game.sourceId === sourceId && shouldRemovePath(game.path)) {
+            removedIds.push(game.id);
+            return;
+        }
+
+        if (remaining.length) {
+            game.sourceRefs = remaining;
+            if (game.sourceId === sourceId && shouldRemovePath(game.path)) {
+                const primary = remaining[0];
+                game.sourceId = primary.sourceId;
+                game.path = primary.path;
+                game.url = primary.url || game.url;
+                game.source = primary.source || game.source;
+                game.origin = primary.origin || game.origin;
+            }
+        } else if (game.sourceId === sourceId && shouldRemovePath(game.path)) {
+            removedIds.push(game.id);
+            return;
+        }
+        kept.push(game);
+    });
+
+    games = kept;
+    if (removedIds.length) {
+        favorites = favorites.filter(id => !removedIds.includes(id));
+        recentGames = recentGames.filter(id => !removedIds.includes(id));
+        saveFavorites();
+        saveRecent();
+    }
     saveGames();
+}
+
+function removeSourceGames(sourceId) {
+    removeSourceGameEntries(sourceId);
 }
 
 function getInitialSources() {
@@ -1224,17 +1313,7 @@ async function loadDirectory(source, options = {}) {
             .slice(0, CONFIG.maxGamesPerSource);
 
         const currentSourcePaths = new Set(supportedFiles);
-        const staleGameIds = games
-            .filter(game => game.sourceId === source.id && !currentSourcePaths.has(game.path))
-            .map(game => game.id);
-
-        if (staleGameIds.length) {
-            games = games.filter(game => !staleGameIds.includes(game.id));
-            favorites = favorites.filter(id => !staleGameIds.includes(id));
-            recentGames = recentGames.filter(id => !staleGameIds.includes(id));
-            saveFavorites();
-            saveRecent();
-        }
+        removeSourceGameEntries(source.id, path => !currentSourcePaths.has(path));
 
         let added = 0;
         let updated = 0;
@@ -2058,18 +2137,10 @@ function fullscreenPlayer() {
 /* LOCAL FILES */
 
 function detectFileType(file) {
-    const extension = file.name.split(".").pop().toLowerCase();
-
-    for (const [platform, info] of Object.entries(PLATFORM_INFO)) {
-        if (info.extension.includes(extension)) {
-            return platform;
-        }
-    }
-
-    if (extension === "zip") {
-        return selectedConsole === "arcade" ? "arcade" : selectedConsole;
-    }
-
+    const detected = detectPlatformFromPath(file?.name || "", selectedConsole);
+    if (detected) return detected;
+    const extension = String(file?.name || "").split(".").pop().toLowerCase();
+    if (extension === "zip" || extension === "7z") return selectedConsole;
     return null;
 }
 
