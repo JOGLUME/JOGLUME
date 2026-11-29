@@ -223,3 +223,5 @@ avalanche2: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche www albinoblacksheep: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche2 www albinoblacksheep: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 BillBot2202c: https://browsercraft.com/images/games/covers/light-bot.jpg
+7dwarfsv4: https://cdn1.kongcdn.com/game_icons/0038/9540/icon200x200.png?i10c=img.resize%28width%3A250%29
+beastgame ng0770: https://cdn3.kongcdn.com/game_icons/0052/3144/3546801691_250px_Color_icon_purplesvg_answer_6_xlarge.png?i10c=img.resize%28width%3A250%29
