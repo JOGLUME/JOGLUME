@@ -28,9 +28,6 @@ ballsinspace
 banner 150
 barbarian202c
 batman
-battlegear unlocked202c
-battlegear2 final202c
-battleship
 bb2 viral202c
 beardoffa9
 beastgame ng0770
@@ -39,8 +36,6 @@ belialchapter2
 belialchapter25
 BH202c
 BillBot2202c
-billiardblitz2
 Blink1.5
-blobink2
 bloodyblades
 bloomdefender
