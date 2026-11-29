@@ -243,7 +243,7 @@ armor mayhem chronic 1423005b0: https://images.launchbox-app.com/ae329c6a-673c-4
 boxhead: /capas/arquivos/flash/boxhead-the-zombie-wars-302b589d09.jpg
 commando2: /capas/arquivos/flash/commando-f4d305ddd6.webp
 crush the castle 36145ed4: /capas/arquivos/flash/crush-the-castle-5cbf2e240f.webp
-deanimator: /capas/arquivos/flash/animator-a8c0d8a256.webp
 desktop tower defense 793128e67: /capas/arquivos/flash/desktop-tower-defense-c8d1f827ec.webp
 learn to fly 2 11967fdd9: /capas/arquivos/flash/learn-to-fly-26de499d4b.webp
 learn to fly 37895ed4: /capas/arquivos/flash/learn-to-fly-3-4760e88b44.webp
+mania: https://img.bambousoft.com/jeux/b/BikeMania_r.jpg
