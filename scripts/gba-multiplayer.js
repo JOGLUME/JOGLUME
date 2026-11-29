@@ -30,9 +30,11 @@
     frame.addEventListener("load", () => {
         loading.hidden = true;
         setStatus("PÁGINA DO EMULADOR CARREGADA");
+        if (currentRomUrl) window.JoglumeProgress?.markReady();
     });
 
     frame.addEventListener("error", () => {
+        if (currentRomUrl) window.JoglumeProgress?.finish("failed");
         loading.hidden = true;
         setStatus("FALHA AO CARREGAR");
         toast("Não foi possível carregar o emulador externo. Tente abrir em uma nova aba.", "error");
@@ -56,6 +58,8 @@
                 return;
             }
             currentRomUrl = parsed.href;
+            const filename = decodeURIComponent(parsed.pathname.split("/").pop() || "ROM GBA").replace(/\.gba$/i, "").replace(/[_-]+/g, " ");
+            window.JoglumeProgress?.start({ name: filename, url: parsed.href, source: "GBA Multiplayer" }, "gba-multiplayer");
             const target = buildEmulatorUrl();
             frame.src = target;
             openLink.href = target;
@@ -72,6 +76,20 @@
         setStatus("RECARREGANDO");
         frame.src = `${buildEmulatorUrl()}&reload=${Date.now()}`;
     });
+
+    const resumeId = new URLSearchParams(location.search).get("resume");
+    if (resumeId) {
+        const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === "gba-multiplayer");
+        if (entry?.url) {
+            currentRomUrl = entry.url;
+            romInput.value = entry.url;
+            const target = buildEmulatorUrl();
+            frame.src = target;
+            openLink.href = target;
+            window.JoglumeProgress?.start({ name: entry.name, url: entry.url, source: entry.source }, "gba-multiplayer");
+            history.replaceState(null, "", location.pathname);
+        }
+    }
 
     $("#multi-fullscreen").addEventListener("click", async () => {
         try {
