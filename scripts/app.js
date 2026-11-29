@@ -1961,6 +1961,7 @@ function openPlayer(game) {
     } else if (EMULATOR_CORES[game.type]) {
         loadEmulatorGame(game, content);
     } else {
+        window.JoglumeProgress?.finish("failed");
         showToast("Formato de jogo não suportado.", "error");
     }
 }
@@ -2052,6 +2053,7 @@ function loadEmulatorGame(game, content) {
     const saveNumericId = parseInt(saveId.replace(/^jgl_/, "").slice(0, 8), 16) || 1;
 
     if (!core) {
+        window.JoglumeProgress?.finish("failed");
         showToast("Este console não possui um núcleo configurado.", "error");
         return;
     }
