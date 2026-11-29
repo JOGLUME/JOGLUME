@@ -629,16 +629,38 @@ def find_manual_cover(game_name, platform):
         for entry in entries
     ]
 
-    for candidate, entry in normalized_entries:
-        if candidate and candidate == target_key:
-            return {"name": entry["name"], "url": entry["url"], "match": "normalized-exact"}
+    aliases = {
+        "fnaf": ["five nights at freddys", "fnaf"],
+        "fnaf 2": ["five nights at freddys 2", "five nights at freddys", "fnaf"],
+        "fnaf 3": ["five nights at freddys 3", "five nights at freddys", "fnaf"],
+        "fnaf 4": ["five nights at freddys 4", "five nights at freddys", "fnaf"],
+        "fnaf sister location": ["five nights at freddys sister location", "five nights at freddys", "fnaf"],
+        "ultimate flash sonic": ["ultimate flash sonic", "sonic"],
+        "flash sonic": ["ultimate flash sonic", "sonic"],
+    }
+    alias_keys = aliases.get(target_key, [])
+    if "subway surfers" in target_key:
+        alias_keys.append("subway surfers")
+    if target_key.startswith("minecraft"):
+        alias_keys.append("minecraft")
 
+    for requested_key in [target_key, *alias_keys]:
+        for candidate, entry in normalized_entries:
+            if candidate and candidate == requested_key:
+                return {"name": entry["name"], "url": entry["url"], "match": "normalized-exact"}
+
+    family_roots = {"fnaf", "minecraft", "subway surfers", "sonic", "mario"}
     family_matches = [
         (candidate, entry)
         for candidate, entry in normalized_entries
-        if len(candidate) >= 5
-        and len(candidate.split()) >= 2
-        and target_key.startswith(candidate + " ")
+        if candidate and (
+            (candidate in family_roots and any(key.startswith(candidate + " ") for key in [target_key, *alias_keys]))
+            or (
+                len(candidate) >= 8
+                and len(candidate.split()) >= 2
+                and any(key.startswith(candidate + " ") for key in [target_key, *alias_keys])
+            )
+        )
     ]
     if family_matches:
         candidate, entry = max(family_matches, key=lambda item: len(item[0]))
@@ -675,7 +697,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
                 return self.send_json({"image": None})
             platform = parse_qs(parsed.query).get("platform", [""])[0].strip()
             cover = find_manual_cover(query, platform)
-            if not cover and platform == "html5":
+            if not cover and platform in {"html5", "flash"}:
                 cover = find_automatic_cover(query)
             return self.send_json({"image": cover, "query": query, "platform": platform, "source": f"capas/{platform}/capa.txt" if cover else None})
         return super().do_GET()
