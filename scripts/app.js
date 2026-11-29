@@ -1427,8 +1427,13 @@ function buildRawURL(owner, repo, branch, path) {
 }
 
 function buildHTMLGameURL(owner, repo, branch, path) {
-    const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    return `https://raw.githack.com/${owner}/${repo}/${encodeURIComponent(branch)}/${encodedPath}`;
+    const params = new URLSearchParams({
+        owner,
+        repo,
+        branch: branch || "main",
+        path
+    });
+    return `/api/game-html?${params.toString()}`;
 }
 
 function isSupportedGameFile(path) {
@@ -2212,7 +2217,7 @@ function openPlayer(game) {
     }
 }
 
-function loadHTMLGame(game, content) {
+async function loadHTMLGame(game, content) {
     const iframe = document.createElement("iframe");
 
     iframe.style.width = "100%";
@@ -2223,7 +2228,7 @@ function loadHTMLGame(game, content) {
     iframe.allow = "autoplay; fullscreen; gamepad; clipboard-read; clipboard-write";
     iframe.setAttribute(
         "sandbox",
-        "allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals"
+        "allow-scripts allow-forms allow-pointer-lock allow-downloads allow-modals"
     );
     iframe.title = game.name;
 
@@ -2232,14 +2237,24 @@ function loadHTMLGame(game, content) {
         window.JoglumeProgress?.markReady();
     };
 
-    iframe.onerror = () => {
+    content.appendChild(iframe);
+
+    try {
+        $("#player-status").textContent = "BAIXANDO ARQUIVO HTML";
+        const response = await fetch(game.url, { cache: "no-store" });
+        const result = await response.json();
+
+        if (!response.ok || typeof result.html !== "string" || !result.html.trim()) {
+            throw new Error(result.error || "O arquivo HTML está vazio ou indisponível.");
+        }
+
+        iframe.srcdoc = result.html;
+    } catch (error) {
+        iframe.remove();
         window.JoglumeProgress?.finish("failed");
         $("#player-status").textContent = "ERRO AO CARREGAR";
-        showToast("Não foi possível carregar este jogo HTML5.", "error");
-    };
-
-    content.appendChild(iframe);
-    iframe.src = game.url;
+        showToast(error.message || "Não foi possível carregar este jogo HTML5.", "error");
+    }
 }
 
 function loadFlashGame(game, content) {
