@@ -2276,3 +2276,62 @@ body::after{content:var(--watermark-name);position:fixed;right:18px;bottom:12px;
         flex-basis: 34px;
     }
 }
+
+/* ORGANIZACAO E CENTRALIZACAO DOS CARDS DE JOGOS */
+.game-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+}
+
+.game-info h3,
+.game-info p {
+    width: 100%;
+    text-align: center;
+}
+
+.game-card-footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.game-category {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.play-button {
+    width: min(100%, 170px);
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.progress-card-details {
+    width: 100%;
+    text-align: center;
+    justify-items: center;
+    padding-top: 11px;
+}
+
+.progress-card-details small {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.progress-game-info,
+.progress-history-row > div:first-child {
+    text-align: left;
+}
