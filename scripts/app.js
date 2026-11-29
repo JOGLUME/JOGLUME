@@ -1125,7 +1125,7 @@ function loadSavedGames() {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.games) || "[]");
 
         if (Array.isArray(saved)) {
-            saved.forEach(game => addGame({ ...game, category: guessCategory(game.name, game.type) }));
+            saved.forEach(game => addGame({ ...game, name: game.type === "flash" ? normalizeName(game.name) : game.name, category: guessCategory(game.type === "flash" ? normalizeName(game.name) : game.name, game.type) }));
             saveGames();
         }
     } catch {
