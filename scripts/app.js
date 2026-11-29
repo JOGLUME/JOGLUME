@@ -208,7 +208,15 @@ async function getManualCover(game) {
     const target = normalizeCoverName(game?.name);
     const exact = entries.find(entry => entry.key === target);
     if (exact) return exact;
-    const family = entries.filter(entry => entry.key.length >= 5 && target.startsWith(entry.key + " "));
+    const familyRoots = new Set([
+        "fnaf", "minecraft", "subway surfers", "sonic", "mario", "kirby",
+        "pokemon", "zelda", "donkey kong", "final fight", "street fighter",
+        "mortal kombat", "metroid", "castlevania", "final fantasy", "duck life"
+    ]);
+    const family = entries.filter(entry =>
+        (familyRoots.has(entry.key) || (entry.key.length >= 8 && entry.key.split(" ").length >= 2))
+        && target.startsWith(entry.key + " ")
+    );
     return family.sort((a, b) => b.key.length - a.key.length)[0] || null;
 }
 
