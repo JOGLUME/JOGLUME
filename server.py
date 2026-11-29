@@ -848,7 +848,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         if not path.lower().endswith((".html", ".htm")):
             return self.send_json({"error": "O arquivo solicitado não é HTML."}, 400)
 
-        target = f"https://raw.githubusercontent.com/{owner}/{repo}/{quote(branch, safe='')}/{quote(path, safe='/')}"
+        target = f"https://raw.githubusercontent.com/{owner}/{repo}/{quote(branch, safe='/')}/{quote(path, safe='/')}"
         try:
             request = Request(target, headers={
                 "User-Agent": "Joglume/1.0",
