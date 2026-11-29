@@ -48,15 +48,42 @@
     }
     const nav = sidebar?.querySelector(".navigation");
     if (nav && inPages) {
-      const items = pageItems.map(([file,icon,label]) => link(file,icon,label,path===file)).join("");
-      const sourceActive = path === "fontes.html";
+      const homeLink = "../index.html";
+      const pageLink = (name) => "../index.html#joglume-page=" + name;
+      const categoryLink = (name) => "../index.html#joglume-category=" + name;
+      const categories = [
+        ["mundo-aberto","🌍","Mundo aberto"],
+        ["luta","🥊","Luta"],
+        ["acao","⚔","Ação"],
+        ["futebol","⚽","Futebol"],
+        ["esportes","🏆","Esportes"],
+        ["aventura","🗺","Aventura"],
+        ["rpg","🛡","RPG"],
+        ["corrida","🏎","Corrida"]
+      ];
+      const emulators = pageItems.map(([file,icon,label]) =>
+        link(file,icon,label,path===file)
+      ).join("");
       nav.setAttribute("aria-label","Navegação principal");
       nav.innerHTML =
-        '<div class="nav-section"><span class="nav-title">NAVEGAÇÃO</span>'+
-        link("../index.html","⌂","Início",false)+
-        link("../index.html#biblioteca","▤","Biblioteca",false)+
-        link("fontes.html","◈","Gerenciador de fontes",sourceActive)+
-        '</div><div class="nav-section"><span class="nav-title">EMULADORES</span>'+items+'</div>';
+        '<div class="nav-section"><span class="nav-title">MENU PRINCIPAL</span>'+
+        link(homeLink,"⌂","Início",false)+
+        link(pageLink("library"),"▤","Biblioteca",false)+
+        link(pageLink("favorites"),"♡","Favoritos",false)+
+        link(pageLink("recent"),"◷","Recentemente jogados",false)+
+        link("fontes.html","◈","Gerenciador de fontes",path==="fontes.html")+
+        '</div><div class="nav-section"><span class="nav-title">CATEGORIAS</span>'+
+        categories.map(([key,icon,label]) => link(categoryLink(key),icon,label,false)).join("")+
+        '</div><div class="nav-section"><span class="nav-title">EMULADORES</span>'+
+        link("../index.html#joglume-page=flash","⚡","Jogos Flash",false)+emulators+
+        '</div>';
+      const bottom = sidebar.querySelector(".sidebar-bottom");
+      if (bottom) {
+        bottom.innerHTML =
+          link(pageLink("add-game"),"＋","Adicionar jogo",false)+
+          link(pageLink("backup"),"⇅","Backup da biblioteca",false)+
+          '<div class="sidebar-version">JOGLUME<span>VERSÃO 3.0</span></div>';
+      }
     } else if (nav) {
       nav.setAttribute("aria-label","Navegação principal");
     }
@@ -66,9 +93,18 @@
     if (page && !page.id && path !== "index.html") page.id = "conteudo-pagina";
     const toggle = document.getElementById("menu-toggle");
     toggle?.setAttribute("aria-label","Abrir ou fechar menu");
-    if (!inPages && location.hash === "#biblioteca") {
+    if (!inPages) {
       window.addEventListener("load", () => {
-        document.querySelector('[data-page="library"]')?.click();
+        const hash = decodeURIComponent(location.hash.slice(1));
+        const pageMatch = hash.match(/^joglume-page=(home|library|favorites|recent|flash|add-game|backup)$/);
+        const categoryMatch = hash.match(/^joglume-category=(mundo-aberto|luta|acao|futebol|esportes|aventura|rpg|corrida)$/);
+        if (pageMatch) {
+          document.querySelector('[data-page="' + pageMatch[1] + '"]')?.click();
+        } else if (categoryMatch) {
+          document.querySelector('[data-category="' + categoryMatch[1] + '"]')?.click();
+        } else if (hash === "biblioteca") {
+          document.querySelector('[data-page="library"]')?.click();
+        }
       }, { once: true });
     }
     document.querySelectorAll('a[target="_blank"]').forEach(a => {
