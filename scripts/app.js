@@ -1851,13 +1851,13 @@ function navigateTo(page, preserveCategory = false) {
     if (page === "library" && !preserveCategory) {
         currentCategory = "todos";
         currentFilter = "todos";
-        $(".filter-button").forEach(button => {
+        $$(".filter-button").forEach(button => {
             button.classList.toggle("active", button.dataset.filter === "todos");
         });
-        $("[data-category]").forEach(button => button.classList.remove("active"));
+        $$("[data-category]").forEach(button => button.classList.remove("active"));
     }
 
-    $(".page").forEach(item => item.classList.remove("active"));
+    $$(".page").forEach(item => item.classList.remove("active"));
     target.classList.add("active");
 
     $$(".nav-item").forEach(item => {
