@@ -1,15 +1,12 @@
 # Lote 1 — jogos 1 a 100 da fonte Alefe-Marinho/pack/Flash
 # Capas não localizadas após pesquisa; serão mantidas sem imagem e não bloqueiam os próximos lotes.
 1879588324nighthouserescue
-3 seal bounce
-3d logic 2202c
 4secondfury202c
 4secondfuryce202c
 4wheelmadness
 50states
 7dwarfsv4
 a goody life 1801844cf
-abduction
 act1202c
 adventurestory
 AF2202c
