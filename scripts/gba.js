@@ -213,6 +213,7 @@ function escapeHTML(value) {
 }
 
 function clearEmulator(preserveUrl = null) {
+    if (currentRom) window.JoglumeProgress?.finish("finished");
     if (emulatorScript) {
         emulatorScript.remove();
         emulatorScript = null;
@@ -230,6 +231,7 @@ function startEmulator(rom) {
     clearEmulator(rom.url);
     currentRom = rom;
     currentRomUrl = rom.url;
+    window.JoglumeProgress?.start(rom, "gba");
     $("#screen-placeholder").hidden = true;
     $("#game-title").textContent = rom.name.toUpperCase();
     setStatus("CARREGANDO ROM");
@@ -253,6 +255,7 @@ function startEmulator(rom) {
     emulatorScript.async = true;
     emulatorScript.onload = () => setStatus("EMULADOR INICIADO");
     emulatorScript.onerror = () => {
+        window.JoglumeProgress?.finish("failed");
         setStatus("ERRO AO INICIAR");
         toast("Não foi possível carregar o EmulatorJS. Verifique sua conexão.", "error");
     };
@@ -396,6 +399,14 @@ function init() {
     });
     renderRecent();
     renderSavedGbaLibrary();
+    const resumeId = new URLSearchParams(location.search).get("resume");
+    if (resumeId) {
+        const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === "gba");
+        if (entry?.url) {
+            history.replaceState(null, "", location.pathname);
+            startEmulator({ name: entry.name, url: entry.url, persistUrl: entry.url, source: entry.source });
+        }
+    }
     refreshSavedGbaSources(false);
 }
 
