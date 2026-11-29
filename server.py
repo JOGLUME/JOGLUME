@@ -758,6 +758,8 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/rom-proxy":
             target = parse_qs(parsed.query).get("url", [""])[0]
             return self.handle_rom_proxy(target)
+        if parsed.path == "/api/game-html":
+            return self.handle_game_html(parse_qs(parsed.query))
         if parsed.path == "/api/save-cloud/session": return self.handle_save_session()
         if parsed.path == "/api/save-cloud/saves": return self.handle_save_list()
         if parsed.path == "/api/save-cloud/export": return self.handle_save_export()
@@ -830,6 +832,46 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         self.send_header("Location", row["target"])
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
+
+    def handle_game_html(self, params):
+        owner = params.get("owner", [""])[0].strip()
+        repo = params.get("repo", [""])[0].strip()
+        branch = params.get("branch", ["main"])[0].strip() or "main"
+        path = params.get("path", [""])[0].strip().replace("\\", "/")
+
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", owner) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", repo):
+            return self.send_json({"error": "Repositório GitHub inválido."}, 400)
+        if not branch or len(branch) > 200 or any(part == ".." for part in branch.split("/")):
+            return self.send_json({"error": "Branch inválida."}, 400)
+        if not path or len(path) > 1000 or path.startswith("/") or any(part in ("", ".", "..") for part in path.split("/")):
+            return self.send_json({"error": "Caminho do arquivo inválido."}, 400)
+        if not path.lower().endswith((".html", ".htm")):
+            return self.send_json({"error": "O arquivo solicitado não é HTML."}, 400)
+
+        target = f"https://raw.githubusercontent.com/{owner}/{repo}/{quote(branch, safe='')}/{quote(path, safe='/')}"
+        try:
+            request = Request(target, headers={
+                "User-Agent": "Joglume/1.0",
+                "Accept": "text/html,application/xhtml+xml"
+            })
+            with urlopen(request, timeout=30) as response:
+                final = urlparse(response.geturl())
+                if final.scheme != "https" or final.hostname != "raw.githubusercontent.com":
+                    return self.send_json({"error": "A fonte redirecionou para um endereço não permitido."}, 502)
+                content_type = (response.headers.get("Content-Type") or "").lower()
+                if content_type and not any(value in content_type for value in ("text/", "application/octet-stream")):
+                    return self.send_json({"error": "O arquivo recebido não é um documento de texto HTML."}, 415)
+                data = response.read(50 * 1024 * 1024 + 1)
+                if len(data) > 50 * 1024 * 1024:
+                    return self.send_json({"error": "Este jogo ultrapassa o limite de 50 MB para arquivos HTML."}, 413)
+                document = data.decode("utf-8-sig", errors="replace")
+                if not document.strip():
+                    return self.send_json({"error": "O arquivo HTML está vazio."}, 422)
+                return self.send_json({"html": document, "source": f"{owner}/{repo}/{branch}/{path}"})
+        except HTTPError as error:
+            return self.send_json({"error": f"O GitHub não disponibilizou este jogo (HTTP {error.code})."}, error.code)
+        except (URLError, TimeoutError, OSError):
+            return self.send_json({"error": "Não foi possível buscar o arquivo HTML no GitHub."}, 502)
 
     def handle_rom_proxy(self, target):
         parsed = urlparse(target)
