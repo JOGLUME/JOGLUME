@@ -188,3 +188,5 @@ airpressure202c: https://www.bentosmile.com/games/airpressure/airpressure_title.
 ballsinspace: https://img.bubblebox.com/balls-in-space-240.jpg
 barbarian202c: https://www3.minijuegosgratis.com/v3/games/thumbnails/8697_7_sq.jpg
 bloomdefender: https://www3.minijuegosgratis.com/v3/games/thumbnails/19371_7_sq.jpg
+avalanche www albinoblacksheep com: https://www.albinoblacksheep.com/flash/screen/avalanche.png
+avalanche2 www albinoblacksheep com: https://www.albinoblacksheep.com/flash/screen/avalanche.png
