@@ -174,6 +174,7 @@
         if (!entry || !entry.url) return;
         const route = {
             gba: "gba.html",
+            "gba-multiplayer": "gba-multiplayer.html",
             snes: "snes.html",
             segaMD: "megadrive.html",
             psx: "psx.html",
