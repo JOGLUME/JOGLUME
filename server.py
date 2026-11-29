@@ -649,7 +649,7 @@ def find_manual_cover(game_name, platform):
             if candidate and candidate == requested_key:
                 return {"name": entry["name"], "url": entry["url"], "match": "normalized-exact"}
 
-    family_roots = {"fnaf", "minecraft", "subway surfers", "sonic", "mario"}
+    family_roots = {"fnaf", "minecraft", "subway surfers", "sonic", "mario", "kirby", "pokemon", "zelda", "donkey kong", "final fight", "street fighter", "mortal kombat", "metroid", "castlevania", "final fantasy", "duck life"}
     family_matches = [
         (candidate, entry)
         for candidate, entry in normalized_entries
