@@ -222,3 +222,4 @@ avalanche: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche2: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche www albinoblacksheep: https://www.albinoblacksheep.com/flash/screen/avalanche.png
 avalanche2 www albinoblacksheep: https://www.albinoblacksheep.com/flash/screen/avalanche.png
+BillBot2202c: https://browsercraft.com/images/games/covers/light-bot.jpg
