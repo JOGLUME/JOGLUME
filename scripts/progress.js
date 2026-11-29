@@ -160,7 +160,8 @@
             url: resumableUrl,
             lastPlayedAt: now,
             playCount: 1,
-            saveAvailable: false
+            saveAvailable: false,
+            saveId: window.JoglumeSaveCloud?.gameId(game, platform) || ""
         };
         const previous = data.recent.find(item => item.id === id);
         if (previous) {
@@ -205,6 +206,15 @@
         if (session) session.saveAvailable = true;
         const recent = session && data.recent.find(item => item.id === session.gameId);
         if (recent) recent.saveAvailable = true;
+        persist();
+        render();
+    }
+
+    function markSavesAvailable(saves) {
+        const ids = new Set((Array.isArray(saves) ? saves : []).map(item => String(item.game_id || "")));
+        data.recent.forEach(entry => {
+            if (entry.saveId && ids.has(entry.saveId)) entry.saveAvailable = true;
+        });
         persist();
         render();
     }
@@ -315,6 +325,6 @@
         persist();
     }, 15000);
 
-    window.JoglumeProgress = { start, markReady, markSaveAvailable, finish, getRecent, getHistory, render, clearHistory };
+    window.JoglumeProgress = { start, markReady, markSaveAvailable, markSavesAvailable, finish, getRecent, getHistory, render, clearHistory };
     document.addEventListener("DOMContentLoaded", render);
 })();
