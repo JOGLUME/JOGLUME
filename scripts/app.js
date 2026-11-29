@@ -2239,9 +2239,21 @@ async function loadHTMLGame(game, content) {
 
     content.appendChild(iframe);
 
+    const source = game.sourceId
+        ? sources.find(item => item.id === game.sourceId)
+        : null;
+    const gameURL = source && game.path
+        ? buildHTMLGameURL(source.owner, source.repo, source.branch, game.path)
+        : game.url;
+
+    if (!game.sourceId || !game.path || !source) {
+        iframe.src = game.url;
+        return;
+    }
+
     try {
         $("#player-status").textContent = "BAIXANDO ARQUIVO HTML";
-        const response = await fetch(game.url, { cache: "no-store" });
+        const response = await fetch(gameURL, { cache: "no-store" });
         const result = await response.json();
 
         if (!response.ok || typeof result.html !== "string" || !result.html.trim()) {
