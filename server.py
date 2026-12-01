@@ -20,6 +20,8 @@ import secrets
 import sqlite3
 from contextlib import contextmanager
 import zipfile
+import shutil
+from concurrent.futures import ThreadPoolExecutor
 from http.cookies import SimpleCookie
 from datetime import datetime, timezone
 
@@ -748,61 +750,112 @@ def find_manual_cover(game_name, platform):
 
 
 
-TERRARIA_RELEASE_URL = "https://github.com/MercuryWorkshop/terraria-wasm/releases/download/1.0/terraria-wasm-build.zip"
-TERRARIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "terraria")
+TERRARIA_SOURCE_REPO = "Alefe-Marinho/pack"
+TERRARIA_SOURCE_BRANCH = "main"
+TERRARIA_SOURCE_PREFIX = "Terraria/"
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+TERRARIA_STORAGE_ROOT = "/data" if os.path.isdir("/data") and os.access("/data", os.W_OK) else PROJECT_ROOT
+TERRARIA_DIR = os.path.join(TERRARIA_STORAGE_ROOT, "terraria")
+TERRARIA_PUBLIC_DIR = os.path.join(PROJECT_ROOT, "terraria")
 
-def install_terraria_build():
-    index_path = os.path.join(TERRARIA_DIR, "index.html")
-    if os.path.isfile(index_path):
-        return True
+def prepare_terraria_public_path():
+    if os.path.abspath(TERRARIA_PUBLIC_DIR) == os.path.abspath(TERRARIA_DIR):
+        return
+    if os.path.islink(TERRARIA_PUBLIC_DIR):
+        if os.path.realpath(TERRARIA_PUBLIC_DIR) == os.path.realpath(TERRARIA_DIR):
+            return
+        os.unlink(TERRARIA_PUBLIC_DIR)
+    elif os.path.exists(TERRARIA_PUBLIC_DIR):
+        if os.path.isdir(TERRARIA_PUBLIC_DIR):
+            shutil.rmtree(TERRARIA_PUBLIC_DIR)
+        else:
+            os.remove(TERRARIA_PUBLIC_DIR)
+    os.symlink(TERRARIA_DIR, TERRARIA_PUBLIC_DIR, target_is_directory=True)
 
-    os.makedirs(TERRARIA_DIR, exist_ok=True)
-    request = Request(TERRARIA_RELEASE_URL, headers={"User-Agent": "Joglume-Terraria-Installer"})
-    with urlopen(request, timeout=180) as response:
-        archive_data = io.BytesIO()
-        total = 0
+def download_terraria_source_file(entry, staging_dir):
+    relative = entry["path"][len(TERRARIA_SOURCE_PREFIX):]
+    parts = relative.split("/")
+    if not relative or any(part in ("", ".", "..") for part in parts):
+        raise ValueError("Caminho inválido na fonte do Terraria.")
+    destination = os.path.join(staging_dir, *parts)
+    os.makedirs(os.path.dirname(destination), exist_ok=True)
+    encoded_path = quote(entry["path"], safe="/")
+    url = f"https://raw.githubusercontent.com/{TERRARIA_SOURCE_REPO}/{TERRARIA_SOURCE_BRANCH}/{encoded_path}"
+    request = Request(url, headers={"User-Agent": "Joglume-Terraria-Sync", "Accept": "application/octet-stream"})
+    downloaded = 0
+    with urlopen(request, timeout=180) as response, open(destination, "wb") as target:
         while True:
             chunk = response.read(1024 * 1024)
             if not chunk:
                 break
-            total += len(chunk)
-            if total > 200 * 1024 * 1024:
-                raise ValueError("O pacote do Terraria excedeu o limite de 200 MB.")
-            archive_data.write(chunk)
+            downloaded += len(chunk)
+            if downloaded > int(entry.get("size", 0)) + 1024:
+                raise ValueError(f"Arquivo excedeu o tamanho esperado: {relative}")
+            target.write(chunk)
+    if downloaded != int(entry.get("size", downloaded)):
+        raise ValueError(f"Download incompleto do arquivo: {relative}")
+    return downloaded
 
-    archive_data.seek(0)
-    with zipfile.ZipFile(archive_data) as archive:
-        entries = [item for item in archive.infolist() if not item.is_dir()]
-        index_entry = next((item for item in entries if item.filename.replace("\\", "/").lower().endswith("/index.html")), None)
-        if index_entry is None:
-            index_entry = next((item for item in entries if item.filename.replace("\\", "/").lower() == "index.html"), None)
-        if index_entry is None:
-            raise ValueError("O pacote oficial não contém index.html.")
+def install_terraria_build():
+    os.makedirs(TERRARIA_STORAGE_ROOT, exist_ok=True)
+    prepare_terraria_public_path()
+    marker_path = os.path.join(TERRARIA_DIR, ".joglume-source-commit")
+    commit_url = f"https://api.github.com/repos/{TERRARIA_SOURCE_REPO}/commits/{TERRARIA_SOURCE_BRANCH}"
+    commit_data = fetch_json(commit_url, headers={"Accept": "application/vnd.github+json"}, timeout=30)
+    source_commit = str(commit_data.get("sha") or "")
+    if not source_commit:
+        raise ValueError("Não foi possível identificar a versão da fonte do Terraria.")
+    try:
+        with open(marker_path, "r", encoding="utf-8") as marker:
+            if marker.read().strip() == source_commit and os.path.isfile(os.path.join(TERRARIA_DIR, "index.html")):
+                return True
+    except OSError:
+        pass
 
-        normalized_index = index_entry.filename.replace("\\", "/")
-        prefix = normalized_index.rsplit("/", 1)[0] + "/" if "/" in normalized_index else ""
-        for item in entries:
-            normalized = item.filename.replace("\\", "/")
-            if not normalized.startswith(prefix):
-                continue
-            relative = normalized[len(prefix):]
-            if not relative or relative.startswith("/") or any(part in ("", ".", "..") for part in relative.split("/")):
-                continue
-            destination = os.path.abspath(os.path.join(TERRARIA_DIR, *relative.split("/")))
-            if not destination.startswith(os.path.abspath(TERRARIA_DIR) + os.sep):
-                continue
-            os.makedirs(os.path.dirname(destination), exist_ok=True)
-            with archive.open(item) as source, open(destination, "wb") as target:
-                while True:
-                    chunk = source.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    target.write(chunk)
+    tree_url = f"https://api.github.com/repos/{TERRARIA_SOURCE_REPO}/git/trees/{source_commit}?recursive=1"
+    tree_data = fetch_json(tree_url, headers={"Accept": "application/vnd.github+json"}, timeout=45)
+    if tree_data.get("truncated"):
+        raise ValueError("A lista de arquivos do repositório do Terraria veio incompleta.")
+    entries = [
+        item for item in tree_data.get("tree", [])
+        if item.get("type") == "blob" and item.get("path", "").startswith(TERRARIA_SOURCE_PREFIX)
+    ]
+    if not entries:
+        raise ValueError("A pasta Terraria não foi encontrada no repositório de origem.")
+    total_size = sum(int(item.get("size", 0)) for item in entries)
+    if total_size > 450 * 1024 * 1024:
+        raise ValueError("Os arquivos do Terraria excedem o espaço reservado no armazenamento persistente.")
+    required = {"index.html", "_framework/blazor.boot.json", "assets/index.js"}
+    available = {item["path"][len(TERRARIA_SOURCE_PREFIX):] for item in entries}
+    if not required.issubset(available):
+        raise ValueError("A pasta Terraria não contém todos os arquivos essenciais do aplicativo.")
 
-    if not os.path.isfile(index_path):
-        raise ValueError("A extração do Terraria não gerou terraria/index.html.")
+    staging_dir = os.path.join(TERRARIA_STORAGE_ROOT, f".terraria-sync-{os.getpid()}")
+    backup_dir = TERRARIA_DIR + ".previous"
+    shutil.rmtree(staging_dir, ignore_errors=True)
+    os.makedirs(staging_dir, exist_ok=True)
+    try:
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            list(executor.map(lambda item: download_terraria_source_file(item, staging_dir), entries))
+        with open(os.path.join(staging_dir, ".joglume-source-commit"), "w", encoding="utf-8") as marker:
+            marker.write(source_commit)
+        if not os.path.isfile(os.path.join(staging_dir, "index.html")):
+            raise ValueError("O download do Terraria não produziu index.html.")
+        shutil.rmtree(backup_dir, ignore_errors=True)
+        if os.path.exists(TERRARIA_DIR):
+            os.replace(TERRARIA_DIR, backup_dir)
+        try:
+            os.replace(staging_dir, TERRARIA_DIR)
+        except Exception:
+            if os.path.exists(backup_dir) and not os.path.exists(TERRARIA_DIR):
+                os.replace(backup_dir, TERRARIA_DIR)
+            raise
+        shutil.rmtree(backup_dir, ignore_errors=True)
+        prepare_terraria_public_path()
+    except Exception:
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
     return True
-
 
 class JoglumeHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
