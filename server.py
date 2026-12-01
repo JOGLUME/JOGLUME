@@ -1108,6 +1108,9 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         if path in ("/paginas/psp.html", "/paginas/ps2.html") or path == "/ps2" or path.startswith("/ps2/"):
             self.send_header("Cross-Origin-Opener-Policy", "same-origin")
             self.send_header("Cross-Origin-Embedder-Policy", "require-corp" if path == "/ps2" or path.startswith("/ps2/") else "credentialless")
+        if path == "/paginas/terraria.html" or path == "/terraria" or path.startswith("/terraria/"):
+            self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+            self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
         super().end_headers()
 
 
