@@ -748,6 +748,62 @@ def find_manual_cover(game_name, platform):
 
 
 
+TERRARIA_RELEASE_URL = "https://github.com/MercuryWorkshop/terraria-wasm/releases/download/1.0/terraria-wasm-build.zip"
+TERRARIA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "terraria")
+
+def install_terraria_build():
+    index_path = os.path.join(TERRARIA_DIR, "index.html")
+    if os.path.isfile(index_path):
+        return True
+
+    os.makedirs(TERRARIA_DIR, exist_ok=True)
+    request = Request(TERRARIA_RELEASE_URL, headers={"User-Agent": "Joglume-Terraria-Installer"})
+    with urlopen(request, timeout=180) as response:
+        archive_data = io.BytesIO()
+        total = 0
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > 200 * 1024 * 1024:
+                raise ValueError("O pacote do Terraria excedeu o limite de 200 MB.")
+            archive_data.write(chunk)
+
+    archive_data.seek(0)
+    with zipfile.ZipFile(archive_data) as archive:
+        entries = [item for item in archive.infolist() if not item.is_dir()]
+        index_entry = next((item for item in entries if item.filename.replace("\\", "/").lower().endswith("/index.html")), None)
+        if index_entry is None:
+            index_entry = next((item for item in entries if item.filename.replace("\\", "/").lower() == "index.html"), None)
+        if index_entry is None:
+            raise ValueError("O pacote oficial não contém index.html.")
+
+        normalized_index = index_entry.filename.replace("\\", "/")
+        prefix = normalized_index.rsplit("/", 1)[0] + "/" if "/" in normalized_index else ""
+        for item in entries:
+            normalized = item.filename.replace("\\", "/")
+            if not normalized.startswith(prefix):
+                continue
+            relative = normalized[len(prefix):]
+            if not relative or relative.startswith("/") or any(part in ("", ".", "..") for part in relative.split("/")):
+                continue
+            destination = os.path.abspath(os.path.join(TERRARIA_DIR, *relative.split("/")))
+            if not destination.startswith(os.path.abspath(TERRARIA_DIR) + os.sep):
+                continue
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            with archive.open(item) as source, open(destination, "wb") as target:
+                while True:
+                    chunk = source.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    target.write(chunk)
+
+    if not os.path.isfile(index_path):
+        raise ValueError("A extração do Terraria não gerou terraria/index.html.")
+    return True
+
+
 class JoglumeHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
@@ -1117,6 +1173,10 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
+    try:
+        install_terraria_build()
+    except Exception as error:
+        print(f"Não foi possível preparar o Terraria WASM: {error}")
     server = ThreadingHTTPServer((host, port), JoglumeHandler)
     threading.Thread(target=refresh_catalogs_forever, daemon=True).start()
     print(f"Joglume disponível em http://{host}:{port}")
