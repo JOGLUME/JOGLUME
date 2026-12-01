@@ -837,6 +837,42 @@ def install_terraria_build():
     try:
         with ThreadPoolExecutor(max_workers=6) as executor:
             list(executor.map(lambda item: download_terraria_source_file(item, staging_dir), entries))
+
+        index_js_path = os.path.join(staging_dir, "assets", "index.js")
+        with open(index_js_path, "r", encoding="utf-8") as script_file:
+            index_js = script_file.read()
+        script_replacements = [
+            ('import("/_framework/dotnet.js")', 'import("/terraria/_framework/dotnet.js")'),
+            ('navigator.serviceWorker.register("/sw.js",{scope:"/"})', 'navigator.serviceWorker.register("/terraria/sw.js",{scope:"/terraria/"})'),
+            ('src:"/app.ico"', 'src:"/terraria/app.ico"'),
+            ('src:"/backdrop.png"', 'src:"/terraria/backdrop.png"')
+        ]
+        for original, replacement in script_replacements:
+            if original not in index_js:
+                raise ValueError(f"Não foi possível adaptar o caminho do Terraria: {original}")
+            index_js = index_js.replace(original, replacement)
+        with open(index_js_path, "w", encoding="utf-8") as script_file:
+            script_file.write(index_js)
+
+        worker_path = os.path.join(staging_dir, "sw.js")
+        if os.path.isfile(worker_path):
+            with open(worker_path, "r", encoding="utf-8") as worker_file:
+                worker_js = worker_file.read()
+            worker_replacements = [
+                ('new URL(event.request.url).pathname === "/"', 'new URL(event.request.url).pathname === "/terraria/"'),
+                ('    "/",', '    "/terraria/",'),
+                ('"/MILESTONE"', '"/terraria/MILESTONE"'),
+                ('"/_framework/blazor.boot.json"', '"/terraria/_framework/blazor.boot.json"'),
+                ('"/app.ico"', '"/terraria/app.ico"'),
+                ('"/backdrop.png"', '"/terraria/backdrop.png"'),
+                ('"/assets/index.js"', '"/terraria/assets/index.js"'),
+                ('"/assets/index.css"', '"/terraria/assets/index.css"')
+            ]
+            for original, replacement in worker_replacements:
+                worker_js = worker_js.replace(original, replacement)
+            with open(worker_path, "w", encoding="utf-8") as worker_file:
+                worker_file.write(worker_js)
+
         with open(os.path.join(staging_dir, ".joglume-source-commit"), "w", encoding="utf-8") as marker:
             marker.write(source_commit)
         if not os.path.isfile(os.path.join(staging_dir, "index.html")):
