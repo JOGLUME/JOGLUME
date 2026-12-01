@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<meta name="description" content="Jogue Terraria no navegador pelo Joglume.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../css/style.css?v=20261129-progress1">
+<link rel="stylesheet" href="../css/semantic.css?v=20261127-3">
+<script src="../scripts/navigation.js?v=20261129-progress2" defer></script>
+<title>Joglume - Terraria</title>
+<style>
+.terraria-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:26px 0 22px}
+.terraria-heading h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:8px 0}
+.terraria-heading h1 em{color:var(--accent);font-style:normal}
+.terraria-heading p{max-width:680px;color:var(--text-secondary);line-height:1.65}
+.terraria-mark{font-size:56px;line-height:1;background:#242b24;border:1px solid #43533c;border-radius:18px;padding:18px;flex-shrink:0}
+.terraria-shell{background:#080b09;border:1px solid #3a4936;border-radius:14px;overflow:hidden;box-shadow:0 18px 55px #0006}
+.terraria-bar{min-height:54px;padding:10px 15px;background:#171d17;border-bottom:1px solid #34402f;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.terraria-bar strong{font-size:13px;letter-spacing:.04em}
+.terraria-status{font-size:11px;color:#a9c49a}
+.terraria-actions{display:flex;gap:8px;flex-wrap:wrap}
+.terraria-actions button{border:1px solid #46533f;border-radius:7px;background:#252e23;color:#f4f4f7;padding:9px 13px;font-weight:700;cursor:pointer}
+.terraria-actions button:hover{background:#34412f}
+.terraria-frame{display:block;width:100%;height:min(78vh,850px);min-height:560px;border:0;background:#050705}
+.terraria-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.terraria-note{padding:18px;border:1px solid var(--border);border-radius:11px;background:var(--bg-card);color:var(--text-secondary);font-size:13px;line-height:1.7}
+.terraria-note h2{font-size:16px;color:var(--text);margin-bottom:8px}
+.terraria-note strong{color:var(--text)}
+.terraria-note a{color:var(--accent)}
+@media(max-width:700px){.terraria-heading{align-items:flex-start}.terraria-mark{font-size:36px;padding:12px}.terraria-frame{height:70vh;min-height:430px}.terraria-notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="logo" href="../index.html"><span class="logo-icon">J</span><span class="logo-text">JOG<span>LUME</span></span></a>
+<nav class="navigation">
+<div class="nav-section"><span class="nav-title">MENU PRINCIPAL</span>
+<a class="nav-item" href="../index.html"><span>⌂</span>Início</a>
+<a class="nav-item" href="../index.html#biblioteca"><span>▤</span>Biblioteca</a>
+<a class="nav-item" href="fontes.html"><span>◈</span>Gerenciador de fontes</a>
+</div>
+<div class="nav-section"><span class="nav-title">EMULADORES</span>
+<a class="nav-item" href="gba.html"><span>🕹️</span>Emulador GBA</a>
+<a class="nav-item" href="gba-multiplayer.html"><span>👥</span>GBA Multiplayer</a>
+<a class="nav-item" href="snes.html"><span>🟣</span>Emulador SNES</a>
+<a class="nav-item" href="megadrive.html"><span>🔵</span>Emulador Mega Drive</a>
+<a class="nav-item" href="psx.html"><span>💿</span>Emulador PS1</a>
+<a class="nav-item" href="psp.html"><span>🎮</span>Emulador PSP</a>
+<a class="nav-item" href="ps2.html"><span>💿</span>Emulador PS2</a>
+<a class="nav-item active" href="terraria.html"><span>🌳</span>Terraria</a>
+</div>
+</nav>
+<div class="sidebar-bottom"><div class="sidebar-version">JOGLUME<span>TERRARIA · WEBASSEMBLY</span></div></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button><div class="breadcrumb"><span>JOGLUME</span><span>/</span><strong>Terraria</strong></div><div class="topbar-actions"><span class="system-pill"><i></i> TERRARIA WASM</span></div></header>
+<section class="page active">
+<div class="terraria-heading"><div><span class="section-subtitle">SANDBOX · AVENTURA · SOBREVIVÊNCIA</span><h1>Terraria <em>no Joglume.</em></h1><p>Explore, construa e sobreviva nesta versão WebAssembly executada diretamente no navegador.</p></div><div class="terraria-mark" aria-hidden="true">🌳</div></div>
+<div class="terraria-shell" id="terraria-shell">
+<div class="terraria-bar"><strong>TERRARIA · TERRARIUM WASM</strong><div class="terraria-actions"><span class="terraria-status" id="terraria-status">Preparando o jogo…</span><button type="button" id="terraria-reload">Recarregar</button><button type="button" id="terraria-fullscreen">Tela cheia</button></div></div>
+<iframe class="terraria-frame" id="terraria-frame" src="../terraria/" title="Terraria executado no Joglume" allow="autoplay; fullscreen; gamepad; cross-origin-isolated" allowfullscreen></iframe>
+</div>
+<div class="terraria-notes">
+<article class="terraria-note"><h2>Primeiro acesso</h2><p>Na primeira execução, o Terrarium solicita que você importe os arquivos de conteúdo do Terraria que possui. Use a opção de importar os arquivos locais ou o método de extração oferecido pelo próprio Terrarium. Esses arquivos são necessários para iniciar o jogo; o Joglume não fornece uma cópia deles.</p></article>
+<article class="terraria-note"><h2>Compatibilidade</h2><p>O jogo usa WebAssembly com threads e precisa de isolamento entre origens. O Joglume configura os cabeçalhos COOP/COEP nesta página e na pasta do Terrarium. O desempenho depende do navegador, da memória disponível e do processador. Recomendamos jogar em um computador.</p></article>
+<article class="terraria-note"><h2>Controles e salvamento</h2><p>Os controles são apresentados pelo próprio Terrarium. O gerenciamento de mundos e personagens é feito pelo armazenamento local do jogo no navegador. O Save Cloud do Joglume ainda não está integrado a este port.</p></article>
+<article class="terraria-note"><h2>Projeto original</h2><p>Esta página utiliza o build do <a href="https://github.com/MercuryWorkshop/terraria-wasm" target="_blank" rel="noopener">MercuryWorkshop/terraria-wasm</a>. Consulte o repositório para documentação, versões e limitações conhecidas.</p></article>
+</div>
+<footer class="footer"><div><strong>JOGLUME</strong><span>Seu universo de jogos.</span></div><span>© 2026 JOGLUME</span></footer>
+</section>
+</main>
+</div>
+<script>
+document.getElementById("menu-toggle")?.addEventListener("click",()=>document.getElementById("sidebar")?.classList.toggle("open"));
+const terrariaFrame=document.getElementById("terraria-frame");
+document.getElementById("terraria-reload")?.addEventListener("click",()=>{document.getElementById("terraria-status").textContent="Recarregando…";terrariaFrame.src=terrariaFrame.src;});
+document.getElementById("terraria-fullscreen")?.addEventListener("click",()=>{if(terrariaFrame.requestFullscreen)terrariaFrame.requestFullscreen();});
+terrariaFrame?.addEventListener("load",()=>{document.getElementById("terraria-status").textContent="Página do Terrarium carregada";});
+terrariaFrame?.addEventListener("error",()=>{document.getElementById("terraria-status").textContent="Não foi possível carregar os arquivos do jogo";});
+</script>
+</body>
+</html>
