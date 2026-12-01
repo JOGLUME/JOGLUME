@@ -807,7 +807,7 @@ def install_terraria_build():
         raise ValueError("Não foi possível identificar a versão da fonte do Terraria.")
     try:
         with open(marker_path, "r", encoding="utf-8") as marker:
-            if marker.read().strip() == source_commit and os.path.isfile(os.path.join(TERRARIA_DIR, "index.html")):
+            if marker.read().strip() == source_commit + ":joglume-subpath-v2" and os.path.isfile(os.path.join(TERRARIA_DIR, "index.html")):
                 return True
     except OSError:
         pass
@@ -874,7 +874,7 @@ def install_terraria_build():
                 worker_file.write(worker_js)
 
         with open(os.path.join(staging_dir, ".joglume-source-commit"), "w", encoding="utf-8") as marker:
-            marker.write(source_commit)
+            marker.write(source_commit + ":joglume-subpath-v2")
         if not os.path.isfile(os.path.join(staging_dir, "index.html")):
             raise ValueError("O download do Terraria não produziu index.html.")
         shutil.rmtree(backup_dir, ignore_errors=True)
