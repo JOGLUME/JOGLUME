@@ -807,7 +807,7 @@ def install_terraria_build():
         raise ValueError("Não foi possível identificar a versão da fonte do Terraria.")
     try:
         with open(marker_path, "r", encoding="utf-8") as marker:
-            if marker.read().strip() == source_commit + ":joglume-subpath-v2" and os.path.isfile(os.path.join(TERRARIA_DIR, "index.html")):
+            if marker.read().strip() == source_commit + ":joglume-subpath-v3" and os.path.isfile(os.path.join(TERRARIA_DIR, "index.html")):
                 return True
     except OSError:
         pass
@@ -843,6 +843,7 @@ def install_terraria_build():
             index_js = script_file.read()
         script_replacements = [
             ('import("/_framework/dotnet.js")', 'import("/terraria/_framework/dotnet.js")'),
+            ('pthreadPoolInitialSize:16', 'pthreadPoolInitialSize:4'),
             ('navigator.serviceWorker.register("/sw.js",{scope:"/"})', 'navigator.serviceWorker.register("/terraria/sw.js",{scope:"/terraria/"})'),
             ('src:"/app.ico"', 'src:"/terraria/app.ico"'),
             ('src:"/backdrop.png"', 'src:"/terraria/backdrop.png"')
