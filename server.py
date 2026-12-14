@@ -1007,9 +1007,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
                 content_type = (response.headers.get("Content-Type") or "").lower()
                 if content_type and not any(value in content_type for value in ("text/", "application/octet-stream")):
                     return self.send_json({"error": "O arquivo recebido não é um documento de texto HTML."}, 415)
-                data = response.read(50 * 1024 * 1024 + 1)
-                if len(data) > 50 * 1024 * 1024:
-                    return self.send_json({"error": "Este jogo ultrapassa o limite de 50 MB para arquivos HTML."}, 413)
+                data = response.read()
                 document = data.decode("utf-8-sig", errors="replace")
                 if not document.strip():
                     return self.send_json({"error": "O arquivo HTML está vazio."}, 422)
