@@ -110,6 +110,14 @@ const CATEGORY_NAMES = {
     aventura: "Aventura",
     rpg: "RPG",
     corrida: "Corrida",
+    tiro: "Tiro",
+    "dois-jogadores": "2 jogadores",
+    plataforma: "Plataforma",
+    terror: "Terror",
+    estrategia: "Estratégia",
+    puzzle: "Puzzle",
+    simulacao: "Simulação",
+    defesa: "Defesa",
     outros: "Outros"
 };
 
@@ -122,6 +130,14 @@ const CATEGORY_ICONS = {
     aventura: "🗺️",
     rpg: "🛡️",
     corrida: "🏎️",
+    tiro: "🎯",
+    "dois-jogadores": "👥",
+    plataforma: "🕹️",
+    terror: "👻",
+    estrategia: "♟️",
+    puzzle: "🧩",
+    simulacao: "🏗️",
+    defesa: "🛡️",
     outros: "🎮"
 };
 
@@ -640,6 +656,16 @@ function guessCategory(name, type = "") {
         .replace(/\.[^.]+$/, "")
         .replace(/\s+/g, " ")
         .trim();
+
+    // Categorias específicas são verificadas antes das categorias genéricas.
+    if (/\b(2 player|2 players|two player|two players|2p|2 jogadores|multiplayer|co op|coop|cooperative|versus|vs mode|fireboy and watergirl|bad ice cream|duo survival|bomb it|gun mayhem|rooftop snipers|getaway shootout)\b/.test(value)) return "dois-jogadores";
+    if (/\b(shooter|shooting|sniper|fps|first person shooter|counter strike|call of duty|doom|wolfenstein|quake|halo|duck hunt|time crisis|house of the dead|gunblood|boxhead|madness combat|strike force heroes|intrusion|plazma burst)\b/.test(value)) return "tiro";
+    if (/\b(horror|terror|scary|creepy|haunted|slenderman|granny|five nights|fnaf|resident evil|silent hill|amnesia|outlast|the visitor)\b/.test(value)) return "terror";
+    if (/\b(platformer|platform|super mario|sonic the|rayman|donkey kong|kirby|mega man|megaman|celeste|geometry dash|vex|fancy pants|super meat boy|limbo|inside)\b/.test(value)) return "plataforma";
+    if (/\b(puzzle|brain|logic|sudoku|mahjong|tetris|match 3|candy crush|cut the rope|the impossible quiz|worlds hardest game|unblock|2048|word search)\b/.test(value)) return "puzzle";
+    if (/\b(tower defense|tower defence|defense|defence|bloons|plants vs zombies|kingdom rush|defend|defender|castle defense)\b/.test(value)) return "defesa";
+    if (/\b(strategy|chess|warfare|age of war|command and conquer|civilization|advance wars|fire emblem|risk|territorial io|clash of clans|battle for)\b/.test(value)) return "estrategia";
+    if (/\b(simulator|simulation|sim city|simcity|tycoon|manager|management|farming|farm simulator|house flipper|construction|city builder)\b/.test(value)) return "simulacao";
 
     const exactPlatformOverrides = {
         html5: {
