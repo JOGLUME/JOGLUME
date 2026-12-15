@@ -2340,3 +2340,48 @@ body::after{content:var(--watermark-name);position:fixed;right:18px;bottom:12px;
 .game-platform { z-index: 5; }
 .favorite-button { z-index: 6; cursor: pointer; }
 .favorite-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+/* Sidebar: permite rolar toda a navegação e alcançar todas as categorias */
+.sidebar {
+    overflow: hidden;
+}
+.navigation {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding-right: 3px;
+    padding-bottom: 14px;
+    overscroll-behavior: contain;
+}
+.navigation .nav-section {
+    flex: 0 0 auto;
+}
+.navigation .nav-section:nth-of-type(2) {
+    gap: 2px;
+}
+.navigation .nav-section:nth-of-type(2) .nav-title {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    background: #14151b;
+}
+.navigation .nav-section:nth-of-type(2) .nav-item {
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: 12px;
+}
+.navigation .nav-section:nth-of-type(2) .nav-item span {
+    font-size: 15px;
+}
+@media (max-height: 800px) {
+    .logo { margin-bottom: 22px; }
+    .navigation { gap: 16px; }
+    .navigation .nav-section:nth-of-type(2) .nav-item {
+        min-height: 31px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
