@@ -102,7 +102,7 @@
       const label = title.textContent.trim().toLocaleLowerCase("pt-BR");
       if (label !== "categorias" && label !== "emuladores") return;
       const storageKey = "joglume_sidebar_" + label;
-      const expanded = localStorage.getItem(storageKey) !== "closed";
+      const expanded = localStorage.getItem(storageKey) === "open";
       const toggleButton = document.createElement("button");
       toggleButton.type = "button";
       toggleButton.className = "nav-title nav-section-toggle";
