@@ -201,6 +201,22 @@ function init() {
     $("#reset-game").addEventListener("click", () => { if (activeGame) startEmulator(activeGame); else toast("Carregue uma ROM primeiro.", true); });
     $("#clear-recent").addEventListener("click", () => { recentGames = []; localStorage.removeItem(SYSTEM.recentKey); renderRecent(); });
     if (SYSTEM.key === "psp") {
+        const resolutionSelect = $("#psp-resolution");
+        const resolutionStatus = $("#psp-resolution-status");
+        if (resolutionSelect) {
+            resolutionSelect.value = getPSPResolution();
+            const currentLabel = resolutionSelect.options[resolutionSelect.selectedIndex]?.textContent || "2×";
+            if (resolutionStatus) resolutionStatus.textContent = `Padrão atual: ${currentLabel}. A alteração exige reiniciar a emulação.`;
+            $("#psp-apply-resolution")?.addEventListener("click", () => {
+                const value = resolutionSelect.value;
+                if (!PSP_RESOLUTIONS.has(value)) return;
+                localStorage.setItem(PSP_RESOLUTION_KEY, value);
+                const optionLabel = resolutionSelect.options[resolutionSelect.selectedIndex]?.textContent || value;
+                if (resolutionStatus) resolutionStatus.textContent = `Qualidade salva: ${optionLabel}. ${activeGame ? "Reiniciando o jogo..." : "Será aplicada ao próximo jogo."}`;
+                if (activeGame) startEmulator(activeGame);
+                else toast("Qualidade salva. Ela será aplicada ao carregar o próximo jogo.");
+            });
+        }
         $("#psp-isolation-warning").hidden = Boolean(window.crossOriginIsolated);
         if (!window.crossOriginIsolated) setStatus("SERVIDOR ESPECIAL NECESSÁRIO");
     }
