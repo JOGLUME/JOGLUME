@@ -2405,6 +2405,16 @@ body::after{content:var(--watermark-name);position:fixed;right:18px;bottom:12px;
     font-weight: 800;
     letter-spacing: 1.3px;
 }
+.nav-section-toggle,
+.nav-section-toggle:hover,
+.nav-section-toggle:active,
+.nav-section-toggle:focus,
+.nav-section-toggle:focus-visible {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
 .nav-section-toggle:hover { color: #f4f4f7; }
 .nav-section-label { width: auto !important; text-align: left !important; font-size: inherit !important; }
 .nav-section-chevron {
