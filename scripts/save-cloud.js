@@ -49,13 +49,11 @@
         const current = await getSession();
         if (!current || !current.googleConfigured || !current.googleClientId) throw new Error("O login Google ainda não está configurado.");
         const launch = () => {
-            if (!window.google || !window.google.accounts || !window.google.accounts.id) throw new Error("Não foi possível abrir o login Google.");
-            window.google.accounts.id.prompt(notification => {
-                if (notification && notification.isNotDisplayed && notification.isNotDisplayed()) {
-                    const status = document.querySelector("#save-cloud-status");
-                    if (status) status.textContent = "O Google não exibiu a janela automática. Use o botão Google na área de backup.";
-                }
-            });
+            if (!window.google || !window.google.accounts || !window.google.accounts.id) throw new Error("Não foi possível carregar o serviço de login do Google.");
+            const target = document.querySelector("#google-signin-button");
+            if (!target) throw new Error("Área de login Google não encontrada.");
+            initializeGoogle(current.googleClientId);
+            if (!target.dataset.ready) throw new Error("Não foi possível preparar o botão oficial do Google.");
         };
         if (window.google && window.google.accounts && window.google.accounts.id) { initializeGoogle(current.googleClientId); launch(); }
         else loadGoogleIdentity(current.googleClientId, launch);
