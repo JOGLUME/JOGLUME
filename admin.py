@@ -25,7 +25,8 @@ def init():
             ("role", "TEXT NOT NULL DEFAULT 'user'"),
             ("password_hash", "TEXT"),
             ("suspended", "INTEGER NOT NULL DEFAULT 0"),
-            ("last_login", "INTEGER")
+            ("last_login", "INTEGER"),
+            ("avatar_data", "TEXT")
         ]:
             if name not in cols: db.execute(f"ALTER TABLE users ADD COLUMN {name} {definition}")
         db.executescript("""
@@ -195,7 +196,7 @@ def send(handler, payload, status=200, cookie=None, clear=False):
 
 def body(handler):
     length = int(handler.headers.get("Content-Length", "0"))
-    if length <= 0 or length > 30000: raise ValueError("Solicitação inválida.")
+    if length <= 0 or length > 400000: raise ValueError("Solicitação inválida.")
     data = json.loads(handler.rfile.read(length).decode("utf-8"))
     if not isinstance(data, dict): raise ValueError("Dados inválidos.")
     return data
@@ -308,7 +309,28 @@ def handle(handler, method, path):
             return send(handler, {"error":"Esta conta está suspensa."}, 403, clear=True)
         if method == "GET" and path == "/api/account/session":
             if not user or user["provider"] == "guest": return send(handler, {"signedIn":False,"role":"guest"})
-            return send(handler, {"signedIn":True,"userId":user["id"],"email":user["email"],"displayName":user["display_name"],"provider":user["provider"],"role":role})
+            return send(handler, {"signedIn":True,"userId":user["id"],"email":user["email"],"displayName":user["display_name"],"avatarData":user["avatar_data"],"provider":user["provider"],"role":role})
+        if method == "POST" and path == "/api/account/profile":
+            if not user or user["provider"] == "guest": return send(handler, {"error":"Entre na sua conta para editar o perfil."}, 401)
+            try: data = body(handler)
+            except Exception as e: return send(handler, {"error":str(e)}, 400)
+            display_name = str(data.get("displayName") or "").strip()[:60]
+            avatar_data = data.get("avatarData")
+            if not display_name: return send(handler, {"error":"Informe um nome para o perfil."}, 400)
+            if avatar_data is not None:
+                if not isinstance(avatar_data,str) or len(avatar_data)>280000 or not re.fullmatch(r"data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+",avatar_data):
+                    return send(handler, {"error":"Imagem inválida. Escolha uma foto JPG, PNG ou WebP de até 200 KB."}, 400)
+                try:
+                    import base64
+                    image_bytes=base64.b64decode(avatar_data.split(",",1)[1],validate=True)
+                except Exception: return send(handler, {"error":"Não foi possível processar a foto."}, 400)
+                if not image_bytes or len(image_bytes)>200*1024: return send(handler, {"error":"A foto deve ter no máximo 200 KB."}, 400)
+                if not (image_bytes.startswith(bytes.fromhex("ffd8ff")) or image_bytes.startswith(bytes.fromhex("89504e470d0a1a0a")) or (image_bytes[:4]==b"RIFF" and image_bytes[8:12]==b"WEBP")):
+                    return send(handler, {"error":"O arquivo enviado não é uma imagem válida."}, 400)
+            db.execute("UPDATE users SET display_name=?, avatar_data=COALESCE(?,avatar_data) WHERE id=?",(display_name,avatar_data,user["id"]))
+            audit(db,user["id"],"account.profile.update",user["id"],{"avatarChanged":avatar_data is not None})
+            updated=db.execute("SELECT * FROM users WHERE id=?",(user["id"],)).fetchone()
+            return send(handler,{"ok":True,"displayName":updated["display_name"],"avatarData":updated["avatar_data"]})
         if method == "POST" and path in ("/api/account/register", "/api/account/login"):
             guest_id = guest_session_user_id(handler, db)
             try: data = body(handler)
