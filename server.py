@@ -37,7 +37,8 @@ def save_db_path():
 
 SAVE_DB = save_db_path()
 SAVE_DB_LOCK = threading.RLock()
-SAVE_COOKIE = "joglume_session"
+SAVE_COOKIE = "joglume_guest_session"
+AUTH_COOKIE = "joglume_session"
 
 @contextmanager
 def save_db():
@@ -94,11 +95,15 @@ def make_session_cookie(user_id, max_age=2592000):
     signature = hmac.new(session_secret().encode(), payload.encode(), hashlib.sha256).hexdigest()
     return f"{payload}.{signature}"
 
-def read_session_cookie(handler):
+def read_cookie_user_id(handler, cookie_name):
     cookie = SimpleCookie()
     try:
         cookie.load(handler.headers.get("Cookie", ""))
-        user_id, expires, signature = cookie[SAVE_COOKIE].value.rsplit(".", 2)
+        if cookie_name not in cookie:
+            return None
+        user_id, expires, signature = cookie[cookie_name].value.rsplit(".", 2)
+        if not user_id or not expires.isdigit():
+            return None
         payload = f"{user_id}.{expires}"
         expected = hmac.new(session_secret().encode(), payload.encode(), hashlib.sha256).hexdigest()
         if int(expires) < int(time.time()) or not hmac.compare_digest(signature, expected):
@@ -107,6 +112,9 @@ def read_session_cookie(handler):
     except Exception:
         return None
 
+def read_session_cookie(handler):
+    return read_cookie_user_id(handler, SAVE_COOKIE)
+
 def create_guest():
     user_id = "guest_" + secrets.token_urlsafe(24)
     with SAVE_DB_LOCK, save_db() as db:
@@ -114,14 +122,29 @@ def create_guest():
     return user_id
 
 def ensure_user(handler):
+    account_id = read_cookie_user_id(handler, AUTH_COOKIE)
+    if account_id:
+        with SAVE_DB_LOCK, save_db() as db:
+            account = db.execute("SELECT id, provider FROM users WHERE id=?", (account_id,)).fetchone()
+        if account and account["provider"] != "guest":
+            return account_id
+
     user_id = read_session_cookie(handler)
+    if not user_id:
+        legacy_id = read_cookie_user_id(handler, AUTH_COOKIE)
+        if legacy_id:
+            with SAVE_DB_LOCK, save_db() as db:
+                legacy = db.execute("SELECT id, provider FROM users WHERE id=?", (legacy_id,)).fetchone()
+            if legacy and legacy["provider"] == "guest":
+                user_id = legacy_id
     if user_id:
         with SAVE_DB_LOCK, save_db() as db:
-            exists = db.execute("SELECT id FROM users WHERE id=?", (user_id,)).fetchone()
+            exists = db.execute("SELECT id FROM users WHERE id=? AND provider='guest'", (user_id,)).fetchone()
         if exists:
             return user_id
+
     user_id = create_guest()
-    handler._save_cookie = make_session_cookie(user_id)
+    handler._guest_cookie = make_session_cookie(user_id)
     return user_id
 
 def check_same_origin(handler):
@@ -1207,7 +1230,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
                     VALUES(?, 'google', ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email=excluded.email, display_name=excluded.display_name""",
                     (identity["id"], identity["sub"], identity["email"], identity["name"], now))
                 merge_guest_saves(db, guest_id, identity["id"])
-            self._save_cookie = make_session_cookie(identity["id"])
+            self._auth_cookie = make_session_cookie(identity["id"])
             return self.send_json({"signedIn": True, "identity": "google", "email": identity["email"], "displayName": identity["name"]})
         except Exception as error:
             return self.send_json({"error": str(error)}, 400)
@@ -1232,9 +1255,11 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Disposition", "attachment; filename=" + row["filename"])
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
-        if getattr(self, "_save_cookie", None):
-            secure = "; Secure" if "up.railway.app" in self.headers.get("Host", "") else ""
-            self.send_header("Set-Cookie", f"{SAVE_COOKIE}={self._save_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
+        secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in self.headers.get("Host", "") else ""
+        if getattr(self, "_guest_cookie", None):
+            self.send_header("Set-Cookie", f"{SAVE_COOKIE}={self._guest_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
+        if getattr(self, "_auth_cookie", None):
+            self.send_header("Set-Cookie", f"{AUTH_COOKIE}={self._auth_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
         self.end_headers()
         self.wfile.write(data)
 
@@ -1265,9 +1290,11 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store" if self.path.startswith("/api/save-cloud/") else "public, max-age=60")
-        if getattr(self, "_save_cookie", None):
-            secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in self.headers.get("Host", "") else ""
-            self.send_header("Set-Cookie", f"{SAVE_COOKIE}={self._save_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
+        secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in self.headers.get("Host", "") else ""
+        if getattr(self, "_guest_cookie", None):
+            self.send_header("Set-Cookie", f"{SAVE_COOKIE}={self._guest_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
+        if getattr(self, "_auth_cookie", None):
+            self.send_header("Set-Cookie", f"{AUTH_COOKIE}={self._auth_cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
         self.end_headers()
         self.wfile.write(data)
 
