@@ -37,12 +37,12 @@
 
     let googleScriptPromise = null;
 
-    function loadGoogleIdentity(clientId, onReady) {
+    function loadGoogleIdentity(clientId, onReady, buttonTarget) {
         const initialize = () => {
             if (!window.google || !window.google.accounts || !window.google.accounts.id) {
                 throw new Error("O serviço de login do Google não ficou disponível.");
             }
-            initializeGoogle(clientId);
+            initializeGoogle(clientId, buttonTarget);
             if (onReady) onReady();
         };
 
@@ -86,19 +86,20 @@
         return new Promise((resolve, reject) => {
             loadGoogleIdentity(current.googleClientId, error => {
                 if (error) { reject(error); return; }
-                const target = document.querySelector("#google-signin-button");
+                const target = document.querySelector("#jgl-google-signin-button");
                 if (!target) {
                     reject(new Error("A área do botão Google não está disponível. Feche e abra a janela de login novamente."));
                     return;
                 }
+                initializeGoogle(current.googleClientId, target);
                 // O Google injeta o iframe de forma assíncrona; não exigir que ele exista imediatamente.
                 resolve();
             });
         });
     }
 
-    function initializeGoogle(clientId) {
-        const target = document.querySelector("#google-signin-button");
+    function initializeGoogle(clientId, target) {
+        target = target || document.querySelector("#google-signin-button");
         if (!target || !window.google || !window.google.accounts || !window.google.accounts.id || target.dataset.ready) return;
         window.google.accounts.id.initialize({
             client_id: clientId,
@@ -138,7 +139,7 @@
         const googleArea = document.querySelector("#save-cloud-google");
         if (googleArea) {
             if (!current.googleConfigured) googleArea.innerHTML = '<p class="save-cloud-note">Login Google aguardando configuração do administrador.</p>';
-            else { googleArea.innerHTML = '<div id="google-signin-button"></div>'; loadGoogleIdentity(current.googleClientId); }
+            else { googleArea.innerHTML = '<div id="google-signin-button"></div>'; loadGoogleIdentity(current.googleClientId, null, googleArea.querySelector("#google-signin-button")); }
         }
         const exportButton = document.querySelector("#save-cloud-export");
         if (exportButton) {
