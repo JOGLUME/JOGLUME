@@ -38,6 +38,7 @@ def init():
             CREATE TABLE IF NOT EXISTS global_settings (
                 key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS auth_attempts (key TEXT PRIMARY KEY, attempts INTEGER NOT NULL, window_start INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS global_announcements (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
                 message TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1,
@@ -141,11 +142,22 @@ def handle(handler, method, path):
                            (uid,email,email,email.split("@")[0][:120],now,password_hash(password),now))
                 audit(db,uid,"account.register",uid,{"provider":"email"})
             else:
+                ip = handler.client_address[0] if handler.client_address else "unknown"
+                attempt_key = hashlib.sha256((email + "|" + ip).encode()).hexdigest()
+                now = int(time.time())
+                attempt = db.execute("SELECT attempts,window_start FROM auth_attempts WHERE key=?",(attempt_key,)).fetchone()
+                if attempt and now - attempt["window_start"] < 900 and attempt["attempts"] >= 10:
+                    return send(handler, {"error":"Muitas tentativas. Aguarde 15 minutos e tente novamente."}, 429)
                 row = db.execute("SELECT * FROM users WHERE lower(email)=? AND provider='email'",(email,)).fetchone()
                 if not row or not row["password_hash"] or not verify_password(password,row["password_hash"]):
+                    if attempt and now - attempt["window_start"] < 900:
+                        db.execute("UPDATE auth_attempts SET attempts=attempts+1 WHERE key=?",(attempt_key,))
+                    else:
+                        db.execute("INSERT INTO auth_attempts(key,attempts,window_start) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET attempts=1,window_start=excluded.window_start",(attempt_key,now))
                     return send(handler, {"error":"E-mail ou senha incorretos."}, 401)
+                db.execute("DELETE FROM auth_attempts WHERE key=?",(attempt_key,))
                 uid = row["id"]
-                db.execute("UPDATE users SET last_login=? WHERE id=?",(int(time.time()),uid))
+                db.execute("UPDATE users SET last_login=? WHERE id=?",(now,uid))
             return send(handler, {"signedIn":True,"role":"user"}, cookie=cookie_for(db,uid))
         if method == "POST" and path == "/api/account/logout":
             return send(handler, {"signedOut":True}, clear=True)
