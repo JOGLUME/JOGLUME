@@ -32,3 +32,64 @@
 .jgl-global-source small{display:block;color:#aeb1bf;margin-top:4px;overflow-wrap:anywhere}
 .jgl-global-source button{border:1px solid #75434b;background:#332127;color:#ffd9de;border-radius:7px;padding:7px 10px;cursor:pointer}
 #jgl-source-form{margin-bottom:18px}
+
+
+/* Conta Joglume: botão, login e estado autenticado */
+.admin-account-button{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  padding:0!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;position:relative;
+  border-radius:50%!important;overflow:visible!important;
+}
+.admin-account-button svg{display:block;width:20px;height:20px;margin:0;flex:0 0 20px}
+.admin-account-button[data-signed-in="true"]::after{
+  content:"";position:absolute;width:9px;height:9px;right:1px;bottom:1px;
+  border:2px solid var(--bg-color,#111);border-radius:50%;background:#39c982;
+}
+.jgl-dialog{width:min(430px,100%);padding:30px 30px 26px;background:linear-gradient(155deg,#1b1e2b 0%,#12141d 100%);border:1px solid #34394c;border-radius:22px}
+.jgl-dialog h2{font-size:22px;letter-spacing:-.45px;margin:5px 0 18px}
+.jgl-close{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#ffffff0b;font-size:24px}
+.jgl-auth-intro{text-align:center;padding:5px 8px 16px}
+.jgl-auth-mark{width:58px;height:58px;margin:0 auto 13px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#7666ee,#5145ad);box-shadow:0 8px 26px #6254d044}
+.jgl-auth-mark svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jgl-auth-intro h3{font-size:19px;margin:0 0 6px;color:#fff}
+.jgl-auth-intro p{font-size:13px;line-height:1.5;color:#aeb3c5;margin:0 auto;max-width:310px}
+.jgl-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#0e1018;border:1px solid #292d3c;border-radius:12px;margin:8px 0 17px}
+.jgl-auth-tab{border:0;border-radius:9px;padding:10px;background:transparent;color:#aeb3c5;font-weight:600;cursor:pointer}
+.jgl-auth-tab.active{background:#292d40;color:#fff;box-shadow:0 2px 8px #0003}
+.jgl-dialog label{font-size:12px;font-weight:600;color:#c8ccda;margin:12px 0}
+.jgl-dialog input{height:45px;padding:0 13px;border:1px solid #34394a;border-radius:10px;background:#10121b;color:#fff;font-size:14px;outline:none}
+.jgl-dialog input:focus{border-color:#8878ff;box-shadow:0 0 0 3px #8878ff20}
+.jgl-submit{width:100%;height:46px;margin-top:8px;padding:0 15px;border:0;border-radius:11px;background:linear-gradient(100deg,#7665ed,#5c50c6);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.jgl-submit b{font-size:20px;font-weight:400}
+.jgl-submit:disabled,.jgl-google-button:disabled{opacity:.6;cursor:wait}
+.jgl-auth-divider{display:flex;align-items:center;gap:12px;margin:19px 0 14px;color:#858ba0;font-size:11px}
+.jgl-auth-divider:before,.jgl-auth-divider:after{content:"";height:1px;flex:1;background:#303445}
+.jgl-auth-google{border:0;margin:0;padding:0}
+.jgl-google-button{width:100%;height:45px;border:1px solid #3b4052;border-radius:11px;background:#202330;color:#f3f4f8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.jgl-google-g{font-size:18px;font-weight:800;color:#fff;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 70%,#ea4335 70% 86%,#4285f4 86%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.jgl-google-rendered{min-height:44px;display:flex;justify-content:center;overflow:hidden}
+.jgl-auth-footnote{display:block;text-align:center;margin-top:16px;color:#858ba0!important;font-size:11px!important}
+.jgl-feedback{margin:8px 0;min-height:0}
+.jgl-feedback-error{color:#ffaaa9;font-size:12px;line-height:1.45}
+.jgl-feedback-success{color:#80ddb0;font-size:12px}
+.jgl-profile{display:flex;align-items:center;gap:15px;padding:17px;background:linear-gradient(120deg,#25283a,#1d202d);border:1px solid #373c50;border-radius:16px}
+.jgl-profile-avatar{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#7969f2,#5145a8);color:#fff;font-size:25px;font-weight:750;text-transform:uppercase}
+.jgl-profile-copy{min-width:0}
+.jgl-online{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:1px;color:#7fe0ad}
+.jgl-online i{width:6px;height:6px;border-radius:50%;background:#52d18e;box-shadow:0 0 9px #52d18e88}
+.jgl-profile-copy h3{font-size:17px;margin:5px 0 3px;color:#fff;overflow-wrap:anywhere}
+.jgl-profile-copy p{font-size:12px;margin:0;color:#aeb3c5;overflow-wrap:anywhere}
+.jgl-profile-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.jgl-profile-details div{padding:13px;background:#ffffff07;border:1px solid #303446;border-radius:12px;min-width:0}
+.jgl-profile-details span,.jgl-profile-details strong{display:block}
+.jgl-profile-details span{font-size:10px;color:#8f96aa;margin-bottom:5px}
+.jgl-profile-details strong{font-size:12px;color:#e8eaf2;overflow-wrap:anywhere}
+.jgl-open-admin{width:100%;display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;padding:13px 14px;border:1px solid #514a82;border-radius:11px;background:#302b4c;color:#e7e2ff;font-weight:650;cursor:pointer}
+.jgl-open-admin span{font-size:18px}
+.jgl-logout{width:100%;height:43px;border:1px solid #54383e;border-radius:10px;background:#2a1d23;color:#ffb7bd;font-weight:650;cursor:pointer}
+.jgl-logout span{margin-right:7px}
+.jgl-logout:disabled{opacity:.6;cursor:wait}
+.jgl-spinner{width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;display:inline-block;animation:jgl-spin .7s linear infinite}
+@keyframes jgl-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.jgl-dialog{padding:25px 20px 21px}.admin-account-button{width:40px!important;height:40px!important;min-width:40px!important}}
