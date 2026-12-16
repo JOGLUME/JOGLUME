@@ -17,6 +17,8 @@ def init_social(db):
     CREATE TABLE IF NOT EXISTS social_voice_signals(id INTEGER PRIMARY KEY AUTOINCREMENT,room_id TEXT NOT NULL,sender_id TEXT NOT NULL,recipient_id TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,created_at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS social_voice_recent ON social_voice_signals(room_id,recipient_id,id);
     """)
+    columns={x["name"] for x in db.execute("PRAGMA table_info(social_conversations)").fetchall()}
+    if "description" not in columns: db.execute("ALTER TABLE social_conversations ADD COLUMN description TEXT NOT NULL DEFAULT ''")
     db.execute("CREATE INDEX IF NOT EXISTS social_presence_seen ON social_presence(last_seen)")
 
 def _user(db, uid):
@@ -62,11 +64,18 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
     if method=="POST" and path=="/api/social/friends/request":
         d=body(handler); target=str(d.get("userId") or "")
         if target==me or not _user(db,target) or _blocked(db,me,target):return send(handler,{"error":"Usuário indisponível."},400)
-        existing=db.execute("SELECT id,status FROM social_friendships WHERE (requester=? AND addressee=?) OR (requester=? AND addressee=?)",(me,target,target,me)).fetchone()
+        existing=db.execute("SELECT id,requester,addressee,status FROM social_friendships WHERE (requester=? AND addressee=?) OR (requester=? AND addressee=?)",(me,target,target,me)).fetchone()
         if existing:
             if existing["status"]=="accepted":return send(handler,{"error":"Vocês já são amigos."},409)
-            if existing["status"]=="pending":return send(handler,{"error":"Já existe uma solicitação pendente."},409)
+            if existing["status"]=="pending":
+                if existing["requester"]==target and existing["addressee"]==me:
+                    db.execute("UPDATE social_friendships SET status='accepted',updated_at=? WHERE id=?",(now,existing["id"]))
+                    db.execute("INSERT OR IGNORE INTO social_achievements(user_id,achievement,unlocked_at) VALUES(?,'Primeira amizade',?)",(me,now))
+                    return send(handler,{"ok":True,"acceptedReciprocal":True})
+                return send(handler,{"error":"Você já enviou uma solicitação para este jogador."},409)
             db.execute("DELETE FROM social_friendships WHERE id=?",(existing["id"],))
+        recent=db.execute("SELECT COUNT(*) n FROM social_friendships WHERE requester=? AND created_at>?",(me,now-60)).fetchone()["n"]
+        if recent>=20:return send(handler,{"error":"Você enviou muitas solicitações. Aguarde um minuto."},429)
         db.execute("INSERT INTO social_friendships(requester,addressee,status,created_at,updated_at) VALUES(?,?,'pending',?,?)",(me,target,now,now))
         return send(handler,{"ok":True})
     if method=="POST" and path=="/api/social/friends/respond":
@@ -113,7 +122,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         db.execute("INSERT INTO social_activities(user_id,kind,text,created_at) VALUES(?,?,?,?)",(me,"community","criou "+("a comunidade " if kind=="community" else "o grupo ")+title,now))
         return send(handler,{"ok":True,"groupId":cid,"inviteCode":cid})
     if method=="GET" and path=="/api/social/communities":
-        rows=db.execute("SELECT c.id,c.title,c.created_at,COUNT(m.user_id) members FROM social_conversations c LEFT JOIN social_conversation_members m ON m.conversation_id=c.id WHERE c.kind='community' GROUP BY c.id ORDER BY c.created_at DESC LIMIT 50").fetchall()
+        rows=db.execute("SELECT c.id,c.title,c.description,c.created_at,COUNT(m.user_id) members FROM social_conversations c LEFT JOIN social_conversation_members m ON m.conversation_id=c.id WHERE c.kind='community' GROUP BY c.id ORDER BY c.created_at DESC LIMIT 50").fetchall()
         return send(handler,{"communities":[dict(x) for x in rows]})
     if method=="POST" and path=="/api/social/groups/join":
         d=body(handler); cid=str(d.get("groupId") or "")
