@@ -133,6 +133,22 @@
     } catch(e){root.innerHTML='<p class="jgl-error">'+esc(e.message)+'</p>';}
   }
   window.addEventListener("joglume-account-changed",()=>refreshAccount().then(()=>{if(!document.getElementById("joglume-account-layer").classList.contains("hidden"))renderAccount();}));
-  document.addEventListener("DOMContentLoaded",async()=>{addShell();try{await refreshAccount();}catch(e){}});
+  async function loadPublicAnnouncements() {
+    try {
+      const response=await fetch("/api/announcements",{cache:"no-store"});
+      if(!response.ok)return;
+      const data=await response.json();
+      const items=data.announcements||[];
+      if(!items.length)return;
+      const top=document.querySelector(".main-content");
+      if(!top||document.getElementById("jgl-public-announcements"))return;
+      const banner=document.createElement("section");
+      banner.id="jgl-public-announcements";
+      banner.className="jgl-public-announcements";
+      banner.innerHTML='<strong>Comunicados do Joglume</strong>'+items.map(a=>'<article><b>'+esc(a.title)+'</b><p>'+esc(a.message)+'</p></article>').join("");
+      top.prepend(banner);
+    }catch(e){}
+  }
+  document.addEventListener("DOMContentLoaded",async()=>{addShell();try{await refreshAccount();await loadPublicAnnouncements();}catch(e){}});
   window.JoglumeAdmin={refresh:refreshAccount,open:openAccount};
 })();
