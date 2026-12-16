@@ -218,7 +218,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         result=[]
         for x in rows:
             item=dict(x)
-            item["read"]=bool(kind and kind["kind"]=="direct" and db.execute("SELECT 1 FROM social_message_reads WHERE message_id=? AND user_id!=? LIMIT 1",(x["id"],me)).fetchone())
+            item["read"]=bool(kind and kind["kind"]=="direct" and db.execute("SELECT 1 FROM social_message_reads r LEFT JOIN social_user_settings s ON s.user_id=r.user_id WHERE r.message_id=? AND r.user_id!=? AND COALESCE(s.read_receipts,1)=1 LIMIT 1",(x["id"],me)).fetchone())
             result.append(item)
         db.execute("UPDATE social_conversation_members SET last_read_at=? WHERE conversation_id=? AND user_id=?",(now,cid,me))
         return send(handler,{"messages":result})
