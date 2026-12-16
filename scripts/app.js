@@ -347,6 +347,8 @@ async function loadGameCover(game, cover, skipCache = false) {
         cover.insertBefore(image, placeholder);
     });
 
+    if (game.coverUrl && await showImage(game.coverUrl)) return;
+
     try {
         const candidate = await getManualCover(game);
         if (candidate && await showImage(candidate)) {
