@@ -913,6 +913,12 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/save-cloud/saves": return self.handle_save_list()
         if parsed.path == "/api/save-cloud/export": return self.handle_save_export()
         if parsed.path.startswith("/api/save-cloud/saves/") and parsed.path.endswith("/file"): return self.handle_save_file(parsed.path)
+        if parsed.path == "/api/global-sources":
+            import admin
+            admin.init()
+            with admin.connect() as db:
+                rows = db.execute("SELECT id,name,owner,repo,branch,path,platform,enabled,recursive,extensions FROM global_sources WHERE enabled=1 ORDER BY name COLLATE NOCASE").fetchall()
+                return self.send_json({"sources":[{**dict(row),"extensions":json.loads(row["extensions"] or "[]")} for row in rows]})
         if parsed.path == "/api/announcements":
             import admin
             admin.init()
