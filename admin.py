@@ -183,7 +183,8 @@ def send(handler, payload, status=200, cookie=None, clear=False):
         secure = "; Secure" if handler.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in handler.headers.get("Host", "") else ""
         handler.send_header("Set-Cookie", f"{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
     if clear:
-        handler.send_header("Set-Cookie", f"{COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
+        secure = "; Secure" if handler.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in handler.headers.get("Host", "") else ""
+        handler.send_header("Set-Cookie", f"{COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{secure}")
     handler.end_headers()
     handler.wfile.write(data)
 
