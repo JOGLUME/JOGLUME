@@ -2360,13 +2360,10 @@ body::after{content:var(--watermark-name);position:fixed;right:18px;bottom:12px;
 .navigation .nav-section:nth-of-type(2) {
     gap: 2px;
 }
-.navigation .nav-section:nth-of-type(2) .nav-title {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    background: #14151b;
+.navigation .nav-section:nth-of-type(2) > .nav-section-toggle {
+    position: static;
+    padding: 2px 12px 8px;
+    background: transparent !important;
 }
 .navigation .nav-section:nth-of-type(2) .nav-item {
     min-height: 34px;
