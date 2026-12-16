@@ -210,6 +210,8 @@ def handle(handler, method, path):
                 if attempt and now - attempt["window_start"] < 900 and attempt["attempts"] >= 10:
                     return send(handler, {"error":"Muitas tentativas. Aguarde 15 minutos e tente novamente."}, 429)
                 row = db.execute("SELECT * FROM users WHERE lower(email)=? AND provider='email'",(email,)).fetchone()
+                if row and row["suspended"]:
+                    return send(handler, {"error":"Esta conta está suspensa. Entre em contato com a equipe do Joglume."}, 403)
                 if not row or not row["password_hash"] or not verify_password(password,row["password_hash"]):
                     if attempt and now - attempt["window_start"] < 900:
                         db.execute("UPDATE auth_attempts SET attempts=attempts+1 WHERE key=?",(attempt_key,))
@@ -323,6 +325,7 @@ def handle(handler, method, path):
                     db.execute("UPDATE users SET role='user' WHERE id=?",(target,))
                 elif action=="suspend":
                     db.execute("UPDATE users SET suspended=1 WHERE id=?",(target,))
+                    db.execute("DELETE FROM auth_sessions WHERE user_id=?",(target,))
                 elif action=="reactivate":
                     db.execute("UPDATE users SET suspended=0 WHERE id=?",(target,))
                 elif action=="ban":
