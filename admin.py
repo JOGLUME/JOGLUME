@@ -198,7 +198,7 @@ def send(handler, payload, status=200, cookie=None, clear=False):
 
 def body(handler):
     length = int(handler.headers.get("Content-Length", "0"))
-    if length <= 0 or length > 400000: raise ValueError("Solicitação inválida.")
+    if length <= 0 or length > 500000: raise ValueError("Solicitação inválida.")
     data = json.loads(handler.rfile.read(length).decode("utf-8"))
     if not isinstance(data, dict): raise ValueError("Dados inválidos.")
     return data
