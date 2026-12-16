@@ -35,14 +35,30 @@
         return bytes < 1024 ? bytes + " B" : bytes < 1048576 ? (bytes / 1024).toFixed(1) + " KB" : (bytes / 1048576).toFixed(1) + " MB";
     }
 
-    function loadGoogleIdentity(clientId) {
-        if (window.google && window.google.accounts && window.google.accounts.id) return initializeGoogle(clientId);
+    function loadGoogleIdentity(clientId, onReady) {
+        if (window.google && window.google.accounts && window.google.accounts.id) { initializeGoogle(clientId); if (onReady) onReady(); return; }
         if (document.querySelector("script[data-google-identity]")) return;
         const script = document.createElement("script");
         script.src = "https://accounts.google.com/gsi/client";
         script.async = true; script.defer = true; script.dataset.googleIdentity = "true";
-        script.onload = () => initializeGoogle(clientId);
+        script.onload = () => { initializeGoogle(clientId); if (onReady) onReady(); };
         document.head.appendChild(script);
+    }
+
+    async function startGoogleLogin() {
+        const current = await getSession();
+        if (!current || !current.googleConfigured || !current.googleClientId) throw new Error("O login Google ainda não está configurado.");
+        const launch = () => {
+            if (!window.google || !window.google.accounts || !window.google.accounts.id) throw new Error("Não foi possível abrir o login Google.");
+            window.google.accounts.id.prompt(notification => {
+                if (notification && notification.isNotDisplayed && notification.isNotDisplayed()) {
+                    const status = document.querySelector("#save-cloud-status");
+                    if (status) status.textContent = "O Google não exibiu a janela automática. Use o botão Google na área de backup.";
+                }
+            });
+        };
+        if (window.google && window.google.accounts && window.google.accounts.id) { initializeGoogle(current.googleClientId); launch(); }
+        else loadGoogleIdentity(current.googleClientId, launch);
     }
 
     function initializeGoogle(clientId) {
@@ -142,6 +158,6 @@
         return id;
     }
 
-    window.JoglumeSaveCloud = { getSession, renderPanel, exportSaves, configureEmulator, gameId };
+    window.JoglumeSaveCloud = { getSession, renderPanel, exportSaves, configureEmulator, gameId, startGoogleLogin };
     document.addEventListener("DOMContentLoaded", renderPanel);
 })();
