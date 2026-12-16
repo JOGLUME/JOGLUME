@@ -130,7 +130,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         if not g:return send(handler,{"error":"Grupo não encontrado."},404)
         if g["kind"]=="group":
             invite=db.execute("SELECT id FROM social_group_invites WHERE conversation_id=? AND invitee_id=? AND status='pending'",(cid,me)).fetchone()
-            if not invite and not db.execute("SELECT 1 FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone():return send(handler,{"error":"Você precisa de um convite para entrar neste grupo."},403)
+            # O identificador aleatório do grupo também funciona como convite compartilhável.
             if invite:db.execute("UPDATE social_group_invites SET status='accepted' WHERE id=?",(invite["id"],))
         db.execute("INSERT OR IGNORE INTO social_conversation_members(conversation_id,user_id,role,joined_at) VALUES(?,?,'member',?)",(cid,me,now))
         return send(handler,{"ok":True})
