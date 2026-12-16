@@ -48,6 +48,8 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         friends=db.execute("""SELECT CASE WHEN f.requester=? THEN f.addressee ELSE f.requester END uid FROM social_friendships f WHERE (f.requester=? OR f.addressee=?) AND f.status='accepted' ORDER BY f.updated_at DESC""",(me,me,me)).fetchall()
         incoming=db.execute("SELECT id,requester,created_at FROM social_friendships WHERE addressee=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
         outgoing=db.execute("SELECT id,addressee,created_at FROM social_friendships WHERE requester=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
+        group_invites=db.execute("SELECT id,conversation_id,inviter_id,created_at FROM social_group_invites WHERE invitee_id=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
+        game_invites=db.execute("SELECT id,sender_id,game_id,game_name,created_at FROM social_game_invites WHERE receiver_id=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
         conv=db.execute("""SELECT c.id,c.kind,c.title,c.last_message_at,m.last_read_at FROM social_conversation_members m JOIN social_conversations c ON c.id=m.conversation_id WHERE m.user_id=? ORDER BY c.last_message_at DESC LIMIT 100""",(me,)).fetchall()
         conversations=[]
         for c in conv:
@@ -56,7 +58,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
             conversations.append({"id":c["id"],"kind":c["kind"],"title":c["title"],"members":[x for x in members if x],"last":dict(last) if last else None,"unread":db.execute("SELECT COUNT(*) n FROM social_messages WHERE conversation_id=? AND id>(SELECT COALESCE(MAX(id),0) FROM social_messages WHERE conversation_id=? AND created_at<=?) AND sender_id!=?",(c["id"],c["id"],c["last_read_at"],me)).fetchone()["n"]})
         groups=[x for x in conversations if x["kind"] in ("group","community")]
         activities=db.execute("SELECT a.id,a.kind,a.text,a.game_id,a.created_at,u.id user_id,u.display_name,u.avatar_data FROM social_activities a JOIN users u ON u.id=a.user_id WHERE a.user_id=? OR a.user_id IN (SELECT CASE WHEN requester=? THEN addressee ELSE requester END FROM social_friendships WHERE (requester=? OR addressee=?) AND status='accepted') ORDER BY a.id DESC LIMIT 40",(me,me,me,me)).fetchall()
-        return send(handler,{"me":_user(db,me),"friends":[_user(db,x["uid"]) for x in friends],"incoming":[{"id":x["id"],"user":_user(db,x["requester"]),"createdAt":x["created_at"]} for x in incoming],"outgoing":[{"id":x["id"],"user":_user(db,x["addressee"])} for x in outgoing],"conversations":conversations,"groups":groups,"activities":[dict(x) for x in activities],"blocked":[_user(db,x["blocked"]) for x in db.execute("SELECT blocked FROM social_blocks WHERE blocker=?",(me,)).fetchall()]})
+        return send(handler,{"me":_user(db,me),"friends":[_user(db,x["uid"]) for x in friends],"incoming":[{"id":x["id"],"user":_user(db,x["requester"]),"createdAt":x["created_at"]} for x in incoming],"outgoing":[{"id":x["id"],"user":_user(db,x["addressee"])} for x in outgoing],"groupInvites":[{"id":x["id"],"groupId":x["conversation_id"],"from":_user(db,x["inviter_id"]),"createdAt":x["created_at"]} for x in group_invites],"gameInvites":[{"id":x["id"],"from":_user(db,x["sender_id"]),"gameId":x["game_id"],"gameName":x["game_name"],"createdAt":x["created_at"]} for x in game_invites],"conversations":conversations,"groups":groups,"activities":[dict(x) for x in activities],"blocked":[_user(db,x["blocked"]) for x in db.execute("SELECT blocked FROM social_blocks WHERE blocker=?",(me,)).fetchall()]})
     if method=="POST" and path=="/api/social/friends/request":
         d=body(handler); target=str(d.get("userId") or "")
         if target==me or not _user(db,target) or _blocked(db,me,target):return send(handler,{"error":"Usuário indisponível."},400)
@@ -71,7 +73,9 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         d=body(handler); fid=int(d.get("requestId") or 0); action=d.get("action")
         row=db.execute("SELECT * FROM social_friendships WHERE id=? AND addressee=? AND status='pending'",(fid,me)).fetchone()
         if not row:return send(handler,{"error":"Solicitação não encontrada."},404)
-        if action=="accept":db.execute("UPDATE social_friendships SET status='accepted',updated_at=? WHERE id=?",(now,fid))
+        if action=="accept":
+            db.execute("UPDATE social_friendships SET status='accepted',updated_at=? WHERE id=?",(now,fid))
+            db.execute("INSERT OR IGNORE INTO social_achievements(user_id,achievement,unlocked_at) VALUES(?,'Primeira amizade',?)",(me,now))
         elif action=="reject":db.execute("DELETE FROM social_friendships WHERE id=?",(fid,))
         else:return send(handler,{"error":"Ação inválida."},400)
         return send(handler,{"ok":True})
@@ -134,6 +138,23 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         if not owner or owner["role"]!="owner" or target==me or action not in ("admin","member"):return send(handler,{"error":"Somente o dono do grupo pode alterar cargos."},403)
         db.execute("UPDATE social_conversation_members SET role=? WHERE conversation_id=? AND user_id=?",(action,cid,target))
         return send(handler,{"ok":True})
+    if method=="POST" and path=="/api/social/groups/respond":
+        d=body(handler); iid=str(d.get("inviteId") or ""); action=d.get("action")
+        inv=db.execute("SELECT * FROM social_group_invites WHERE id=? AND invitee_id=? AND status='pending'",(iid,me)).fetchone()
+        if not inv:return send(handler,{"error":"Convite não encontrado."},404)
+        if action=="accept":
+            db.execute("UPDATE social_group_invites SET status='accepted' WHERE id=?",(iid,))
+            db.execute("INSERT OR IGNORE INTO social_conversation_members(conversation_id,user_id,role,joined_at) VALUES(?,?,'member',?)",(inv["conversation_id"],me,now))
+        elif action=="reject":db.execute("UPDATE social_group_invites SET status='rejected' WHERE id=?",(iid,))
+        else:return send(handler,{"error":"Ação inválida."},400)
+        return send(handler,{"ok":True})
+    if method=="POST" and path=="/api/social/game-invite/respond":
+        d=body(handler); iid=str(d.get("inviteId") or ""); action=d.get("action")
+        inv=db.execute("SELECT * FROM social_game_invites WHERE id=? AND receiver_id=? AND status='pending'",(iid,me)).fetchone()
+        if not inv:return send(handler,{"error":"Convite de jogo não encontrado."},404)
+        if action not in ("accept","reject"):return send(handler,{"error":"Ação inválida."},400)
+        db.execute("UPDATE social_game_invites SET status=? WHERE id=?",("accepted" if action=="accept" else "rejected",iid))
+        return send(handler,{"ok":True,"gameId":inv["game_id"],"gameName":inv["game_name"]})
     if method=="POST" and path=="/api/social/messages/send":
         d=body(handler); cid=str(d.get("conversationId") or ""); content=str(d.get("content") or "").strip()[:4000]; img=d.get("imageData")
         member=db.execute("SELECT 1 FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone()
@@ -146,6 +167,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         if not content and not img:return send(handler,{"error":"Escreva uma mensagem ou anexe uma imagem."},400)
         cur=db.execute("INSERT INTO social_messages(conversation_id,sender_id,content,image_data,created_at) VALUES(?,?,?,?,?)",(cid,me,content,img,now))
         db.execute("UPDATE social_conversations SET last_message_at=? WHERE id=?",(now,cid))
+        db.execute("INSERT OR IGNORE INTO social_achievements(user_id,achievement,unlocked_at) VALUES(?,'Primeira mensagem',?)",(me,now))
         return send(handler,{"ok":True,"messageId":cur.lastrowid})
     if method=="GET" and path=="/api/social/messages":
         import urllib.parse
