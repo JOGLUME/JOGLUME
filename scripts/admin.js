@@ -184,6 +184,7 @@
     } catch(e){root.innerHTML='<p class="jgl-error">'+esc(e.message)+'</p>';}
   }
   window.addEventListener("joglume-account-changed",()=>refreshAccount().then(()=>{if(!document.getElementById("joglume-account-layer").classList.contains("hidden"))renderAccount();}));
+  window.addEventListener("joglume-google-login-error",event=>{const message=event.detail?.message||"Não foi possível entrar com o Google.";if(!document.getElementById("joglume-account-layer")?.classList.contains("hidden"))renderAccount(message);});
   async function loadPublicAnnouncements() {
     try {
       const response=await fetch("/api/announcements",{cache:"no-store"});
