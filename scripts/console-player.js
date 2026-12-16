@@ -23,6 +23,7 @@ let activeGame = null;
 let activeObjectUrl = null;
 let loaderScript = null;
 let recentGames = readJSON(SYSTEM.recentKey, []);
+
 function readJSON(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
     catch { return fallback; }
@@ -136,10 +137,7 @@ function startEmulator(game) {
     window.EJS_backgroundColor = "#08090d";
     window.EJS_gameID = `flashmania-${SYSTEM.key}`;
     window.JoglumeSaveCloud?.configureEmulator(game, SYSTEM.key);
-    if (SYSTEM.key === "psp") {
-        // PPSSPP precisa de SharedArrayBuffer; mantenha as opções padrão do núcleo.
-        window.EJS_threads = true;
-    }
+    if (SYSTEM.key === "psp") window.EJS_threads = true;
     loaderScript = document.createElement("script");
     loaderScript.src = `${DATA_PATH}loader.js`;
     loaderScript.async = true;
@@ -192,7 +190,7 @@ function init() {
         $("#psp-isolation-warning").hidden = Boolean(window.crossOriginIsolated);
         if (!window.crossOriginIsolated) setStatus("SERVIDOR ESPECIAL NECESSÁRIO");
     }
-        renderSources(); renderLibrary(); renderRecent();
+    renderSources(); renderLibrary(); renderRecent();
     const resumeId = new URLSearchParams(location.search).get("resume");
     if (resumeId) {
         const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === SYSTEM.key);
