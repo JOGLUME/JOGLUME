@@ -260,6 +260,7 @@ def handle(handler, method, path):
                 db.execute("DELETE FROM auth_attempts WHERE key=?",(attempt_key,))
                 uid = row["id"]
                 db.execute("UPDATE users SET last_login=? WHERE id=?",(now,uid))
+                audit(db,uid,"account.login",uid,{"provider":"email"})
             # Transfere o progresso do visitante para a conta antes de criar a sessão.
             if guest_id:
                 merge_guest_saves(db, guest_id, uid)
