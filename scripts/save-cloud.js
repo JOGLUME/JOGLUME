@@ -59,6 +59,7 @@
                 const data = await result.json();
                 if (!result.ok) { const status = document.querySelector("#save-cloud-status"); if (status) status.textContent = data.error || "Falha no login Google."; return; }
                 ready = null; await renderPanel();
+                window.dispatchEvent(new CustomEvent('joglume-account-changed'));
             }
         });
         window.google.accounts.id.renderButton(target, { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", locale: "pt-BR" });
