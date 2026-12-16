@@ -65,6 +65,8 @@ def init():
                 updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL
             );
         """)
+        from social import init_social
+        init_social(db)
 
 def issue_session(db, user_id):
     now = int(time.time())
@@ -305,6 +307,9 @@ def handle(handler, method, path):
     with connect() as db:
         user = session_user(handler, db)
         role = role_for(user)
+        from social import handle_social
+        if path.startswith("/api/social/"):
+            return handle_social(handler,method,path,db,user,role,send,body,audit)
         if user and user["suspended"]:
             return send(handler, {"error":"Esta conta está suspensa."}, 403, clear=True)
         if method == "GET" and path == "/api/account/session":
