@@ -35,48 +35,93 @@
         return bytes < 1024 ? bytes + " B" : bytes < 1048576 ? (bytes / 1024).toFixed(1) + " KB" : (bytes / 1048576).toFixed(1) + " MB";
     }
 
+    let googleScriptPromise = null;
+
     function loadGoogleIdentity(clientId, onReady) {
-        if (window.google && window.google.accounts && window.google.accounts.id) { initializeGoogle(clientId); if (onReady) onReady(); return; }
-        if (document.querySelector("script[data-google-identity]")) return;
-        const script = document.createElement("script");
-        script.src = "https://accounts.google.com/gsi/client";
-        script.async = true; script.defer = true; script.dataset.googleIdentity = "true";
-        script.onload = () => { initializeGoogle(clientId); if (onReady) onReady(); };
-        document.head.appendChild(script);
+        const initialize = () => {
+            if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+                throw new Error("O serviço de login do Google não ficou disponível.");
+            }
+            initializeGoogle(clientId);
+            if (onReady) onReady();
+        };
+
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+            try { initialize(); } catch (error) { if (onReady) onReady(error); else throw error; }
+            return;
+        }
+
+        if (!googleScriptPromise) {
+            googleScriptPromise = new Promise((resolve, reject) => {
+                let script = document.querySelector("script[data-google-identity]");
+                if (!script) {
+                    script = document.createElement("script");
+                    script.src = "https://accounts.google.com/gsi/client";
+                    script.async = true;
+                    script.defer = true;
+                    script.dataset.googleIdentity = "true";
+                    document.head.appendChild(script);
+                }
+                script.addEventListener("load", resolve, { once: true });
+                script.addEventListener("error", () => reject(new Error("Não foi possível carregar o serviço de login do Google.")), { once: true });
+                if (window.google && window.google.accounts && window.google.accounts.id) resolve();
+            }).catch(error => {
+                googleScriptPromise = null;
+                throw error;
+            });
+        }
+
+        googleScriptPromise.then(initialize).catch(error => {
+            if (onReady) onReady(error);
+            else console.error(error);
+        });
     }
 
     async function startGoogleLogin() {
-        const current = await getSession();
-        if (!current || !current.googleConfigured || !current.googleClientId) throw new Error("O login Google ainda não está configurado.");
-        const launch = () => {
-            if (!window.google || !window.google.accounts || !window.google.accounts.id) throw new Error("Não foi possível carregar o serviço de login do Google.");
-            const target = document.querySelector("#google-signin-button");
-            if (!target) throw new Error("Área de login Google não encontrada.");
-            initializeGoogle(current.googleClientId);
-            if (!target.dataset.ready) throw new Error("Não foi possível preparar o botão oficial do Google.");
-        };
-        if (window.google && window.google.accounts && window.google.accounts.id) { initializeGoogle(current.googleClientId); launch(); }
-        else loadGoogleIdentity(current.googleClientId, launch);
+        const response = await fetch(API + "/session", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error("Não foi possível verificar a configuração do login Google.");
+        const current = await response.json();
+        session = current;
+        if (!current.googleConfigured || !current.googleClientId) throw new Error("O login Google ainda não está configurado.");
+        return new Promise((resolve, reject) => {
+            loadGoogleIdentity(current.googleClientId, error => {
+                if (error) { reject(error); return; }
+                const target = document.querySelector("#google-signin-button");
+                if (!target || !target.querySelector("iframe")) {
+                    reject(new Error("O botão oficial do Google não foi carregado. Tente novamente."));
+                    return;
+                }
+                resolve();
+            });
+        });
     }
 
     function initializeGoogle(clientId) {
         const target = document.querySelector("#google-signin-button");
         if (!target || !window.google || !window.google.accounts || !window.google.accounts.id || target.dataset.ready) return;
-        target.dataset.ready = "true";
         window.google.accounts.id.initialize({
             client_id: clientId,
             callback: async response => {
-                const result = await fetch(API + "/google", {
-                    method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ credential: response.credential })
-                });
-                const data = await result.json();
-                if (!result.ok) { const status = document.querySelector("#save-cloud-status"); if (status) status.textContent = data.error || "Falha no login Google."; return; }
-                ready = null; await renderPanel();
-                window.dispatchEvent(new CustomEvent('joglume-account-changed'));
+                try {
+                    const result = await fetch(API + "/google", {
+                        method: "POST", credentials: "same-origin", cache: "no-store",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ credential: response.credential })
+                    });
+                    const data = await result.json();
+                    if (!result.ok) throw new Error(data.error || "Falha no login Google.");
+                    ready = null;
+                    session = null;
+                    await renderPanel();
+                    window.dispatchEvent(new CustomEvent("joglume-account-changed"));
+                } catch (error) {
+                    const status = document.querySelector("#save-cloud-status");
+                    if (status) status.textContent = error.message || "Falha no login Google.";
+                }
             }
         });
         window.google.accounts.id.renderButton(target, { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", locale: "pt-BR" });
+        target.dataset.ready = "true";
     }
 
     async function renderPanel() {
