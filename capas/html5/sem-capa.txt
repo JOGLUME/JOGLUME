@@ -1,78 +1,110 @@
 # Jogos ainda sem capa verificada
+1 on 1 soccer
 1 on 1 tennis
 1.12
 1.12 WASM
 1.5
 1.8
 1.8 WASM
+10 minutes till dawn
+12 mini battles
 2048 cupcakes
 8 ball classic
 9007199254740992
+Alpha 1.2.6
+Beta 1.3
+Indev
 agar io lite
 ages of conflict
-Alpha 1.2.6
 bad parenting
 bad piggies
 bad time simulator
 baseball bros
 basket bros
-Beta 1.3
+big ice tower tiny square
 big neon tower tiny square
-bit planes
 bitlife
+blocky snakes
 bloons TD 2
+bob the robber
+bob the robber 2
 bow masters
 boxel rebound
+boxing random
+bubble shooter
 candy crush
 car drawing
 car king arena
 chess
 choppy orc
+circloO 2
+clash of vikings
 coreball
 crazy cattle 3D
+cut the rope
 cut the rope holiday gift
+death run 3D
+doodle jump
 drift hunters pro
 duck life 5
+earn to die
 earn to die 2
 escape road
 escape road 2
 evil glitch
 fancy pants adventure
 fancy pants adventure 2
-flood runner 2
-flood runner 3
+fireblob
+flappy bird
 flood runner 4
 fnaf
 fnaf 3
 fnaf 4
 fnaf sister location
+free rider 3
 funny battle
 funny battle 2
+geometry vibes
 gladi hoppers
 google baseball
+google dino
 granny 2
+hanger 2
+highway traffic
 ice dodo
 idle dice
-Indev
 kittytoy
+learn to fly 2
+madalin stunt cars 2
 melon playground
+minesweeper
 moto x3m 3
+moto x3m winter
 noob miner
-openTTD
 ovo 2
 ovo 3 dimensions
+pac man
 picos school
 pixel speedrun
+pou
+red ball 4 vol 1
+red ball 4 vol 2
+red ball 4 vol 3
 riddle school
+riddle school 2
 riddle school 4
 riddle transfer
-riddle transfer 2
+rooftop run
 run 2
-sand game
+slope
 slope 2 player
 sm 63
 sm 64
+snail bob 3
+snail bob 4
 snow rider
+soccer random
+state io
 subway surfers beijing
 subway surfers havana
 subway surfers san francisco
@@ -80,7 +112,16 @@ superhot
 tanuki sunset
 tetrominoes
 there is no g
+this is the only level
 time shooter 3
+vex 6
+vex 7
+vex x3m 2
 volley random
+wheely
+wheely 4
+wheely 5
+wheely 8
 worlds hardest game 2
 worlds hardest game 3
+zrist
