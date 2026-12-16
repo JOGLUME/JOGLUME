@@ -218,21 +218,35 @@ def self_test():
         try:
             now = int(time.time())
             account_id = "auth_test_" + secrets.token_hex(8)
+            admin_id = "auth_test_admin_" + secrets.token_hex(8)
+            suspended_id = "auth_test_suspended_" + secrets.token_hex(8)
             guest_id = "guest_auth_test_" + secrets.token_hex(8)
             db.execute("INSERT INTO users(id,provider,created_at) VALUES(?,'email',?)", (account_id, now))
+            db.execute("INSERT INTO users(id,provider,created_at,role) VALUES(?,'email',?,'admin')", (admin_id, now))
+            db.execute("INSERT INTO users(id,provider,created_at,suspended) VALUES(?,'email',?,1)", (suspended_id, now))
             db.execute("INSERT INTO users(id,provider,created_at) VALUES(?,'guest',?)", (guest_id, now))
-            token = issue_session(db, account_id)
 
             class TestHandler:
                 def __init__(self, authorization="", cookie=""):
                     self.headers = {"Authorization": authorization, "Cookie": cookie}
 
+            token = issue_session(db, account_id)
             authenticated = TestHandler("Bearer " + token)
             account = session_user(authenticated, db)
             if not account or account["id"] != account_id:
                 raise RuntimeError("A validação de sessão Bearer falhou.")
-            revoke_session(authenticated, db)
+            if role_for(db.execute("SELECT * FROM users WHERE id=?", (admin_id,)).fetchone()) != "admin":
+                raise RuntimeError("A identificação do administrador falhou.")
+            suspended_token = issue_session(db, suspended_id)
+            if session_user(TestHandler("Bearer " + suspended_token), db):
+                raise RuntimeError("O bloqueio de conta suspensa falhou.")
+            db.execute("UPDATE auth_sessions SET expires_at=? WHERE token_hash=?",
+                       (now - 1, hashlib.sha256(token.encode()).hexdigest()))
             if session_user(authenticated, db):
+                raise RuntimeError("A expiração de sessão falhou.")
+            revoke_session(TestHandler("Bearer " + suspended_token), db)
+            if db.execute("SELECT 1 FROM auth_sessions WHERE token_hash=?",
+                          (hashlib.sha256(suspended_token.encode()).hexdigest(),)).fetchone():
                 raise RuntimeError("A revogação de sessão falhou.")
 
             secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()["value"]
@@ -243,9 +257,33 @@ def self_test():
             if guest_session_user_id(TestHandler(cookie=guest_cookie), db) != guest_id:
                 raise RuntimeError("A validação de sessão visitante falhou.")
 
+            db.execute("INSERT INTO saves(user_id,game_id,game_name,platform,filename,data,updated_at) VALUES(?,?,?,?,?,?,?)",
+                       (guest_id,"auth_test_game","Teste","test","test.sav",sqlite3.Binary(b"auth-test"),now))
+            db.execute("INSERT INTO save_versions(user_id,game_id,filename,data,created_at) VALUES(?,?,?,?,?)",
+                       (guest_id,"auth_test_game","test.sav",sqlite3.Binary(b"auth-version"),now))
+            merge_guest_saves(db, guest_id, account_id)
+            migrated = db.execute("SELECT data FROM saves WHERE user_id=? AND game_id=?",
+                                  (account_id,"auth_test_game")).fetchone()
+            version = db.execute("SELECT data FROM save_versions WHERE user_id=? AND game_id=?",
+                                 (account_id,"auth_test_game")).fetchone()
+            if not migrated or bytes(migrated["data"]) != b"auth-test" or not version:
+                raise RuntimeError("A migração dos saves do visitante falhou.")
+
             encoded = password_hash("JoglumeAuthSelfTest!2026")
             if not verify_password("JoglumeAuthSelfTest!2026", encoded):
                 raise RuntimeError("A verificação de senha falhou.")
+            if verify_password("senha-incorreta", encoded):
+                raise RuntimeError("A rejeição de senha incorreta falhou.")
+
+            owner_email = os.environ.get("OWNER_EMAIL", "").strip().lower()
+            if owner_email:
+                owner_id = "auth_test_owner_" + secrets.token_hex(8)
+                db.execute("INSERT INTO users(id,provider,email,created_at) VALUES(?,'google',?,?)",
+                           (owner_id,owner_email,now))
+                owner = db.execute("SELECT * FROM users WHERE id=?", (owner_id,)).fetchone()
+                if role_for(owner) != "owner":
+                    raise RuntimeError("A identificação do proprietário falhou.")
+
             db.execute("ROLLBACK TO joglume_auth_self_test")
             db.execute("RELEASE joglume_auth_self_test")
         except Exception:
