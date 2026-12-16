@@ -1345,6 +1345,8 @@ if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     import admin
     admin.init()
+    admin.self_test()
+    print("Autoteste de autenticação concluído: sessões, visitantes e senhas OK.", flush=True)
     print("Sistema de contas, permissões e sessões inicializado.", flush=True)
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
