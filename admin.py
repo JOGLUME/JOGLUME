@@ -170,7 +170,7 @@ def handle(handler, method, path):
                 db.execute("DELETE FROM auth_attempts WHERE key=?",(attempt_key,))
                 uid = row["id"]
                 db.execute("UPDATE users SET last_login=? WHERE id=?",(now,uid))
-            return send(handler, {"signedIn":True,"role":"user"}, cookie=cookie_for(db,uid))
+            # Confirme a gravação antes de enviar o cookie: a próxima requisição pode chegar em outra thread imediatamente.\n            db.commit()\n            return send(handler, {"signedIn":True,"role":"user"}, cookie=cookie_for(db,uid))
         if method == "POST" and path == "/api/account/logout":
             return send(handler, {"signedOut":True}, clear=True)
         if path.startswith("/api/admin/"):
