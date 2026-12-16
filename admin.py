@@ -121,6 +121,44 @@ def session_user(handler, db):
         print("[AUTH-TRACE] cookie_parse_error " + type(error).__name__, flush=True)
         return None
 
+def guest_session_user_id(handler, db):
+    jar = SimpleCookie()
+    try:
+        jar.load(handler.headers.get("Cookie", ""))
+        name = "joglume_guest_session"
+        if name not in jar:
+            return None
+        user_id, expires, signature = jar[name].value.rsplit(".", 2)
+        if not user_id.startswith("guest_") or not expires.isdigit() or int(expires) < int(time.time()):
+            return None
+        secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()
+        if not secret:
+            return None
+        payload = f"{user_id}.{expires}"
+        expected = hmac.new(secret["value"].encode(), payload.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, expected):
+            return None
+        row = db.execute("SELECT id FROM users WHERE id=? AND provider='guest'", (user_id,)).fetchone()
+        return row["id"] if row else None
+    except Exception:
+        return None
+
+def merge_guest_saves(db, guest_id, account_id):
+    if not guest_id or not guest_id.startswith("guest_") or guest_id == account_id:
+        return
+    rows = db.execute("SELECT * FROM saves WHERE user_id=?", (guest_id,)).fetchall()
+    for row in rows:
+        current = db.execute("SELECT updated_at FROM saves WHERE user_id=? AND game_id=?", (account_id, row["game_id"])).fetchone()
+        if not current or row["updated_at"] > current["updated_at"]:
+            db.execute("""INSERT INTO saves(user_id,game_id,game_name,platform,filename,data,updated_at)
+                VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id,game_id) DO UPDATE SET
+                game_name=excluded.game_name,platform=excluded.platform,filename=excluded.filename,
+                data=excluded.data,updated_at=excluded.updated_at""",
+                (account_id,row["game_id"],row["game_name"],row["platform"],row["filename"],row["data"],row["updated_at"]))
+    db.execute("INSERT INTO save_versions(user_id,game_id,filename,data,created_at) SELECT ?,game_id,filename,data,created_at FROM save_versions WHERE user_id=?",
+               (account_id,guest_id))
+    db.execute("DELETE FROM users WHERE id=?", (guest_id,))
+
 def role_for(user):
     if not user: return "guest"
     owner_email = os.environ.get("OWNER_EMAIL", "").strip().lower()
@@ -185,6 +223,7 @@ def handle(handler, method, path):
             if not user or user["provider"] == "guest": return send(handler, {"signedIn":False,"role":"guest"})
             return send(handler, {"signedIn":True,"userId":user["id"],"email":user["email"],"displayName":user["display_name"],"provider":user["provider"],"role":role})
         if method == "POST" and path in ("/api/account/register", "/api/account/login"):
+            guest_id = guest_session_user_id(handler, db)
             try: data = body(handler)
             except Exception as e: return send(handler, {"error":str(e)}, 400)
             email = str(data.get("email") or "").strip().lower()
@@ -221,6 +260,9 @@ def handle(handler, method, path):
                 db.execute("DELETE FROM auth_attempts WHERE key=?",(attempt_key,))
                 uid = row["id"]
                 db.execute("UPDATE users SET last_login=? WHERE id=?",(now,uid))
+            # Transfere o progresso do visitante para a conta antes de criar a sessão.
+            if guest_id:
+                merge_guest_saves(db, guest_id, uid)
             # Sessão opaca persistida no banco: não depende de o navegador aceitar cookies.
             db.commit()
             token = issue_session(db, uid)
