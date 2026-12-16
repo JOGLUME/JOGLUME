@@ -1251,13 +1251,15 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             import admin
             admin.init()
             with SAVE_DB_LOCK, save_db() as db:
-                db.execute("""INSERT INTO users(id, provider, provider_sub, email, display_name, created_at)
-                    VALUES(?, 'google', ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email=excluded.email, display_name=excluded.display_name""",
-                    (identity["id"], identity["sub"], identity["email"], identity["name"], now))
+                db.execute("""INSERT INTO users(id, provider, provider_sub, email, display_name, created_at, last_login)
+                    VALUES(?, 'google', ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET
+                    email=excluded.email, display_name=excluded.display_name, last_login=excluded.last_login""",
+                    (identity["id"], identity["sub"], identity["email"], identity["name"], now, now))
                 google_user = db.execute("SELECT suspended FROM users WHERE id=?", (identity["id"],)).fetchone()
                 if google_user and google_user["suspended"]:
                     raise ValueError("Esta conta está suspensa. Entre em contato com a equipe do Joglume.")
                 merge_guest_saves(db, guest_id, identity["id"])
+                admin.audit(db, identity["id"], "account.login", identity["id"], {"provider":"google"})
                 session_token = admin.issue_session(db, identity["id"])
             self._auth_cookie = make_session_cookie(identity["id"])
             return self.send_json({"signedIn": True, "identity": "google", "email": identity["email"],
