@@ -106,7 +106,7 @@
       button.disabled=true;button.innerHTML='<span class="jgl-spinner"></span> Conectando ao Google...';
       try{
         const target=root.querySelector("#jgl-google-login-target");
-        target.innerHTML='<div id="google-signin-button" class="jgl-google-rendered"></div>';
+        target.innerHTML='<div id="jgl-google-signin-button" class="jgl-google-rendered"></div>';
         await window.JoglumeSaveCloud.startGoogleLogin();
       }catch(err){renderAccount(err.message);}
     };
