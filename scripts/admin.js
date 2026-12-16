@@ -109,8 +109,9 @@
         if(!authResult.sessionToken) throw new Error("O servidor não retornou uma sessão segura. Tente novamente.");
         localStorage.setItem("joglume_auth_token",authResult.sessionToken);
         await refreshAccount(3);
-        if(!account?.signedIn) throw new Error(authMode==="login" ? "O login foi aceito, mas a sessão não foi reconhecida. Confira se os cookies estão habilitados e tente novamente." : "O cadastro foi recebido, mas a sessão não foi reconhecida. A conta pode ter sido criada; tente entrar pela aba Entrar antes de cadastrar novamente.");
+        if(!account?.signedIn) throw new Error(authMode==="login" ? "O servidor aceitou o login, mas não confirmou a sessão segura. Tente novamente." : "O cadastro foi recebido, mas a sessão não foi reconhecida. A conta pode ter sido criada; tente entrar pela aba Entrar antes de cadastrar novamente.");
         renderAccount(authMode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
+        window.dispatchEvent(new CustomEvent("joglume-account-changed"));
       }catch(err){renderAccount(err.message);}
     };
     window.JoglumeSaveCloud.startGoogleLogin().catch(err=>{
