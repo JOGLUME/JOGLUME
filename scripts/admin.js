@@ -83,9 +83,50 @@
       const [overview, users, announcements]=await Promise.all([request("/admin/overview"),request("/admin/users"),request("/admin/announcements")]);
       const owner=overview.role==="owner";
       root.innerHTML='<div class="jgl-metrics"><article><span>Contas cadastradas</span><strong>'+overview.metrics.users+'</strong></article><article><span>Ativas nos últimos 30 dias</span><strong>'+overview.metrics.active30d+'</strong></article><article><span>Saves na nuvem</span><strong>'+overview.metrics.saves+'</strong></article></div>'+
+      '<section class="jgl-admin-card"><h2>Catálogo global</h2><p>As alterações ficam compartilhadas com todos os usuários, sem misturar favoritos, histórico ou saves pessoais.</p><label>Jogo<select id="jgl-game-select"><option value="">Carregando biblioteca...</option></select></label><div class="jgl-catalog-fields"><label>Novo nome<input id="jgl-game-name" maxlength="200" placeholder="Manter nome atual"></label><label>URL da capa<input id="jgl-game-cover" type="url" maxlength="2000" placeholder="https://..."></label><label>Categoria<select id="jgl-game-category"><option value="">Manter atual</option><option value="acao">Ação</option><option value="aventura">Aventura</option><option value="mundo-aberto">Mundo aberto</option><option value="luta">Luta</option><option value="futebol">Futebol</option><option value="esportes">Esportes</option><option value="rpg">RPG</option><option value="corrida">Corrida</option><option value="tiro">Tiro</option><option value="dois-jogadores">2 jogadores</option><option value="plataforma">Plataforma</option><option value="terror">Terror</option><option value="estrategia">Estratégia</option><option value="puzzle">Puzzle</option><option value="simulacao">Simulação</option><option value="defesa">Defesa</option><option value="outros">Outros</option></select></label></div><label class="jgl-check"><input id="jgl-game-hidden" type="checkbox"> Ocultar jogo para todos</label><div class="jgl-actions"><button id="jgl-game-save" class="primary-button">Salvar alterações globais</button><button id="jgl-game-reset">Remover personalização</button></div><small id="jgl-game-status">Escolha um jogo para editar.</small></section>' +
       '<section class="jgl-admin-card"><h2>Usuários</h2><div class="jgl-table-wrap"><table><thead><tr><th>Conta</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>'+users.users.map(u=>'<tr><td><strong>'+esc(u.display_name||"Usuário")+'</strong><small>'+esc(u.email||"")+'</small></td><td>'+esc(u.role||"user")+'</td><td>'+(u.suspended?"Suspensa":"Ativa")+'</td><td>'+(owner?'<div class="jgl-actions">'+(u.role==="admin"?'<button data-user-action="demote" data-user="'+esc(u.id)+'">Rebaixar</button>':'<button data-user-action="promote" data-user="'+esc(u.id)+'">Tornar admin</button>')+(u.suspended?'<button data-user-action="reactivate" data-user="'+esc(u.id)+'">Reativar</button>':'<button data-user-action="suspend" data-user="'+esc(u.id)+'">Suspender</button>')+'</div>':'—')+'</td></tr>').join("")+'</tbody></table></div></section>'+
       (owner?'<section class="jgl-admin-card"><h2>Comunicado global</h2><form id="jgl-announcement-form"><label>Título<input name="title" maxlength="120" required></label><label>Mensagem<textarea name="message" maxlength="1000" required></textarea></label><button class="primary-button">Publicar aviso</button></form><div class="jgl-announcements">'+announcements.announcements.map(a=>'<article><strong>'+esc(a.title)+'</strong><p>'+esc(a.message)+'</p><button data-announcement-delete="'+a.id+'">Excluir</button></article>').join("")+'</div></section>':'')+
       '<section class="jgl-admin-card"><h2>Registro de atividades</h2><div class="jgl-audit-list">'+overview.audit.map(a=>'<div><strong>'+esc(a.action)+'</strong><span>'+esc(a.email||a.actor_id)+' · '+new Date(a.created_at*1000).toLocaleString("pt-BR")+'</span></div>').join("")+'</div></section>';
+      const gameSelect=root.querySelector("#jgl-game-select");
+      const localGames=window.JoglumeCatalogAdmin?.list?.() || [];
+      const overrideData=await request("/admin/games");
+      const overrideMap=new Map((overrideData.overrides||[]).map(item=>[String(item.game_id),item]));
+      gameSelect.innerHTML='<option value="">Selecione um jogo</option>'+localGames.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+' · '+esc(g.type)+'</option>').join("");
+      function fillGameEditor(){
+        const game=localGames.find(g=>String(g.id)===gameSelect.value);
+        const saved=overrideMap.get(String(gameSelect.value));
+        root.querySelector("#jgl-game-name").value=saved?.display_name||"";
+        root.querySelector("#jgl-game-cover").value=saved?.cover_url||game?.coverUrl||"";
+        root.querySelector("#jgl-game-category").value=saved?.category||"";
+        root.querySelector("#jgl-game-hidden").checked=Boolean(saved?.hidden);
+        root.querySelector("#jgl-game-status").textContent=game?("ID: "+game.id+" · "+game.type):"Escolha um jogo.";
+      }
+      gameSelect.onchange=fillGameEditor;
+      root.querySelector("#jgl-game-save").onclick=async()=>{
+        const game=localGames.find(g=>String(g.id)===gameSelect.value);
+        if(!game){alert("Selecione um jogo.");return;}
+        try{
+          await request("/admin/game",{method:"POST",body:JSON.stringify({
+            gameId:game.id,gameName:game.name,gameType:game.type,
+            displayName:root.querySelector("#jgl-game-name").value,
+            coverUrl:root.querySelector("#jgl-game-cover").value,
+            category:root.querySelector("#jgl-game-category").value,
+            hidden:root.querySelector("#jgl-game-hidden").checked
+          })});
+          root.querySelector("#jgl-game-status").textContent="Salvo para todos os usuários. Atualize a página para visualizar.";
+          loadAdmin();
+        }catch(err){alert(err.message);}
+      };
+      root.querySelector("#jgl-game-reset").onclick=async()=>{
+        const game=localGames.find(g=>String(g.id)===gameSelect.value);
+        if(!game)return;
+        try{
+          await request("/admin/game",{method:"POST",body:JSON.stringify({action:"delete",gameId:game.id,gameName:game.name,gameType:game.type})});
+          root.querySelector("#jgl-game-status").textContent="Personalização removida.";
+          loadAdmin();
+        }catch(err){alert(err.message);}
+      };
+      if(gameSelect.options.length>1){gameSelect.selectedIndex=1;fillGameEditor();}
       root.querySelectorAll("[data-user-action]").forEach(b=>b.onclick=async()=>{if(!confirm("Confirmar esta alteração?"))return;try{await request("/admin/user",{method:"POST",body:JSON.stringify({userId:b.dataset.user,action:b.dataset.userAction})});loadAdmin();}catch(e){alert(e.message);}});
       root.querySelector("#jgl-announcement-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await request("/admin/announcement",{method:"POST",body:JSON.stringify({title:f.get("title"),message:f.get("message")})});loadAdmin();}catch(err){alert(err.message);}});
       root.querySelectorAll("[data-announcement-delete]").forEach(b=>b.onclick=async()=>{try{await request("/admin/announcement/delete",{method:"POST",body:JSON.stringify({id:Number(b.dataset.announcementDelete)})});loadAdmin();}catch(e){alert(e.message);}});
