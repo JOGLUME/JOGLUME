@@ -80,7 +80,7 @@
       root.innerHTML='<div class="jgl-profile"><div class="jgl-profile-avatar">'+esc(initial)+'</div><div class="jgl-profile-copy"><span class="jgl-online"><i></i> CONECTADO</span><h3>'+esc(account.displayName||"Usuário Joglume")+'</h3><p>'+esc(account.email||"")+'</p></div></div><div class="jgl-profile-details"><div><span>Tipo de conta</span><strong>'+esc(role)+'</strong></div><div><span>Login</span><strong>'+esc(account.provider==="google"?"Google":"E-mail e senha")+'</strong></div></div>'+(account.role==="owner"||account.role==="admin"?'<button class="jgl-open-admin" id="jgl-open-admin">Abrir painel administrativo <span>→</span></button>':'')+'<p class="jgl-feedback jgl-feedback-success">'+esc(message)+'</p><button class="jgl-logout" id="jgl-logout"><span>↪</span> Sair da conta</button>';
       root.querySelector("#jgl-logout").onclick=async()=>{
         const button=root.querySelector("#jgl-logout");button.disabled=true;
-        try{await request("/account/logout",{method:"POST",body:"{}"});localStorage.removeItem("joglume_auth_token");account={signedIn:false,role:"guest"};await refreshAccount();renderAccount("Você saiu da conta.");}
+        try{await request("/account/logout",{method:"POST",body:"{}"});localStorage.removeItem("joglume_auth_token");account={signedIn:false,role:"guest"};await refreshAccount();renderAccount("Você saiu da conta.");window.dispatchEvent(new CustomEvent("joglume-account-changed"));}
         catch(err){button.disabled=false;renderAccount(err.message);}
       };
       root.querySelector("#jgl-open-admin")?.addEventListener("click",()=>{layer.classList.add("hidden");setPage("admin");});
