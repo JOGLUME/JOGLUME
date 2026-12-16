@@ -10,6 +10,8 @@ def init_social(db):
     CREATE TABLE IF NOT EXISTS social_conversation_members(conversation_id TEXT NOT NULL,user_id TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'member',joined_at INTEGER NOT NULL,last_read_at INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(conversation_id,user_id));
     CREATE TABLE IF NOT EXISTS social_messages(id INTEGER PRIMARY KEY AUTOINCREMENT,conversation_id TEXT NOT NULL,sender_id TEXT NOT NULL,content TEXT NOT NULL DEFAULT '',image_data TEXT,created_at INTEGER NOT NULL,deleted INTEGER NOT NULL DEFAULT 0);
     CREATE INDEX IF NOT EXISTS social_messages_recent ON social_messages(conversation_id,id DESC);
+    CREATE TABLE IF NOT EXISTS social_message_reads(message_id INTEGER NOT NULL,user_id TEXT NOT NULL,read_at INTEGER NOT NULL,PRIMARY KEY(message_id,user_id));
+    CREATE TABLE IF NOT EXISTS social_user_settings(user_id TEXT PRIMARY KEY,read_receipts INTEGER NOT NULL DEFAULT 1);
     CREATE TABLE IF NOT EXISTS social_group_invites(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL,inviter_id TEXT NOT NULL,invitee_id TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',created_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS social_activities(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id TEXT NOT NULL,kind TEXT NOT NULL,text TEXT NOT NULL,game_id TEXT,created_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS social_game_invites(id TEXT PRIMARY KEY,sender_id TEXT NOT NULL,receiver_id TEXT NOT NULL,game_id TEXT NOT NULL,game_name TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'pending',created_at INTEGER NOT NULL);
@@ -24,8 +26,8 @@ def init_social(db):
 def _user(db, uid):
     r=db.execute("SELECT id,display_name,avatar_data FROM users WHERE id=? AND provider!='guest' AND suspended=0",(uid,)).fetchone()
     if not r:return None
-    p=db.execute("SELECT last_seen FROM social_presence WHERE user_id=?",(uid,)).fetchone()
-    return {"id":r["id"],"name":r["display_name"] or "Jogador","avatar":r["avatar_data"],"online":bool(p and int(time.time())-p["last_seen"]<90)}
+    p=db.execute("SELECT last_seen,status FROM social_presence WHERE user_id=?",(uid,)).fetchone()
+    return {"id":r["id"],"name":r["display_name"] or "Jogador","avatar":r["avatar_data"],"online":bool(p and p["status"]!="offline" and int(time.time())-p["last_seen"]<90),"presenceStatus":p["status"] if p else "offline"}
 
 def _blocked(db,a,b):
     return bool(db.execute("SELECT 1 FROM social_blocks WHERE (blocker=? AND blocked=?) OR (blocker=? AND blocked=?)",(a,b,b,a)).fetchone())
@@ -38,15 +40,22 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
     if not user or user["provider"]=="guest": return send(handler,{"error":"Entre na sua conta para usar os recursos sociais."},401)
     me=user["id"]; now=int(time.time())
     if method=="POST" and path=="/api/social/presence":
-        db.execute("INSERT INTO social_presence(user_id,last_seen,status) VALUES(?,?,'online') ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen,status='online'",(me,now))
-        return send(handler,{"ok":True})
+        d=body(handler); requested=str(d.get("status") or "")
+        current=db.execute("SELECT status FROM social_presence WHERE user_id=?",(me,)).fetchone()
+        presence=requested if requested in ("online","offline") else (current["status"] if current else "online")
+        db.execute("INSERT INTO social_presence(user_id,last_seen,status) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen,status=excluded.status",(me,now,presence))
+        return send(handler,{"ok":True,"status":presence})
+    if method=="POST" and path=="/api/social/settings":
+        d=body(handler); enabled=1 if d.get("readReceipts") is True else 0
+        db.execute("INSERT INTO social_user_settings(user_id,read_receipts) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET read_receipts=excluded.read_receipts",(me,enabled))
+        return send(handler,{"ok":True,"readReceipts":bool(enabled)})
     if method=="GET" and path=="/api/social/users":
         import urllib.parse
         q=urllib.parse.parse_qs(urllib.parse.urlparse(handler.path).query).get("q",[""])[0].strip()[:60]
         rows=db.execute("SELECT id FROM users WHERE provider!='guest' AND suspended=0 AND id!=? AND (display_name LIKE ? OR email LIKE ?) ORDER BY display_name COLLATE NOCASE LIMIT 20",(me,"%"+q+"%","%"+q+"%")).fetchall()
         return send(handler,{"users":[_user(db,x["id"]) for x in rows if not _blocked(db,me,x["id"])]})
     if method=="GET" and path=="/api/social/bootstrap":
-        db.execute("INSERT INTO social_presence(user_id,last_seen,status) VALUES(?,?,'online') ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen,status='online'",(me,now))
+        db.execute("INSERT INTO social_presence(user_id,last_seen,status) VALUES(?,?,'online') ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen",(me,now))
         friends=db.execute("""SELECT CASE WHEN f.requester=? THEN f.addressee ELSE f.requester END uid FROM social_friendships f WHERE (f.requester=? OR f.addressee=?) AND f.status='accepted' ORDER BY f.updated_at DESC""",(me,me,me)).fetchall()
         incoming=db.execute("SELECT id,requester,created_at FROM social_friendships WHERE addressee=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
         outgoing=db.execute("SELECT id,addressee,created_at FROM social_friendships WHERE requester=? AND status='pending' ORDER BY created_at DESC",(me,)).fetchall()
@@ -55,12 +64,13 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         conv=db.execute("""SELECT c.id,c.kind,c.title,c.last_message_at,m.last_read_at FROM social_conversation_members m JOIN social_conversations c ON c.id=m.conversation_id WHERE m.user_id=? ORDER BY c.last_message_at DESC LIMIT 100""",(me,)).fetchall()
         conversations=[]
         for c in conv:
-            last=db.execute("SELECT content,sender_id,created_at FROM social_messages WHERE conversation_id=? AND deleted=0 ORDER BY id DESC LIMIT 1",(c["id"],)).fetchone()
+            last=db.execute("SELECT id,content,sender_id,created_at FROM social_messages WHERE conversation_id=? AND deleted=0 ORDER BY id DESC LIMIT 1",(c["id"],)).fetchone()
             members=[_user(db,x["user_id"]) for x in _members(db,c["id"])]
             conversations.append({"id":c["id"],"kind":c["kind"],"title":c["title"],"members":[x for x in members if x],"last":dict(last) if last else None,"unread":db.execute("SELECT COUNT(*) n FROM social_messages WHERE conversation_id=? AND id>(SELECT COALESCE(MAX(id),0) FROM social_messages WHERE conversation_id=? AND created_at<=?) AND sender_id!=?",(c["id"],c["id"],c["last_read_at"],me)).fetchone()["n"]})
         groups=[x for x in conversations if x["kind"] in ("group","community")]
         activities=db.execute("SELECT a.id,a.kind,a.text,a.game_id,a.created_at,u.id user_id,u.display_name,u.avatar_data FROM social_activities a JOIN users u ON u.id=a.user_id WHERE a.user_id=? OR a.user_id IN (SELECT CASE WHEN requester=? THEN addressee ELSE requester END FROM social_friendships WHERE (requester=? OR addressee=?) AND status='accepted') ORDER BY a.id DESC LIMIT 40",(me,me,me,me)).fetchall()
-        return send(handler,{"me":_user(db,me),"friends":[_user(db,x["uid"]) for x in friends],"incoming":[{"id":x["id"],"user":_user(db,x["requester"]),"createdAt":x["created_at"]} for x in incoming],"outgoing":[{"id":x["id"],"user":_user(db,x["addressee"])} for x in outgoing],"groupInvites":[{"id":x["id"],"groupId":x["conversation_id"],"from":_user(db,x["inviter_id"]),"createdAt":x["created_at"]} for x in group_invites],"gameInvites":[{"id":x["id"],"from":_user(db,x["sender_id"]),"gameId":x["game_id"],"gameName":x["game_name"],"createdAt":x["created_at"]} for x in game_invites],"conversations":conversations,"groups":groups,"activities":[dict(x) for x in activities],"blocked":[_user(db,x["blocked"]) for x in db.execute("SELECT blocked FROM social_blocks WHERE blocker=?",(me,)).fetchall()]})
+        prefs=db.execute("SELECT read_receipts FROM social_user_settings WHERE user_id=?",(me,)).fetchone()
+        return send(handler,{"settings":{"readReceipts":bool(prefs["read_receipts"]) if prefs else True},"me":_user(db,me),"friends":[_user(db,x["uid"]) for x in friends],"incoming":[{"id":x["id"],"user":_user(db,x["requester"]),"createdAt":x["created_at"]} for x in incoming],"outgoing":[{"id":x["id"],"user":_user(db,x["addressee"])} for x in outgoing],"groupInvites":[{"id":x["id"],"groupId":x["conversation_id"],"from":_user(db,x["inviter_id"]),"createdAt":x["created_at"]} for x in group_invites],"gameInvites":[{"id":x["id"],"from":_user(db,x["sender_id"]),"gameId":x["game_id"],"gameName":x["game_name"],"createdAt":x["created_at"]} for x in game_invites],"conversations":conversations,"groups":groups,"activities":[dict(x) for x in activities],"blocked":[_user(db,x["blocked"]) for x in db.execute("SELECT blocked FROM social_blocks WHERE blocker=?",(me,)).fetchall()]})
     if method=="POST" and path=="/api/social/friends/request":
         d=body(handler); target=str(d.get("userId") or "")
         if target==me or not _user(db,target) or _blocked(db,me,target):return send(handler,{"error":"Usuário indisponível."},400)
@@ -199,9 +209,19 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         import urllib.parse
         q=urllib.parse.parse_qs(urllib.parse.urlparse(handler.path).query); cid=(q.get("conversationId") or [""])[0]; after=int((q.get("after") or ["0"])[0])
         if not db.execute("SELECT 1 FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone():return send(handler,{"error":"Conversa indisponível."},403)
+        kind=db.execute("SELECT kind FROM social_conversations WHERE id=?",(cid,)).fetchone()
+        prefs=db.execute("SELECT read_receipts FROM social_user_settings WHERE user_id=?",(me,)).fetchone()
+        receipts=bool(prefs["read_receipts"]) if prefs else True
         rows=db.execute("SELECT id,sender_id,content,image_data,created_at FROM social_messages WHERE conversation_id=? AND id>? AND deleted=0 ORDER BY id ASC LIMIT 100",(cid,after)).fetchall()
+        if kind and kind["kind"]=="direct" and receipts:
+            db.executemany("INSERT OR IGNORE INTO social_message_reads(message_id,user_id,read_at) VALUES(?,?,?)",[(x["id"],me,now) for x in rows if x["sender_id"]!=me])
+        result=[]
+        for x in rows:
+            item=dict(x)
+            item["read"]=bool(kind and kind["kind"]=="direct" and db.execute("SELECT 1 FROM social_message_reads WHERE message_id=? AND user_id!=? LIMIT 1",(x["id"],me)).fetchone())
+            result.append(item)
         db.execute("UPDATE social_conversation_members SET last_read_at=? WHERE conversation_id=? AND user_id=?",(now,cid,me))
-        return send(handler,{"messages":[dict(x) for x in rows]})
+        return send(handler,{"messages":result})
     if method=="POST" and path=="/api/social/messages/delete":
         d=body(handler); mid=int(d.get("messageId") or 0)
         cur=db.execute("UPDATE social_messages SET deleted=1,content='',image_data=NULL WHERE id=? AND sender_id=?",(mid,me))
