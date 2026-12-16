@@ -148,8 +148,8 @@ def ensure_user(handler):
     account_id = read_cookie_user_id(handler, AUTH_COOKIE)
     if account_id:
         with SAVE_DB_LOCK, save_db() as db:
-            account = db.execute("SELECT id, provider FROM users WHERE id=?", (account_id,)).fetchone()
-        if account and account["provider"] != "guest":
+            account = db.execute("SELECT id, provider, suspended FROM users WHERE id=?", (account_id,)).fetchone()
+        if account and account["provider"] != "guest" and not account["suspended"]:
             return account_id
 
     user_id = read_session_cookie(handler)
