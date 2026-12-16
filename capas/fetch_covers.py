@@ -211,6 +211,60 @@ def put_file(path, content, sha, message):
     r.raise_for_status()
     return r.json()
 
+def wiki_game_images(games):
+    """Busca capas na Flash Gaming Wiki somente quando o título da página coincide exatamente."""
+    endpoint = "https://flashgaming.fandom.com/api.php"
+    pending = dict(games)
+    found = {}
+    params = {
+        "action": "query",
+        "generator": "allpages",
+        "gaplimit": "max",
+        "prop": "pageimages",
+        "piprop": "original|thumbnail",
+        "pithumbsize": "1000",
+        "format": "json",
+        "formatversion": "2",
+    }
+    continuation = {}
+    scanned = 0
+    while pending:
+        query = dict(params)
+        query.update(continuation)
+        try:
+            response = SESSION.get(endpoint, params=query, timeout=35)
+            response.raise_for_status()
+            data = response.json()
+        except Exception as exc:
+            print(f"Flash Gaming Wiki: consulta interrompida: {exc}")
+            break
+
+        for page in data.get("query", {}).get("pages", []):
+            scanned += 1
+            title = page.get("title", "")
+            slug = norm(title)
+            if slug not in pending:
+                continue
+            image = (page.get("original") or {}).get("source") or (page.get("thumbnail") or {}).get("source")
+            if not image or not image.startswith("https://"):
+                continue
+            try:
+                check = SESSION.get(image, stream=True, timeout=20)
+                content_type = check.headers.get("Content-Type", "").lower()
+                check.close()
+                if check.status_code == 200 and content_type.startswith("image/"):
+                    found[slug] = (pending.pop(slug), image)
+            except Exception:
+                continue
+
+        continuation = data.get("continue") or {}
+        if not continuation:
+            break
+
+    print(f"Flash Gaming Wiki: {len(found)} capas correspondentes verificadas ({scanned} páginas analisadas)")
+    return found
+
+
 def main():
     games_by_platform = source_games()
     summary = {}
