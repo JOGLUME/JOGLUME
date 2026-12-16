@@ -39,6 +39,13 @@ def init():
                 key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL
             );
             CREATE TABLE IF NOT EXISTS auth_attempts (key TEXT PRIMARY KEY, attempts INTEGER NOT NULL, window_start INTEGER NOT NULL);
+            CREATE TABLE IF NOT EXISTS auth_sessions (
+                token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL,
+                created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL,
+                FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+            );
+            CREATE INDEX IF NOT EXISTS auth_sessions_user ON auth_sessions(user_id);
+            CREATE INDEX IF NOT EXISTS auth_sessions_expiry ON auth_sessions(expires_at);
             CREATE TABLE IF NOT EXISTS global_announcements (
                 id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
                 message TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1,
@@ -58,7 +65,33 @@ def init():
             );
         """)
 
+def issue_session(db, user_id):
+    now = int(time.time())
+    db.execute("DELETE FROM auth_sessions WHERE expires_at<=?", (now,))
+    token = secrets.token_urlsafe(48)
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    db.execute("INSERT INTO auth_sessions(token_hash,user_id,created_at,expires_at) VALUES(?,?,?,?)",
+               (token_hash, user_id, now, now + 2592000))
+    return token
+
+def revoke_session(handler, db):
+    header = handler.headers.get("Authorization", "")
+    if header.startswith("Bearer "):
+        token_hash = hashlib.sha256(header[7:].strip().encode()).hexdigest()
+        db.execute("DELETE FROM auth_sessions WHERE token_hash=?", (token_hash,))
+
 def session_user(handler, db):
+    header = handler.headers.get("Authorization", "")
+    if header.startswith("Bearer "):
+        token = header[7:].strip()
+        if token:
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
+            session = db.execute("SELECT user_id,expires_at FROM auth_sessions WHERE token_hash=?", (token_hash,)).fetchone()
+            if session and session["expires_at"] >= int(time.time()):
+                row = db.execute("SELECT * FROM users WHERE id=?", (session["user_id"],)).fetchone()
+                if row and not row["suspended"]:
+                    return row
+            return None
     jar = SimpleCookie()
     raw_cookie = handler.headers.get("Cookie", "")
     try:
@@ -186,10 +219,18 @@ def handle(handler, method, path):
                 db.execute("DELETE FROM auth_attempts WHERE key=?",(attempt_key,))
                 uid = row["id"]
                 db.execute("UPDATE users SET last_login=? WHERE id=?",(now,uid))
-            # Confirme a gravação antes de enviar o cookie: a próxima requisição pode chegar em outra thread imediatamente.
+            # Sessão opaca persistida no banco: não depende de o navegador aceitar cookies.
             db.commit()
-            return send(handler, {"signedIn":True,"role":"user"}, cookie=cookie_for(db,uid))
+            token = issue_session(db, uid)
+            db.commit()
+            signed_user = db.execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone()
+            return send(handler, {"signedIn":True,"role":role_for(signed_user),"sessionToken":token,
+                                  "userId":uid,"email":signed_user["email"],
+                                  "displayName":signed_user["display_name"],"provider":signed_user["provider"]},
+                        cookie=cookie_for(db,uid))
         if method == "POST" and path == "/api/account/logout":
+            revoke_session(handler, db)
+            db.commit()
             return send(handler, {"signedOut":True}, clear=True)
         if path.startswith("/api/admin/"):
             if role not in ("owner","admin"):
