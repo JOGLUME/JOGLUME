@@ -60,16 +60,32 @@ def init():
 
 def session_user(handler, db):
     jar = SimpleCookie()
+    raw_cookie = handler.headers.get("Cookie", "")
     try:
-        jar.load(handler.headers.get("Cookie", ""))
+        jar.load(raw_cookie)
+        if COOKIE not in jar:
+            print("[AUTH-TRACE] cookie_missing", flush=True)
+            return None
         user_id, expires, signature = jar[COOKIE].value.rsplit(".", 2)
         row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
         secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()
+        if not secret:
+            print("[AUTH-TRACE] session_secret_missing", flush=True)
+            return None
         payload = f"{user_id}.{expires}"
         expected = hmac.new(secret["value"].encode(), payload.encode(), hashlib.sha256).hexdigest()
-        if not row or int(expires) < int(time.time()) or not hmac.compare_digest(signature, expected): return None
+        if not row:
+            print("[AUTH-TRACE] session_user_missing", flush=True)
+            return None
+        if int(expires) < int(time.time()):
+            print("[AUTH-TRACE] session_expired", flush=True)
+            return None
+        if not hmac.compare_digest(signature, expected):
+            print("[AUTH-TRACE] signature_mismatch", flush=True)
+            return None
         return row
-    except Exception:
+    except Exception as error:
+        print("[AUTH-TRACE] cookie_parse_error " + type(error).__name__, flush=True)
         return None
 
 def role_for(user):
