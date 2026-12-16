@@ -81,7 +81,7 @@
       return;
     }
     if(title) title.textContent="Acesse sua conta";
-    root.innerHTML='<div class="jgl-auth-intro"><div class="jgl-auth-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></div><h3>Bem-vindo ao Joglume</h3><p>Entre para manter seus dados e saves vinculados à sua conta.</p></div><p class="jgl-feedback jgl-feedback-error">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="jgl-auth-tab active" data-mode="login">Entrar</button><button class="jgl-auth-tab" data-mode="register">Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></label><button class="jgl-submit" type="submit"><span>Entrar</span><b>→</b></button></form><div class="jgl-auth-divider"><span>ou continue com</span></div><div class="jgl-auth-google"><div id="jgl-google-login-target"><button class="jgl-google-button" id="jgl-google-login" type="button"><span class="jgl-google-g">G</span> Continuar com Google</button></div></div><small class="jgl-auth-footnote">Cadastro imediato, sem confirmação de e-mail.</small>';
+    root.innerHTML='<div class="jgl-auth-intro"><div class="jgl-auth-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></div><h3>Bem-vindo ao Joglume</h3><p>Entre para manter seus dados e saves vinculados à sua conta.</p></div><p class="jgl-feedback jgl-feedback-error">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="jgl-auth-tab active" data-mode="login">Entrar</button><button class="jgl-auth-tab" data-mode="register">Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></label><button class="jgl-submit" type="submit"><span>Entrar</span><b>→</b></button></form><div class="jgl-auth-divider"><span>ou continue com</span></div><div class="jgl-auth-google"><div id="jgl-google-signin-button" class="jgl-google-rendered"></div></div><small class="jgl-auth-footnote">Cadastro imediato, sem confirmação de e-mail.</small>';
     let mode="login";
     root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
       mode=b.dataset.mode;
@@ -101,15 +101,10 @@
         renderAccount(mode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
       }catch(err){renderAccount(err.message);}
     };
-    root.querySelector("#jgl-google-login").onclick=async()=>{
-      const button=root.querySelector("#jgl-google-login");
-      button.disabled=true;button.innerHTML='<span class="jgl-spinner"></span> Conectando ao Google...';
-      try{
-        const target=root.querySelector("#jgl-google-login-target");
-        target.innerHTML='<div id="jgl-google-signin-button" class="jgl-google-rendered"></div>';
-        await window.JoglumeSaveCloud.startGoogleLogin();
-      }catch(err){renderAccount(err.message);}
-    };
+    window.JoglumeSaveCloud.startGoogleLogin().catch(err=>{
+      const target=root.querySelector("#jgl-google-signin-button");
+      if(target) target.innerHTML='<p class="jgl-feedback jgl-feedback-error">'+esc(err.message)+'</p>';
+    });
   }
 
   async function loadAdmin() {
