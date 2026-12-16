@@ -2385,3 +2385,35 @@ body::after{content:var(--watermark-name);position:fixed;right:18px;bottom:12px;
         padding-bottom: 5px;
     }
 }
+
+
+/* Seções recolhíveis da barra lateral */
+.nav-section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 12px 8px;
+    margin: 0 0 3px;
+    border: 0;
+    background: transparent;
+    color: #6f7280;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+.nav-section-toggle:hover { color: #f4f4f7; }
+.nav-section-label { width: auto !important; text-align: left !important; font-size: inherit !important; }
+.nav-section-chevron {
+    width: auto !important;
+    font-size: 15px !important;
+    line-height: 1;
+    transition: transform .18s ease;
+}
+.nav-section-toggle[aria-expanded="false"] .nav-section-chevron { transform: rotate(-90deg); }
+.nav-section-items { display: flex; flex-direction: column; gap: 5px; }
+.nav-section-items[hidden] { display: none !important; }
+.nav-section.is-collapsed { gap: 0; }
