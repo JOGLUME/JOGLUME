@@ -15,3 +15,10 @@
 .admin-account-button svg,.jgl-user-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .jgl-auth-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .jgl-user-icon{width:18px;height:18px}
+
+.jgl-catalog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jgl-check{display:flex!important;align-items:center;gap:10px!important}
+.jgl-check input{width:auto!important}
+.jgl-admin-card #jgl-game-reset{border:1px solid #414657;background:#242837;color:#e8e9ef;border-radius:8px;padding:10px 14px;cursor:pointer}
+.jgl-admin-card #jgl-game-save{padding:10px 14px}
+@media(max-width:700px){.jgl-catalog-fields{grid-template-columns:1fr}}
