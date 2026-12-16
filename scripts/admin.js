@@ -91,6 +91,7 @@
       root.querySelectorAll("[data-announcement-delete]").forEach(b=>b.onclick=async()=>{try{await request("/admin/announcement/delete",{method:"POST",body:JSON.stringify({id:Number(b.dataset.announcementDelete)})});loadAdmin();}catch(e){alert(e.message);}});
     } catch(e){root.innerHTML='<p class="jgl-error">'+esc(e.message)+'</p>';}
   }
+  window.addEventListener("joglume-account-changed",()=>refreshAccount().then(()=>{if(!document.getElementById("joglume-account-layer").classList.contains("hidden"))renderAccount();}));
   document.addEventListener("DOMContentLoaded",async()=>{addShell();try{await refreshAccount();}catch(e){}});
   window.JoglumeAdmin={refresh:refreshAccount,open:openAccount};
 })();
