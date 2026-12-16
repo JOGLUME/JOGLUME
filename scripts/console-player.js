@@ -23,13 +23,6 @@ let activeGame = null;
 let activeObjectUrl = null;
 let loaderScript = null;
 let recentGames = readJSON(SYSTEM.recentKey, []);
-const PSP_RESOLUTIONS = new Set(["480x272", "960x544", "1440x816", "1920x1088"]);
-const PSP_RESOLUTION_KEY = "joglume_psp_resolution_v1";
-function getPSPResolution() {
-    const saved = localStorage.getItem(PSP_RESOLUTION_KEY);
-    return PSP_RESOLUTIONS.has(saved) ? saved : "960x544";
-}
-
 function readJSON(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
     catch { return fallback; }
@@ -109,7 +102,7 @@ function stopEmulator(preserveUrl = null) {
     $("#game").innerHTML = "";
     if (activeObjectUrl && activeObjectUrl.startsWith("blob:") && activeObjectUrl !== preserveUrl) URL.revokeObjectURL(activeObjectUrl);
     activeObjectUrl = null;
-    ["EJS_player", "EJS_gameUrl", "EJS_core", "EJS_gameName", "EJS_pathtodata", "EJS_threads", "EJS_defaultOptions"].forEach(key => { window[key] = undefined; });
+    ["EJS_player", "EJS_gameUrl", "EJS_core", "EJS_gameName", "EJS_pathtodata", "EJS_threads"].forEach(key => { window[key] = undefined; });
 }
 function startEmulator(game) {
     if (!game || !game.url) return;
@@ -144,13 +137,8 @@ function startEmulator(game) {
     window.EJS_gameID = `flashmania-${SYSTEM.key}`;
     window.JoglumeSaveCloud?.configureEmulator(game, SYSTEM.key);
     if (SYSTEM.key === "psp") {
+        // PPSSPP precisa de SharedArrayBuffer; mantenha as opções padrão do núcleo.
         window.EJS_threads = true;
-        window.EJS_defaultOptions = {
-            ppsspp_internal_resolution: getPSPResolution(),
-            ppsspp_software_rendering: "disabled",
-            ppsspp_frameskip: "disabled",
-            ppsspp_cropto16x9: "enabled"
-        };
     }
     loaderScript = document.createElement("script");
     loaderScript.src = `${DATA_PATH}loader.js`;
@@ -201,26 +189,10 @@ function init() {
     $("#reset-game").addEventListener("click", () => { if (activeGame) startEmulator(activeGame); else toast("Carregue uma ROM primeiro.", true); });
     $("#clear-recent").addEventListener("click", () => { recentGames = []; localStorage.removeItem(SYSTEM.recentKey); renderRecent(); });
     if (SYSTEM.key === "psp") {
-        const resolutionSelect = $("#psp-resolution");
-        const resolutionStatus = $("#psp-resolution-status");
-        if (resolutionSelect) {
-            resolutionSelect.value = getPSPResolution();
-            const currentLabel = resolutionSelect.options[resolutionSelect.selectedIndex]?.textContent || "2×";
-            if (resolutionStatus) resolutionStatus.textContent = `Padrão atual: ${currentLabel}. A alteração exige reiniciar a emulação.`;
-            $("#psp-apply-resolution")?.addEventListener("click", () => {
-                const value = resolutionSelect.value;
-                if (!PSP_RESOLUTIONS.has(value)) return;
-                localStorage.setItem(PSP_RESOLUTION_KEY, value);
-                const optionLabel = resolutionSelect.options[resolutionSelect.selectedIndex]?.textContent || value;
-                if (resolutionStatus) resolutionStatus.textContent = `Qualidade salva: ${optionLabel}. ${activeGame ? "Reiniciando o jogo..." : "Será aplicada ao próximo jogo."}`;
-                if (activeGame) startEmulator(activeGame);
-                else toast("Qualidade salva. Ela será aplicada ao carregar o próximo jogo.");
-            });
-        }
         $("#psp-isolation-warning").hidden = Boolean(window.crossOriginIsolated);
         if (!window.crossOriginIsolated) setStatus("SERVIDOR ESPECIAL NECESSÁRIO");
     }
-    renderSources(); renderLibrary(); renderRecent();
+        renderSources(); renderLibrary(); renderRecent();
     const resumeId = new URLSearchParams(location.search).get("resume");
     if (resumeId) {
         const entry = window.JoglumeProgress?.getRecent().find(item => item.id === resumeId && item.platform === SYSTEM.key);
