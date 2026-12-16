@@ -1,0 +1,208 @@
+import os, re, json, time, hmac, hashlib, secrets, sqlite3
+from http.cookies import SimpleCookie
+from urllib.parse import urlparse
+
+def db_path():
+    configured = os.environ.get("SAVE_DB_PATH")
+    if configured: return configured
+    if os.path.isdir("/data") and os.access("/data", os.W_OK): return "/data/joglume-save-cloud.sqlite3"
+    return os.path.join(os.path.dirname(__file__), "data", "save-cloud.sqlite3")
+
+DB_PATH = db_path()
+COOKIE = "joglume_session"
+
+def connect():
+    db = sqlite3.connect(DB_PATH, timeout=20)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
+    return db
+
+def init():
+    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+    with connect() as db:
+        cols = {r["name"] for r in db.execute("PRAGMA table_info(users)")}
+        for name, definition in [
+            ("role", "TEXT NOT NULL DEFAULT 'user'"),
+            ("password_hash", "TEXT"),
+            ("suspended", "INTEGER NOT NULL DEFAULT 0"),
+            ("last_login", "INTEGER")
+        ]:
+            if name not in cols: db.execute(f"ALTER TABLE users ADD COLUMN {name} {definition}")
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS admin_audit (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, actor_id TEXT NOT NULL,
+                action TEXT NOT NULL, target_id TEXT, details TEXT NOT NULL DEFAULT '{}',
+                created_at INTEGER NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS admin_audit_recent ON admin_audit(created_at DESC);
+            CREATE TABLE IF NOT EXISTS global_settings (
+                key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS global_announcements (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
+                message TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1,
+                created_at INTEGER NOT NULL, created_by TEXT NOT NULL
+            );
+        """)
+
+def session_user(handler, db):
+    jar = SimpleCookie()
+    try:
+        jar.load(handler.headers.get("Cookie", ""))
+        user_id, expires, signature = jar[COOKIE].value.rsplit(".", 2)
+        row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+        secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()
+        payload = f"{user_id}.{expires}"
+        expected = hmac.new(secret["value"].encode(), payload.encode(), hashlib.sha256).hexdigest()
+        if not row or int(expires) < int(time.time()) or not hmac.compare_digest(signature, expected): return None
+        return row
+    except Exception:
+        return None
+
+def role_for(user):
+    if not user: return "guest"
+    owner_email = os.environ.get("OWNER_EMAIL", "").strip().lower()
+    if owner_email and user["provider"] == "google" and (user["email"] or "").strip().lower() == owner_email:
+        return "owner"
+    return user["role"] or "user"
+
+def cookie_for(db, user_id):
+    secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()["value"]
+    expires = int(time.time()) + 2592000
+    payload = f"{user_id}.{expires}"
+    sig = hmac.new(secret.encode(), payload.encode(), hashlib.sha256).hexdigest()
+    return f"{payload}.{sig}"
+
+def send(handler, payload, status=200, cookie=None, clear=False):
+    data = json.dumps(payload, ensure_ascii=False).encode()
+    handler.send_response(status)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Cache-Control", "no-store")
+    handler.send_header("Content-Length", str(len(data)))
+    if cookie:
+        secure = "; Secure" if handler.headers.get("X-Forwarded-Proto") == "https" or "up.railway.app" in handler.headers.get("Host", "") else ""
+        handler.send_header("Set-Cookie", f"{COOKIE}={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{secure}")
+    if clear:
+        handler.send_header("Set-Cookie", f"{COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
+    handler.end_headers()
+    handler.wfile.write(data)
+
+def body(handler):
+    length = int(handler.headers.get("Content-Length", "0"))
+    if length <= 0 or length > 30000: raise ValueError("Solicitação inválida.")
+    data = json.loads(handler.rfile.read(length).decode("utf-8"))
+    if not isinstance(data, dict): raise ValueError("Dados inválidos.")
+    return data
+
+def audit(db, actor, action, target=None, details=None):
+    db.execute("INSERT INTO admin_audit(actor_id,action,target_id,details,created_at) VALUES(?,?,?,?,?)",
+               (actor, action, target, json.dumps(details or {}, ensure_ascii=False), int(time.time())))
+
+def password_hash(password, salt=None):
+    salt = salt or secrets.token_bytes(16)
+    derived = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 310000)
+    return "pbkdf2$310000$" + salt.hex() + "$" + derived.hex()
+
+def verify_password(password, encoded):
+    try:
+        kind, rounds, salt, expected = encoded.split("$")
+        actual = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), int(rounds)).hex()
+        return kind == "pbkdf2" and hmac.compare_digest(actual, expected)
+    except Exception: return False
+
+def handle(handler, method, path):
+    init()
+    if not handler.headers.get("Origin") or urlparse(handler.headers.get("Origin")).netloc.lower() != handler.headers.get("Host", "").lower():
+        if method != "GET": return send(handler, {"error":"Origem não autorizada."}, 403)
+    with connect() as db:
+        user = session_user(handler, db)
+        role = role_for(user)
+        if user and user["suspended"]:
+            return send(handler, {"error":"Esta conta está suspensa."}, 403, clear=True)
+        if method == "GET" and path == "/api/account/session":
+            if not user: return send(handler, {"signedIn":False,"role":"guest"})
+            return send(handler, {"signedIn":True,"userId":user["id"],"email":user["email"],"displayName":user["display_name"],"provider":user["provider"],"role":role})
+        if method == "POST" and path in ("/api/account/register", "/api/account/login"):
+            try: data = body(handler)
+            except Exception as e: return send(handler, {"error":str(e)}, 400)
+            email = str(data.get("email") or "").strip().lower()
+            password = data.get("password")
+            if not re.fullmatch(r"[^\s@]{1,100}@[^\s@]{1,150}\.[^\s@]{2,30}", email) or not isinstance(password,str) or len(password) < 8 or len(password) > 200:
+                return send(handler, {"error":"Informe um e-mail válido e uma senha com pelo menos 8 caracteres."}, 400)
+            if email == os.environ.get("OWNER_EMAIL","").strip().lower():
+                return send(handler, {"error":"Esta conta principal deve entrar pelo Google."}, 403)
+            if path.endswith("register"):
+                if user and not user["id"].startswith("guest_"): return send(handler, {"error":"Saia da conta atual antes de criar outra."}, 409)
+                existing = db.execute("SELECT id FROM users WHERE lower(email)=? AND provider!='guest'",(email,)).fetchone()
+                if existing: return send(handler, {"error":"Já existe uma conta com este e-mail."}, 409)
+                uid = "email_" + secrets.token_urlsafe(24)
+                now = int(time.time())
+                db.execute("INSERT INTO users(id,provider,provider_sub,email,display_name,created_at,role,password_hash,last_login) VALUES(?,'email',?,?,?,?, 'user',?,?)",
+                           (uid,email,email,email.split("@")[0][:120],now,password_hash(password),now))
+                audit(db,uid,"account.register",uid,{"provider":"email"})
+            else:
+                row = db.execute("SELECT * FROM users WHERE lower(email)=? AND provider='email'",(email,)).fetchone()
+                if not row or not row["password_hash"] or not verify_password(password,row["password_hash"]):
+                    return send(handler, {"error":"E-mail ou senha incorretos."}, 401)
+                uid = row["id"]
+                db.execute("UPDATE users SET last_login=? WHERE id=?",(int(time.time()),uid))
+            return send(handler, {"signedIn":True,"role":"user"}, cookie=cookie_for(db,uid))
+        if method == "POST" and path == "/api/account/logout":
+            return send(handler, {"signedOut":True}, clear=True)
+        if path.startswith("/api/admin/"):
+            if role not in ("owner","admin"):
+                return send(handler, {"error":"Acesso restrito à equipe do Joglume."}, 403)
+            if method == "GET" and path == "/api/admin/overview":
+                users = db.execute("SELECT COUNT(*) n FROM users WHERE provider!='guest'").fetchone()["n"]
+                active = db.execute("SELECT COUNT(*) n FROM users WHERE last_login>=?",(int(time.time())-30*86400,)).fetchone()["n"]
+                saves = db.execute("SELECT COUNT(*) n FROM saves").fetchone()["n"]
+                logs = db.execute("SELECT a.*,u.email,u.display_name FROM admin_audit a LEFT JOIN users u ON u.id=a.actor_id ORDER BY a.created_at DESC LIMIT 30").fetchall()
+                return send(handler,{"role":role,"metrics":{"users":users,"active30d":active,"saves":saves},"audit":[dict(x) for x in logs]})
+            if method == "GET" and path == "/api/admin/users":
+                rows = db.execute("SELECT id,email,display_name,provider,role,suspended,created_at,last_login FROM users WHERE provider!='guest' ORDER BY created_at DESC LIMIT 500").fetchall()
+                return send(handler,{"users":[dict(x) for x in rows]})
+            if method == "POST" and path == "/api/admin/user":
+                if role != "owner": return send(handler,{"error":"Somente o dono pode alterar permissões."},403)
+                try: data=body(handler)
+                except Exception as e: return send(handler,{"error":str(e)},400)
+                target=str(data.get("userId") or "")
+                action=data.get("action")
+                target_user=db.execute("SELECT * FROM users WHERE id=?",(target,)).fetchone()
+                if not target_user: return send(handler,{"error":"Usuário não encontrado."},404)
+                if role_for(target_user)=="owner": return send(handler,{"error":"A conta do dono não pode ser modificada."},403)
+                if action=="promote":
+                    db.execute("UPDATE users SET role='admin' WHERE id=?",(target,))
+                elif action=="demote":
+                    db.execute("UPDATE users SET role='user' WHERE id=?",(target,))
+                elif action=="suspend":
+                    db.execute("UPDATE users SET suspended=1 WHERE id=?",(target,))
+                elif action=="reactivate":
+                    db.execute("UPDATE users SET suspended=0 WHERE id=?",(target,))
+                elif action=="ban":
+                    db.execute("DELETE FROM users WHERE id=?",(target,))
+                else: return send(handler,{"error":"Ação inválida."},400)
+                audit(db,user["id"],"user."+action,target,{"email":target_user["email"]})
+                return send(handler,{"ok":True})
+            if method == "POST" and path == "/api/admin/announcement":
+                if role != "owner": return send(handler,{"error":"Somente o dono pode publicar avisos."},403)
+                try: data=body(handler)
+                except Exception as e: return send(handler,{"error":str(e)},400)
+                title=str(data.get("title") or "").strip()[:120]
+                message=str(data.get("message") or "").strip()[:1000]
+                if not title or not message: return send(handler,{"error":"Preencha título e mensagem."},400)
+                db.execute("INSERT INTO global_announcements(title,message,created_at,created_by) VALUES(?,?,?,?)",(title,message,int(time.time()),user["id"]))
+                audit(db,user["id"],"announcement.create",None,{"title":title})
+                return send(handler,{"ok":True})
+            if method == "GET" and path == "/api/admin/announcements":
+                rows=db.execute("SELECT id,title,message,active,created_at FROM global_announcements ORDER BY id DESC LIMIT 50").fetchall()
+                return send(handler,{"announcements":[dict(x) for x in rows]})
+            if method == "POST" and path == "/api/admin/announcement/delete":
+                if role != "owner": return send(handler,{"error":"Somente o dono pode remover avisos."},403)
+                try: data=body(handler)
+                except Exception as e: return send(handler,{"error":str(e)},400)
+                aid=int(data.get("id") or 0)
+                db.execute("DELETE FROM global_announcements WHERE id=?",(aid,))
+                audit(db,user["id"],"announcement.delete",str(aid))
+                return send(handler,{"ok":True})
+            return send(handler,{"error":"Endpoint administrativo não encontrado."},404)
+    return False
