@@ -64,28 +64,54 @@
   }
   function renderAccount(message="") {
     const root=document.getElementById("jgl-account-content");
-    if(!root) return;
+    if(!root)return;
+    const layer=document.getElementById("joglume-account-layer");
+    const title=document.getElementById("jgl-account-title");
     if(account?.signedIn) {
-      root.innerHTML='<div class="jgl-account-card"><strong>'+esc(account.displayName||"Usuário")+'</strong><p>'+esc(account.email||"")+'</p><span class="jgl-role">'+esc(account.role==="owner"?"Dono do servidor":account.role==="admin"?"Administrador":"Usuário")+'</span></div><p class="jgl-feedback">'+esc(message)+'</p><button class="secondary-button" id="jgl-logout">Sair da conta</button>';
-      root.querySelector("#jgl-logout").onclick=async()=>{await request("/account/logout",{method:"POST",body:"{}"});account={signedIn:false};await refreshAccount();renderAccount("Você saiu da conta.");};
+      if(title) title.textContent="Sua conta";
+      const initial=String(account.displayName||account.email||"J").trim().charAt(0).toUpperCase();
+      const role=account.role==="owner"?"Proprietário":account.role==="admin"?"Administrador":"Membro";
+      root.innerHTML='<div class="jgl-profile"><div class="jgl-profile-avatar">'+esc(initial)+'</div><div class="jgl-profile-copy"><span class="jgl-online"><i></i> CONECTADO</span><h3>'+esc(account.displayName||"Usuário Joglume")+'</h3><p>'+esc(account.email||"")+'</p></div></div><div class="jgl-profile-details"><div><span>Tipo de conta</span><strong>'+esc(role)+'</strong></div><div><span>Login</span><strong>'+esc(account.provider==="google"?"Google":"E-mail e senha")+'</strong></div></div>'+(account.role==="owner"||account.role==="admin"?'<button class="jgl-open-admin" id="jgl-open-admin">Abrir painel administrativo <span>→</span></button>':'')+'<p class="jgl-feedback jgl-feedback-success">'+esc(message)+'</p><button class="jgl-logout" id="jgl-logout"><span>↪</span> Sair da conta</button>';
+      root.querySelector("#jgl-logout").onclick=async()=>{
+        const button=root.querySelector("#jgl-logout");button.disabled=true;
+        try{await request("/account/logout",{method:"POST",body:"{}"});account={signedIn:false,role:"guest"};await refreshAccount();renderAccount("Você saiu da conta.");}
+        catch(err){button.disabled=false;renderAccount(err.message);}
+      };
+      root.querySelector("#jgl-open-admin")?.addEventListener("click",()=>{layer.classList.add("hidden");setPage("admin");});
       return;
     }
-    root.innerHTML='<p class="jgl-feedback">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="secondary-button active" data-mode="login">Entrar</button><button class="secondary-button" data-mode="register"><svg class="jgl-user-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password"></label><button class="primary-button" type="submit">Entrar</button></form><div class="jgl-auth-google"><p>O dono do servidor deve entrar com a conta Google principal.</p><div id="jgl-google-login-target" class="jgl-google-login-target"><button class="secondary-button" id="jgl-google-login">Entrar com Google</button></div></div><small>Cadastro imediato, sem confirmação de e-mail. Use uma senha com pelo menos 8 caracteres.</small>';
+    if(title) title.textContent="Acesse sua conta";
+    root.innerHTML='<div class="jgl-auth-intro"><div class="jgl-auth-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></div><h3>Bem-vindo ao Joglume</h3><p>Entre para manter seus dados e saves vinculados à sua conta.</p></div><p class="jgl-feedback jgl-feedback-error">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="jgl-auth-tab active" data-mode="login">Entrar</button><button class="jgl-auth-tab" data-mode="register">Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></label><button class="jgl-submit" type="submit"><span>Entrar</span><b>→</b></button></form><div class="jgl-auth-divider"><span>ou continue com</span></div><div class="jgl-auth-google"><div id="jgl-google-login-target"><button class="jgl-google-button" id="jgl-google-login" type="button"><span class="jgl-google-g">G</span> Continuar com Google</button></div></div><small class="jgl-auth-footnote">Cadastro imediato, sem confirmação de e-mail.</small>';
     let mode="login";
-    root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));root.querySelector("#jgl-auth-form button[type=submit]").textContent=mode==="login"?"Entrar":"Criar conta";root.querySelector("#jgl-auth-form input[name=password]").autocomplete=mode==="login"?"current-password":"new-password";});
-    root.querySelector("#jgl-auth-form").onsubmit=async e=>{e.preventDefault();const form=new FormData(e.currentTarget);const button=e.currentTarget.querySelector("button");button.disabled=true;try{await request("/account/"+(mode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});await refreshAccount();renderAccount("Conta conectada.");}catch(err){renderAccount(err.message);}finally{button.disabled=false;}};
+    root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
+      mode=b.dataset.mode;
+      root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));
+      const submit=root.querySelector("#jgl-auth-form button[type=submit] span");
+      submit.textContent=mode==="login"?"Entrar":"Criar minha conta";
+      root.querySelector("#jgl-auth-form input[name=password]").autocomplete=mode==="login"?"current-password":"new-password";
+    });
+    root.querySelector("#jgl-auth-form").onsubmit=async e=>{
+      e.preventDefault();
+      const form=new FormData(e.currentTarget),button=e.currentTarget.querySelector("button");
+      button.disabled=true;button.querySelector("span").textContent=mode==="login"?"Entrando...":"Criando conta...";
+      try{
+        await request("/account/"+(mode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});
+        await refreshAccount();
+        if(!account?.signedIn) throw new Error("O servidor aceitou a solicitação, mas não confirmou sua sessão. Tente novamente.");
+        renderAccount(mode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
+      }catch(err){renderAccount(err.message);}
+    };
     root.querySelector("#jgl-google-login").onclick=async()=>{
       const button=root.querySelector("#jgl-google-login");
-      const target=root.querySelector("#jgl-google-login-target");
-      button.disabled=true;button.textContent="Carregando Google...";
-      try {
-        target.innerHTML='<div id="google-signin-button"></div>';
+      button.disabled=true;button.innerHTML='<span class="jgl-spinner"></span> Conectando ao Google...';
+      try{
+        const target=root.querySelector("#jgl-google-login-target");
+        target.innerHTML='<div id="google-signin-button" class="jgl-google-rendered"></div>';
         await window.JoglumeSaveCloud.startGoogleLogin();
-      } catch(err) {
-        renderAccount(err.message);
-      }
+      }catch(err){renderAccount(err.message);}
     };
   }
+
   async function loadAdmin() {
     const root=document.getElementById("jgl-admin-content"); if(!root)return;
     root.innerHTML="<p>Carregando informações...</p>";
