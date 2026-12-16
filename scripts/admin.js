@@ -1,0 +1,96 @@
+(() => {
+  const API = "/api";
+  let account = null;
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function request(path, options={}) {
+    const response = await fetch(API + path, {credentials:"same-origin", cache:"no-store", ...options,
+      headers:{"Content-Type":"application/json", ...(options.headers||{})}});
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || "Não foi possível concluir a operação.");
+    return data;
+  }
+  function addShell() {
+    const actions = document.querySelector(".topbar-actions");
+    if (actions && !document.getElementById("joglume-account-open")) {
+      const button = document.createElement("button");
+      button.id = "joglume-account-open"; button.className = "icon-button admin-account-button";
+      button.type = "button"; button.textContent = "Entrar"; button.addEventListener("click", openAccount);
+      actions.appendChild(button);
+    }
+    if (!document.getElementById("joglume-account-layer")) {
+      const layer = document.createElement("div");
+      layer.id = "joglume-account-layer"; layer.className = "jgl-layer hidden";
+      layer.innerHTML = '<section class="jgl-dialog" role="dialog" aria-modal="true" aria-labelledby="jgl-account-title"><button class="jgl-close" data-close>×</button><span class="section-subtitle">CONTA JOGLUME</span><h2 id="jgl-account-title">Entrar ou criar conta</h2><div id="jgl-account-content"></div></section>';
+      layer.addEventListener("click", e => { if(e.target===layer || e.target.closest("[data-close]")) layer.classList.add("hidden"); });
+      document.body.appendChild(layer);
+    }
+    if (!document.getElementById("jgl-admin-page")) {
+      const main = document.querySelector(".main-content");
+      if (!main) return;
+      const page = document.createElement("section");
+      page.id="jgl-admin-page"; page.className="page";
+      page.innerHTML = '<div class="page-header"><span class="section-subtitle">ÁREA RESTRITA</span><h1>Painel de administração</h1><p>Gerencie a comunidade e acompanhe a atividade do Joglume.</p></div><div id="jgl-admin-content" class="jgl-admin-grid"><p>Carregando painel...</p></div>';
+      main.appendChild(page);
+    }
+  }
+  function openAccount() {
+    const layer=document.getElementById("joglume-account-layer");
+    layer.classList.remove("hidden");
+    renderAccount();
+  }
+  function setPage(page) {
+    document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+    const target=document.getElementById(page==="admin"?"jgl-admin-page":"page-"+page);
+    if(target) target.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+    const crumb=document.getElementById("current-page-name");
+    if(crumb) crumb.textContent=page==="admin"?"Administração":"Conta";
+    if(page==="admin") loadAdmin();
+  }
+  async function refreshAccount() {
+    account=await request("/account/session");
+    const button=document.getElementById("joglume-account-open");
+    if(button) button.textContent=account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar";
+    let nav=document.getElementById("jgl-admin-nav");
+    if(account.signedIn && ["owner","admin"].includes(account.role)) {
+      if(!nav) {
+        nav=document.createElement("button"); nav.id="jgl-admin-nav"; nav.className="nav-item";
+        nav.innerHTML='<span>♛</span> Painel administrativo';
+        nav.addEventListener("click",()=>setPage("admin"));
+        const bottom=document.querySelector(".sidebar-bottom"); if(bottom) bottom.prepend(nav);
+      }
+      nav.style.display="";
+    } else if(nav) nav.remove();
+  }
+  function renderAccount(message="") {
+    const root=document.getElementById("jgl-account-content");
+    if(!root) return;
+    if(account?.signedIn) {
+      root.innerHTML='<div class="jgl-account-card"><strong>'+esc(account.displayName||"Usuário")+'</strong><p>'+esc(account.email||"")+'</p><span class="jgl-role">'+esc(account.role==="owner"?"Dono do servidor":account.role==="admin"?"Administrador":"Usuário")+'</span></div><p class="jgl-feedback">'+esc(message)+'</p><button class="secondary-button" id="jgl-logout">Sair da conta</button>';
+      root.querySelector("#jgl-logout").onclick=async()=>{await request("/account/logout",{method:"POST",body:"{}"});account={signedIn:false};await refreshAccount();renderAccount("Você saiu da conta.");};
+      return;
+    }
+    root.innerHTML='<p class="jgl-feedback">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="secondary-button active" data-mode="login">Entrar</button><button class="secondary-button" data-mode="register">Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password"></label><button class="primary-button" type="submit">Entrar</button></form><div class="jgl-auth-google"><p>O dono do servidor deve entrar com a conta Google principal.</p><button class="secondary-button" id="jgl-google-login">Entrar com Google</button></div><small>Cadastro imediato, sem confirmação de e-mail. Use uma senha com pelo menos 8 caracteres.</small>';
+    let mode="login";
+    root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));root.querySelector("#jgl-auth-form button[type=submit]").textContent=mode==="login"?"Entrar":"Criar conta";root.querySelector("#jgl-auth-form input[name=password]").autocomplete=mode==="login"?"current-password":"new-password";});
+    root.querySelector("#jgl-auth-form").onsubmit=async e=>{e.preventDefault();const form=new FormData(e.currentTarget);const button=e.currentTarget.querySelector("button");button.disabled=true;try{await request("/account/"+(mode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});await refreshAccount();renderAccount("Conta conectada.");}catch(err){renderAccount(err.message);}finally{button.disabled=false;}};
+    root.querySelector("#jgl-google-login").onclick=()=>{document.getElementById("joglume-account-layer").classList.add("hidden");const nav=document.querySelector('[data-page="backup"]');if(nav)nav.click();setTimeout(()=>document.querySelector("#save-cloud-google")?.scrollIntoView({behavior:"smooth",block:"center"}),350);};
+  }
+  async function loadAdmin() {
+    const root=document.getElementById("jgl-admin-content"); if(!root)return;
+    root.innerHTML="<p>Carregando informações...</p>";
+    try {
+      const [overview, users, announcements]=await Promise.all([request("/admin/overview"),request("/admin/users"),request("/admin/announcements")]);
+      const owner=overview.role==="owner";
+      root.innerHTML='<div class="jgl-metrics"><article><span>Contas cadastradas</span><strong>'+overview.metrics.users+'</strong></article><article><span>Ativas nos últimos 30 dias</span><strong>'+overview.metrics.active30d+'</strong></article><article><span>Saves na nuvem</span><strong>'+overview.metrics.saves+'</strong></article></div>'+
+      '<section class="jgl-admin-card"><h2>Usuários</h2><div class="jgl-table-wrap"><table><thead><tr><th>Conta</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>'+users.users.map(u=>'<tr><td><strong>'+esc(u.display_name||"Usuário")+'</strong><small>'+esc(u.email||"")+'</small></td><td>'+esc(u.role||"user")+'</td><td>'+(u.suspended?"Suspensa":"Ativa")+'</td><td>'+(owner?'<div class="jgl-actions">'+(u.role==="admin"?'<button data-user-action="demote" data-user="'+esc(u.id)+'">Rebaixar</button>':'<button data-user-action="promote" data-user="'+esc(u.id)+'">Tornar admin</button>')+(u.suspended?'<button data-user-action="reactivate" data-user="'+esc(u.id)+'">Reativar</button>':'<button data-user-action="suspend" data-user="'+esc(u.id)+'">Suspender</button>')+'</div>':'—')+'</td></tr>').join("")+'</tbody></table></div></section>'+
+      (owner?'<section class="jgl-admin-card"><h2>Comunicado global</h2><form id="jgl-announcement-form"><label>Título<input name="title" maxlength="120" required></label><label>Mensagem<textarea name="message" maxlength="1000" required></textarea></label><button class="primary-button">Publicar aviso</button></form><div class="jgl-announcements">'+announcements.announcements.map(a=>'<article><strong>'+esc(a.title)+'</strong><p>'+esc(a.message)+'</p><button data-announcement-delete="'+a.id+'">Excluir</button></article>').join("")+'</div></section>':'')+
+      '<section class="jgl-admin-card"><h2>Registro de atividades</h2><div class="jgl-audit-list">'+overview.audit.map(a=>'<div><strong>'+esc(a.action)+'</strong><span>'+esc(a.email||a.actor_id)+' · '+new Date(a.created_at*1000).toLocaleString("pt-BR")+'</span></div>').join("")+'</div></section>';
+      root.querySelectorAll("[data-user-action]").forEach(b=>b.onclick=async()=>{if(!confirm("Confirmar esta alteração?"))return;try{await request("/admin/user",{method:"POST",body:JSON.stringify({userId:b.dataset.user,action:b.dataset.userAction})});loadAdmin();}catch(e){alert(e.message);}});
+      root.querySelector("#jgl-announcement-form")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{await request("/admin/announcement",{method:"POST",body:JSON.stringify({title:f.get("title"),message:f.get("message")})});loadAdmin();}catch(err){alert(err.message);}});
+      root.querySelectorAll("[data-announcement-delete]").forEach(b=>b.onclick=async()=>{try{await request("/admin/announcement/delete",{method:"POST",body:JSON.stringify({id:Number(b.dataset.announcementDelete)})});loadAdmin();}catch(e){alert(e.message);}});
+    } catch(e){root.innerHTML='<p class="jgl-error">'+esc(e.message)+'</p>';}
+  }
+  document.addEventListener("DOMContentLoaded",async()=>{addShell();try{await refreshAccount();}catch(e){}});
+  window.JoglumeAdmin={refresh:refreshAccount,open:openAccount};
+})();
