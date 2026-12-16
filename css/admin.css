@@ -27,3 +27,8 @@
 .jgl-public-announcements>strong{display:block;margin-bottom:8px}
 .jgl-public-announcements article+article{border-top:1px solid #49415e;margin-top:10px;padding-top:10px}
 .jgl-public-announcements p{margin:5px 0 0;color:#c9c3dc;white-space:pre-wrap}
+
+.jgl-global-source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #343746}
+.jgl-global-source small{display:block;color:#aeb1bf;margin-top:4px;overflow-wrap:anywhere}
+.jgl-global-source button{border:1px solid #75434b;background:#332127;color:#ffd9de;border-radius:7px;padding:7px 10px;cursor:pointer}
+#jgl-source-form{margin-bottom:18px}
