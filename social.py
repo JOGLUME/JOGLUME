@@ -128,7 +128,9 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
     if method=="POST" and path=="/api/social/groups/invite":
         d=body(handler); cid=str(d.get("groupId") or ""); target=str(d.get("userId") or "")
         member=db.execute("SELECT role FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone()
-        if not member or member["role"] not in ("owner","admin") or not _user(db,target) or _blocked(db,me,target):return send(handler,{"error":"Você não pode convidar este usuário."},403)
+        target_row=db.execute("SELECT id FROM users WHERE provider!='guest' AND suspended=0 AND (id=? OR lower(display_name)=lower(?) OR lower(email)=lower(?))",(target,target,target)).fetchone()
+        target=target_row["id"] if target_row else ""
+        if not member or member["role"] not in ("owner","admin") or not target or not _user(db,target) or _blocked(db,me,target):return send(handler,{"error":"Você não pode convidar este usuário."},403)
         iid=secrets.token_urlsafe(18)
         db.execute("INSERT INTO social_group_invites(id,conversation_id,inviter_id,invitee_id,created_at) VALUES(?,?,?,?,?)",(iid,cid,me,target,now))
         return send(handler,{"ok":True,"inviteId":iid})
@@ -187,6 +189,8 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         return send(handler,{"ok":True})
     if method=="POST" and path=="/api/social/game-invite":
         d=body(handler); target=str(d.get("userId") or ""); gid=str(d.get("gameId") or "")[:200]; name=str(d.get("gameName") or "Jogo")[:120]
+        target_row=db.execute("SELECT id FROM users WHERE provider!='guest' AND suspended=0 AND (id=? OR lower(display_name)=lower(?) OR lower(email)=lower(?))",(target,target,target)).fetchone()
+        target=target_row["id"] if target_row else ""
         if not db.execute("SELECT 1 FROM social_friendships WHERE status='accepted' AND ((requester=? AND addressee=?) OR (requester=? AND addressee=?))",(me,target,target,me)).fetchone():return send(handler,{"error":"Convide apenas amigos."},403)
         iid=secrets.token_urlsafe(18); db.execute("INSERT INTO social_game_invites(id,sender_id,receiver_id,game_id,game_name,created_at) VALUES(?,?,?,?,?,?)",(iid,me,target,gid,name,now))
         return send(handler,{"ok":True,"inviteId":iid})
