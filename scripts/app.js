@@ -421,6 +421,7 @@ let currentGame = null;
 let currentCategory = "todos";
 let currentFilter = "todos";
 let currentSourceFilter = "todos";
+let currentLibrarySourceId = "todos";
 let selectedFile = null;
 let selectedConsole = "gba";
 let currentObjectURL = null;
@@ -1848,7 +1849,27 @@ function deleteSource(sourceId) {
     showToast("Fonte removida da biblioteca.");
 }
 
+function renderLibrarySourceOptions() {
+    const select = $("#library-source-select");
+    if (!select) return;
+
+    const previous = currentLibrarySourceId;
+    const options = ['<option value="todos">Pesquisar em todas as fontes</option>'];
+    sources.forEach(source => {
+        options.push(`<option value="${escapeHTML(source.id)}">${escapeHTML(source.name)}</option>`);
+    });
+    select.innerHTML = options.join("");
+
+    if (previous !== "todos" && sources.some(source => source.id === previous)) {
+        select.value = previous;
+    } else {
+        currentLibrarySourceId = "todos";
+        select.value = "todos";
+    }
+}
+
 function renderSourceManager() {
+    renderLibrarySourceOptions();
     const list = $("#source-list");
 
     if ($("#total-sources")) {
@@ -2003,6 +2024,10 @@ function getFilteredGames() {
 
     if (currentSourceFilter !== "todos") {
         list = list.filter(game => getGameOrigin(game) === currentSourceFilter);
+    }
+
+    if (currentLibrarySourceId !== "todos") {
+        list = list.filter(game => game.sourceId === currentLibrarySourceId);
     }
 
     const search = normalizeCoverName($("#search-input")?.value || "");
@@ -3093,6 +3118,13 @@ function initializeEvents() {
     $("#source-filter")?.addEventListener("change", event => {
         currentSourceFilter = event.target.value;
         renderGames($("#all-games"), getFilteredGames(), "Nenhum jogo encontrado.");
+    });
+
+    $("#library-source-select")?.addEventListener("change", event => {
+        currentLibrarySourceId = event.target.value;
+        renderGames($("#all-games"), getFilteredGames(), "Nenhum jogo encontrado.");
+        const filtered = getFilteredGames();
+        if ($("#library-game-count")) $("#library-game-count").textContent = `${filtered.length} jogos`;
     });
 
     $("#game-file")?.addEventListener("change", event => {
