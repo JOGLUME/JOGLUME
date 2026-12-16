@@ -913,6 +913,12 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/save-cloud/saves": return self.handle_save_list()
         if parsed.path == "/api/save-cloud/export": return self.handle_save_export()
         if parsed.path.startswith("/api/save-cloud/saves/") and parsed.path.endswith("/file"): return self.handle_save_file(parsed.path)
+        if parsed.path == "/api/catalog-overrides":
+            import admin
+            admin.init()
+            with admin.connect() as db:
+                rows = db.execute("SELECT game_id,display_name,cover_url,category,hidden FROM global_game_overrides").fetchall()
+                return self.send_json({"overrides":[dict(row) for row in rows]})
         if parsed.path == "/api/catalog":
             return self.send_json({"error": "Use POST para consultar o catálogo."}, 405)
         if parsed.path == "/api/covers":
