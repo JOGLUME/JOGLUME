@@ -3,6 +3,13 @@
     let session = null;
     let ready = null;
 
+    function apiFetch(url, options = {}) {
+        const headers = { ...(options.headers || {}) };
+        const token = localStorage.getItem("joglume_auth_token");
+        if (token) headers.Authorization = "Bearer " + token;
+        return fetch(url, { credentials: "same-origin", cache: "no-store", ...options, headers });
+    }
+
     function gameId(game, platform) {
         const source = String(game && (game.id || game.persistUrl || (game.url && !game.url.startsWith("blob:") ? game.url : "") || game.name) || "game");
         const input = String(platform || (game && game.type) || "unknown") + "|" + source;
@@ -13,13 +20,13 @@
 
     async function getSession() {
         if (ready) return ready;
-        ready = fetch(API + "/session", { credentials: "same-origin", cache: "no-store" })
+        ready = apiFetch(API + "/session", { credentials: "same-origin", cache: "no-store" })
             .then(response => response.json()).then(data => { session = data; return data; }).catch(() => null);
         return ready;
     }
 
     async function exportSaves() {
-        const response = await fetch(API + "/export", { credentials: "same-origin", cache: "no-store" });
+        const response = await apiFetch(API + "/export", { credentials: "same-origin", cache: "no-store" });
         if (!response.ok) throw new Error("Não foi possível exportar os saves.");
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement("a");
@@ -78,7 +85,7 @@
     }
 
     async function startGoogleLogin() {
-        const response = await fetch(API + "/session", { credentials: "same-origin", cache: "no-store" });
+        const response = await apiFetch(API + "/session", { credentials: "same-origin", cache: "no-store" });
         if (!response.ok) throw new Error("Não foi possível verificar a configuração do login Google.");
         const current = await response.json();
         session = current;
@@ -101,13 +108,15 @@
             client_id: clientId,
             callback: async response => {
                 try {
-                    const result = await fetch(API + "/google", {
+                    const result = await apiFetch(API + "/google", {
                         method: "POST", credentials: "same-origin", cache: "no-store",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ credential: response.credential })
                     });
                     const data = await result.json();
                     if (!result.ok) throw new Error(data.error || "Falha no login Google.");
+                    if (!data.sessionToken) throw new Error("O Google não retornou uma sessão segura.");
+                    localStorage.setItem("joglume_auth_token", data.sessionToken);
                     ready = null;
                     session = null;
                     await renderPanel();
@@ -149,7 +158,7 @@
         const list = document.querySelector("#save-cloud-list");
         if (list) {
             try {
-                const response = await fetch(API + "/saves", { credentials: "same-origin", cache: "no-store" });
+                const response = await apiFetch(API + "/saves", { credentials: "same-origin", cache: "no-store" });
                 const data = await response.json();
                 window.JoglumeProgress?.markSavesAvailable(data.saves || []);
                 list.innerHTML = data.saves && data.saves.length
@@ -166,7 +175,7 @@
         window.EJS_onSaveUpdate = async event => {
             if (!event || !event.save) return;
             try {
-                const response = await fetch(API + "/saves/" + id, {
+                const response = await apiFetch(API + "/saves/" + id, {
                     method: "PUT", credentials: "same-origin",
                     headers: { "Content-Type": "application/octet-stream", "X-Game-Name": encodeURIComponent((game && game.name) || "Jogo"), "X-Game-Platform": platform || (game && game.type) || "unknown", "X-Save-Filename": id + ".srm" },
                     body: event.save
@@ -184,7 +193,7 @@
             if (!manager || !manager.FS) return;
             emulator.pause();
             try {
-                const response = await fetch(API + "/saves/" + id + "/file", { credentials: "same-origin", cache: "no-store" });
+                const response = await apiFetch(API + "/saves/" + id + "/file", { credentials: "same-origin", cache: "no-store" });
                 if (response.ok) {
                     const bytes = new Uint8Array(await response.arrayBuffer());
                     const path = manager.getSaveFilePath && manager.getSaveFilePath();
@@ -202,5 +211,6 @@
     }
 
     window.JoglumeSaveCloud = { getSession, renderPanel, exportSaves, configureEmulator, gameId, startGoogleLogin };
+    window.addEventListener("joglume-account-changed", () => { ready = null; session = null; renderPanel(); });
     document.addEventListener("DOMContentLoaded", renderPanel);
 })();
