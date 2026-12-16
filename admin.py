@@ -121,7 +121,7 @@ def handle(handler, method, path):
         if user and user["suspended"]:
             return send(handler, {"error":"Esta conta está suspensa."}, 403, clear=True)
         if method == "GET" and path == "/api/account/session":
-            if not user: return send(handler, {"signedIn":False,"role":"guest"})
+            if not user or user["provider"] == "guest": return send(handler, {"signedIn":False,"role":"guest"})
             return send(handler, {"signedIn":True,"userId":user["id"],"email":user["email"],"displayName":user["display_name"],"provider":user["provider"],"role":role})
         if method == "POST" and path in ("/api/account/register", "/api/account/login"):
             try: data = body(handler)
