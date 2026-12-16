@@ -2012,7 +2012,7 @@ function renderGames(container, list, emptyMessage) {
 }
 
 function getFilteredGames() {
-    let list = [...games];
+    let list = games.filter(game => !game.adminHidden);
 
     if (currentCategory !== "todos") {
         list = list.filter(game => game.category === currentCategory);
@@ -3253,6 +3253,32 @@ async function rebuildLibraryFromSources() {
     return true;
 }
 
+async function applyGlobalCatalogOverrides() {
+    try {
+        const response = await fetch("/api/catalog-overrides", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        const overrides = new Map((data.overrides || []).map(item => [String(item.game_id), item]));
+        games.forEach(game => {
+            const override = overrides.get(String(game.id));
+            if (!override) return;
+            if (override.display_name) game.name = override.display_name;
+            if (override.cover_url) game.coverUrl = override.cover_url;
+            if (override.category) game.category = override.category;
+            game.adminHidden = Boolean(override.hidden);
+        });
+    } catch (error) {
+        console.warn("Não foi possível aplicar as alterações globais do catálogo.", error);
+    }
+}
+
+window.JoglumeCatalogAdmin = {
+    list: () => games.map(game => ({
+        id: game.id, name: game.name, type: game.type,
+        category: game.category, coverUrl: game.coverUrl || ""
+    }))
+};
+
 async function initializeJoglume() {
     addHTML5Options();
     initializeEvents();
@@ -3294,6 +3320,7 @@ async function initializeJoglume() {
         showToast("Não foi possível reconstruir a biblioteca.", "error");
     }
 
+    await applyGlobalCatalogOverrides();
     renderAll();
 
     const resumeId = new URLSearchParams(location.hash.slice(1)).get("joglume-resume");
