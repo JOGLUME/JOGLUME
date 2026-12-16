@@ -59,7 +59,15 @@
         ["esportes","🏆","Esportes"],
         ["aventura","🗺","Aventura"],
         ["rpg","🛡","RPG"],
-        ["corrida","🏎","Corrida"]
+        ["corrida","🏎","Corrida"],
+        ["tiro","🎯","Tiro"],
+        ["dois-jogadores","👥","2 jogadores"],
+        ["plataforma","🕹️","Plataforma"],
+        ["terror","👻","Terror"],
+        ["estrategia","♟️","Estratégia"],
+        ["puzzle","🧩","Puzzle"],
+        ["simulacao","🏗️","Simulação"],
+        ["defesa","🛡️","Defesa"]
       ];
       const emulators = pageItems.map(([file,icon,label]) =>
         link(file,icon,label,path===file)
@@ -87,6 +95,34 @@
     } else if (nav) {
       nav.setAttribute("aria-label","Navegação principal");
     }
+    // Painéis recolhíveis para Categorias e Emuladores.
+    sidebar?.querySelectorAll(".nav-section").forEach(section => {
+      const title = section.querySelector(":scope > .nav-title");
+      if (!title) return;
+      const label = title.textContent.trim().toLocaleLowerCase("pt-BR");
+      if (label !== "categorias" && label !== "emuladores") return;
+      const storageKey = "joglume_sidebar_" + label;
+      const expanded = localStorage.getItem(storageKey) !== "closed";
+      const toggleButton = document.createElement("button");
+      toggleButton.type = "button";
+      toggleButton.className = "nav-title nav-section-toggle";
+      toggleButton.setAttribute("aria-expanded", String(expanded));
+      toggleButton.innerHTML = '<span class="nav-section-label">' + title.textContent + '</span><span class="nav-section-chevron" aria-hidden="true">⌄</span>';
+      const items = document.createElement("div");
+      items.className = "nav-section-items";
+      while (title.nextSibling) items.appendChild(title.nextSibling);
+      title.replaceWith(toggleButton);
+      section.appendChild(items);
+      section.classList.toggle("is-collapsed", !expanded);
+      items.hidden = !expanded;
+      toggleButton.addEventListener("click", () => {
+        const next = toggleButton.getAttribute("aria-expanded") !== "true";
+        toggleButton.setAttribute("aria-expanded", String(next));
+        section.classList.toggle("is-collapsed", !next);
+        items.hidden = !next;
+        localStorage.setItem(storageKey, next ? "open" : "closed");
+      });
+    });
     const main = document.querySelector(".main-content");
     if (main && !main.id) main.id = "conteudo-principal";
     const page = document.querySelector(".page.active");
