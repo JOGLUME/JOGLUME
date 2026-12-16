@@ -952,7 +952,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             return self.handle_rom_proxy(target)
         if parsed.path == "/api/game-html":
             return self.handle_game_html(parse_qs(parsed.query))
-        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/"):
+        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/") or parsed.path.startswith("/api/social/"):
             import admin
             return admin.handle(self, "GET", parsed.path)
         if parsed.path == "/api/save-cloud/session": return self.handle_save_session()
@@ -1179,7 +1179,7 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/"):
+        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/") or parsed.path.startswith("/api/social/"):
             import admin
             return admin.handle(self, "POST", parsed.path)
         if parsed.path == "/api/multiplayer/short-link": return self.handle_create_short_invite()
