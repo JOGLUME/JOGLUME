@@ -23,6 +23,12 @@ let activeGame = null;
 let activeObjectUrl = null;
 let loaderScript = null;
 let recentGames = readJSON(SYSTEM.recentKey, []);
+const PSP_RESOLUTIONS = new Set(["480x272", "960x544", "1440x816", "1920x1088"]);
+const PSP_RESOLUTION_KEY = "joglume_psp_resolution_v1";
+function getPSPResolution() {
+    const saved = localStorage.getItem(PSP_RESOLUTION_KEY);
+    return PSP_RESOLUTIONS.has(saved) ? saved : "960x544";
+}
 
 function readJSON(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value ?? fallback; }
@@ -103,7 +109,7 @@ function stopEmulator(preserveUrl = null) {
     $("#game").innerHTML = "";
     if (activeObjectUrl && activeObjectUrl.startsWith("blob:") && activeObjectUrl !== preserveUrl) URL.revokeObjectURL(activeObjectUrl);
     activeObjectUrl = null;
-    ["EJS_player", "EJS_gameUrl", "EJS_core", "EJS_gameName", "EJS_pathtodata", "EJS_threads"].forEach(key => { window[key] = undefined; });
+    ["EJS_player", "EJS_gameUrl", "EJS_core", "EJS_gameName", "EJS_pathtodata", "EJS_threads", "EJS_defaultOptions"].forEach(key => { window[key] = undefined; });
 }
 function startEmulator(game) {
     if (!game || !game.url) return;
@@ -137,7 +143,15 @@ function startEmulator(game) {
     window.EJS_backgroundColor = "#08090d";
     window.EJS_gameID = `flashmania-${SYSTEM.key}`;
     window.JoglumeSaveCloud?.configureEmulator(game, SYSTEM.key);
-    if (SYSTEM.key === "psp") window.EJS_threads = true;
+    if (SYSTEM.key === "psp") {
+        window.EJS_threads = true;
+        window.EJS_defaultOptions = {
+            ppsspp_internal_resolution: getPSPResolution(),
+            ppsspp_software_rendering: "disabled",
+            ppsspp_frameskip: "disabled",
+            ppsspp_cropto16x9: "enabled"
+        };
+    }
     loaderScript = document.createElement("script");
     loaderScript.src = `${DATA_PATH}loader.js`;
     loaderScript.async = true;
