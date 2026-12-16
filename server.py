@@ -121,7 +121,30 @@ def create_guest():
         db.execute("INSERT INTO users(id, provider, created_at) VALUES(?, 'guest', ?)", (user_id, int(time.time())))
     return user_id
 
+def read_bearer_user_id(handler):
+    header = handler.headers.get("Authorization", "")
+    if not header.startswith("Bearer "):
+        return None
+    token = header[7:].strip()
+    if not token:
+        return None
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    try:
+        with SAVE_DB_LOCK, save_db() as db:
+            session = db.execute("SELECT user_id,expires_at FROM auth_sessions WHERE token_hash=?", (token_hash,)).fetchone()
+            if not session or int(session["expires_at"]) < int(time.time()):
+                return None
+            user = db.execute("SELECT id,provider,suspended FROM users WHERE id=?", (session["user_id"],)).fetchone()
+            if user and user["provider"] != "guest" and not user["suspended"]:
+                return user["id"]
+    except sqlite3.OperationalError:
+        return None
+    return None
+
 def ensure_user(handler):
+    bearer_id = read_bearer_user_id(handler)
+    if bearer_id:
+        return bearer_id
     account_id = read_cookie_user_id(handler, AUTH_COOKIE)
     if account_id:
         with SAVE_DB_LOCK, save_db() as db:
@@ -1225,13 +1248,17 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             identity = google_identity(payload.get("credential") if isinstance(payload, dict) else None)
             guest_id = ensure_user(self)
             now = int(time.time())
+            import admin
+            admin.init()
             with SAVE_DB_LOCK, save_db() as db:
                 db.execute("""INSERT INTO users(id, provider, provider_sub, email, display_name, created_at)
                     VALUES(?, 'google', ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email=excluded.email, display_name=excluded.display_name""",
                     (identity["id"], identity["sub"], identity["email"], identity["name"], now))
                 merge_guest_saves(db, guest_id, identity["id"])
+                session_token = admin.issue_session(db, identity["id"])
             self._auth_cookie = make_session_cookie(identity["id"])
-            return self.send_json({"signedIn": True, "identity": "google", "email": identity["email"], "displayName": identity["name"]})
+            return self.send_json({"signedIn": True, "identity": "google", "email": identity["email"],
+                                   "displayName": identity["name"], "sessionToken": session_token})
         except Exception as error:
             return self.send_json({"error": str(error)}, 400)
 
