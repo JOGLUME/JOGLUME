@@ -143,6 +143,19 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         iid=secrets.token_urlsafe(18)
         db.execute("INSERT INTO social_group_invites(id,conversation_id,inviter_id,invitee_id,created_at) VALUES(?,?,?,?,?)",(iid,cid,me,target,now))
         return send(handler,{"ok":True,"inviteId":iid})
+    if method=="GET" and path=="/api/social/groups/members":
+        import urllib.parse
+        cid=(urllib.parse.parse_qs(urllib.parse.urlparse(handler.path).query).get("groupId") or [""])[0]
+        if not db.execute("SELECT 1 FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone():return send(handler,{"error":"Você não participa deste grupo."},403)
+        rows=db.execute("SELECT u.id,u.display_name,u.avatar_data,m.role FROM social_conversation_members m JOIN users u ON u.id=m.user_id WHERE m.conversation_id=? ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END,u.display_name COLLATE NOCASE",(cid,)).fetchall()
+        return send(handler,{"members":[{"id":x["id"],"name":x["display_name"] or "Jogador","avatar":x["avatar_data"],"role":x["role"]} for x in rows]})
+    if method=="POST" and path=="/api/social/groups/remove-member":
+        d=body(handler); cid=str(d.get("groupId") or ""); target=str(d.get("userId") or "")
+        actor=db.execute("SELECT role FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone()
+        member=db.execute("SELECT role FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,target)).fetchone()
+        if not actor or not member or target==me or member["role"]=="owner" or actor["role"] not in ("owner","admin") or (actor["role"]=="admin" and member["role"]!="member"):return send(handler,{"error":"Você não tem permissão para remover este membro."},403)
+        db.execute("DELETE FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,target))
+        return send(handler,{"ok":True})
     if method=="POST" and path=="/api/social/groups/role":
         d=body(handler); cid=str(d.get("groupId") or ""); target=str(d.get("userId") or ""); action=str(d.get("role") or "member")
         owner=db.execute("SELECT role FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone()
