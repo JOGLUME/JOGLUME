@@ -50,7 +50,7 @@
   async function refreshAccount() {
     account=await request("/account/session");
     const button=document.getElementById("joglume-account-open");
-    if(button) { button.setAttribute("aria-label",account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"); button.title=account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"; }
+    if(button) { button.dataset.signedIn=account.signedIn?"true":"false"; button.setAttribute("aria-label",account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"); button.title=account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"; }
     let nav=document.getElementById("jgl-admin-nav");
     if(account.signedIn && ["owner","admin"].includes(account.role)) {
       if(!nav) {
