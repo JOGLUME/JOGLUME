@@ -49,6 +49,13 @@ def init():
                 display_name TEXT, cover_url TEXT, category TEXT, hidden INTEGER NOT NULL DEFAULT 0,
                 updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS global_sources (
+                id TEXT PRIMARY KEY, name TEXT NOT NULL, owner TEXT NOT NULL, repo TEXT NOT NULL,
+                branch TEXT NOT NULL DEFAULT '', path TEXT NOT NULL DEFAULT '',
+                platform TEXT NOT NULL DEFAULT 'auto', enabled INTEGER NOT NULL DEFAULT 1,
+                recursive INTEGER NOT NULL DEFAULT 1, extensions TEXT NOT NULL DEFAULT '[]',
+                updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL
+            );
         """)
 
 def session_user(handler, db):
@@ -169,6 +176,40 @@ def handle(handler, method, path):
         if path.startswith("/api/admin/"):
             if role not in ("owner","admin"):
                 return send(handler, {"error":"Acesso restrito à equipe do Joglume."}, 403)
+            if method == "GET" and path == "/api/admin/sources":
+                rows = db.execute("SELECT * FROM global_sources ORDER BY name COLLATE NOCASE").fetchall()
+                return send(handler, {"sources":[{**dict(x),"extensions":json.loads(x["extensions"] or "[]")} for x in rows]})
+            if method == "POST" and path == "/api/admin/source":
+                try: data = body(handler)
+                except Exception as e: return send(handler, {"error":str(e)}, 400)
+                source_id = re.sub(r"[^a-z0-9_-]", "-", str(data.get("id") or "").lower())[:80].strip("-")
+                action = data.get("action", "save")
+                if not source_id: return send(handler,{"error":"Identificador da fonte inválido."},400)
+                if action == "delete":
+                    db.execute("DELETE FROM global_sources WHERE id=?",(source_id,))
+                    audit(db,user["id"],"source.delete",source_id)
+                    return send(handler,{"ok":True})
+                name = str(data.get("name") or "").strip()[:120]
+                owner = str(data.get("owner") or "").strip()[:100]
+                repo_name = str(data.get("repo") or "").strip()[:100]
+                branch = str(data.get("branch") or "").strip()[:100]
+                path_value = str(data.get("path") or "").strip().strip("/")[:300]
+                platform = str(data.get("platform") or "auto").strip()[:30]
+                enabled = 1 if data.get("enabled",True) else 0
+                recursive = 1 if data.get("recursive",True) else 0
+                extensions = data.get("extensions") or []
+                if not name or not re.fullmatch(r"[A-Za-z0-9_.-]+",owner) or not re.fullmatch(r"[A-Za-z0-9_.-]+",repo_name):
+                    return send(handler,{"error":"Informe nome, proprietário e repositório GitHub válidos."},400)
+                if not isinstance(extensions,list) or any(not re.fullmatch(r"[a-z0-9]{1,8}",str(x).lower()) for x in extensions):
+                    return send(handler,{"error":"Extensões inválidas."},400)
+                db.execute("""INSERT INTO global_sources(id,name,owner,repo,branch,path,platform,enabled,recursive,extensions,updated_at,updated_by)
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+                    name=excluded.name,owner=excluded.owner,repo=excluded.repo,branch=excluded.branch,path=excluded.path,
+                    platform=excluded.platform,enabled=excluded.enabled,recursive=excluded.recursive,
+                    extensions=excluded.extensions,updated_at=excluded.updated_at,updated_by=excluded.updated_by""",
+                    (source_id,name,owner,repo_name,branch,path_value,platform,enabled,recursive,json.dumps([str(x).lower() for x in extensions]),int(time.time()),user["id"]))
+                audit(db,user["id"],"source.save",source_id,{"name":name,"repo":owner+"/"+repo_name})
+                return send(handler,{"ok":True})
             if method == "GET" and path == "/api/admin/games":
                 rows = db.execute("SELECT * FROM global_game_overrides ORDER BY updated_at DESC").fetchall()
                 return send(handler, {"overrides":[dict(x) for x in rows]})
