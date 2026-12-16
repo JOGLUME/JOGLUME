@@ -159,10 +159,15 @@ def merge_guest_saves(db, guest_id, account_id):
                (account_id,guest_id))
     db.execute("DELETE FROM users WHERE id=?", (guest_id,))
 
+def owner_emails():
+    values = [os.environ.get("OWNER_EMAIL", "")]
+    values.extend(os.environ.get("OWNER_EMAILS", "").split(","))
+    return {value.strip().lower() for value in values if value.strip()}
+
 def role_for(user):
     if not user: return "guest"
-    owner_email = os.environ.get("OWNER_EMAIL", "").strip().lower()
-    if owner_email and user["provider"] == "google" and (user["email"] or "").strip().lower() == owner_email:
+    email = (user["email"] or "").strip().lower()
+    if email and email in owner_emails():
         return "owner"
     return user["role"] or "user"
 
@@ -330,7 +335,10 @@ def handle(handler, method, path):
                 attempt = db.execute("SELECT attempts,window_start FROM auth_attempts WHERE key=?",(attempt_key,)).fetchone()
                 if attempt and now - attempt["window_start"] < 900 and attempt["attempts"] >= 10:
                     return send(handler, {"error":"Muitas tentativas. Aguarde 15 minutos e tente novamente."}, 429)
-                row = db.execute("SELECT * FROM users WHERE lower(email)=? AND provider='email'",(email,)).fetchone()
+                any_provider = db.execute("SELECT * FROM users WHERE lower(email)=? AND provider!='guest' ORDER BY CASE WHEN provider='google' THEN 0 ELSE 1 END LIMIT 1",(email,)).fetchone()
+                if any_provider and any_provider["provider"] == "google":
+                    return send(handler, {"error":"Este e-mail já possui uma conta vinculada ao Google. Entre usando a opção Continuar com Google."}, 409)
+                row = any_provider if any_provider and any_provider["provider"] == "email" else None
                 if row and row["suspended"]:
                     return send(handler, {"error":"Esta conta está suspensa. Entre em contato com a equipe do Joglume."}, 403)
                 if not row or not row["password_hash"] or not verify_password(password,row["password_hash"]):
