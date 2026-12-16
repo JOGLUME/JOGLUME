@@ -117,7 +117,7 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         d=body(handler); title=str(d.get("name") or "").strip()[:60]; desc=str(d.get("description") or "").strip()[:300]; kind="community" if d.get("public") else "group"
         if len(title)<2:return send(handler,{"error":"O nome precisa ter pelo menos 2 caracteres."},400)
         cid="grp_"+secrets.token_urlsafe(18)
-        db.execute("INSERT INTO social_conversations(id,kind,title,created_by,created_at,last_message_at) VALUES(?,?,?,?,?,?)",(cid,kind,title,me,now,now))
+        db.execute("INSERT INTO social_conversations(id,kind,title,description,created_by,created_at,last_message_at) VALUES(?,?,?,?,?,?,?)",(cid,kind,title,desc,me,now,now))
         db.execute("INSERT INTO social_conversation_members(conversation_id,user_id,role,joined_at) VALUES(?,?,'owner',?)",(cid,me,now))
         db.execute("INSERT INTO social_activities(user_id,kind,text,created_at) VALUES(?,?,?,?)",(me,"community","criou "+("a comunidade " if kind=="community" else "o grupo ")+title,now))
         return send(handler,{"ok":True,"groupId":cid,"inviteCode":cid})
