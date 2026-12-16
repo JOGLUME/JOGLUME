@@ -1951,6 +1951,7 @@ function createGameCard(game, progressEntry = null) {
 
     return `
         <article class="game-card" data-game-id="${escapeHTML(game.id)}">
+            ${window.JoglumeAccount?.canManageCatalog?.() ? '<button class="jgl-library-edit" type="button" data-edit-game="'+escapeHTML(game.id)+'" title="Editar nome e capa">✎ Editar</button>' : ''}
             <div class="game-cover" data-cover-game="${escapeHTML(game.id)}">
                 <div class="game-cover-placeholder" aria-label="Capa sendo carregada"><span class="cover-loading-mark"></span></div>
 
@@ -3024,6 +3025,7 @@ function initializeEvents() {
             selectCategory(categoryButton.dataset.category);
         }
 
+        const editGameButton=event.target.closest("[data-edit-game]");if(editGameButton)window.JoglumeAccount?.editGame?.(editGameButton.dataset.editGame);
         const favoriteButton = event.target.closest("[data-favorite]");
 
         if (favoriteButton) {
@@ -3274,12 +3276,7 @@ async function applyGlobalCatalogOverrides() {
     }
 }
 
-window.JoglumeCatalogAdmin = {
-    list: () => games.map(game => ({
-        id: game.id, name: game.name, type: game.type,
-        category: game.category, coverUrl: game.coverUrl || ""
-    }))
-};
+window.JoglumeCatalogAdmin={list:()=>games.map(game=>({id:game.id,name:game.name,type:game.type,category:game.category,coverUrl:game.coverUrl||""})),refresh:async()=>{await applyGlobalCatalogOverrides();renderAll();}};
 
 async function loadGlobalSources() {
     try {
