@@ -22,3 +22,8 @@
 .jgl-admin-card #jgl-game-reset{border:1px solid #414657;background:#242837;color:#e8e9ef;border-radius:8px;padding:10px 14px;cursor:pointer}
 .jgl-admin-card #jgl-game-save{padding:10px 14px}
 @media(max-width:700px){.jgl-catalog-fields{grid-template-columns:1fr}}
+
+.jgl-public-announcements{margin:0 0 22px;padding:16px 18px;border:1px solid #4a4269;background:#211d31;border-radius:12px;color:#f1edff}
+.jgl-public-announcements>strong{display:block;margin-bottom:8px}
+.jgl-public-announcements article+article{border-top:1px solid #49415e;margin-top:10px;padding-top:10px}
+.jgl-public-announcements p{margin:5px 0 0;color:#c9c3dc;white-space:pre-wrap}
