@@ -283,7 +283,8 @@ def main():
 
         uncovered_games = {slug: title for slug, title in games.items() if slug not in entries}
         print(f"{platform}: {len(uncovered_games)} jogos que precisam de capa")
-        sitemap = discover_catalog_urls(uncovered_games)
+        wiki_results = wiki_game_images(uncovered_games) if platform == "flash" else {}
+        sitemap = discover_catalog_urls({slug: title for slug, title in uncovered_games.items() if slug not in wiki_results})
         by_slug = {}
         for url in sorted(sitemap, key=lambda x: 0 if "poki.com" in x else 1):
             slug = norm(urlparse(url).path.rsplit("/", 1)[-1])
@@ -291,13 +292,13 @@ def main():
                 by_slug.setdefault(slug, url)
 
         matches = [(slug, title, by_slug[slug]) for slug, title in games.items() if slug in by_slug]
-        results = {}
+        results = dict(wiki_results)
         with ThreadPoolExecutor(max_workers=8) as pool:
             jobs = {pool.submit(image_from_page, url): (slug, title) for slug, title, url in matches}
             for future in as_completed(jobs):
                 slug, title = jobs[future]
                 image = future.result()
-                if image:
+                if image and slug not in results:
                     results[slug] = (title, image)
 
         added = 0
