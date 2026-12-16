@@ -44,6 +44,11 @@ def init():
                 message TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1,
                 created_at INTEGER NOT NULL, created_by TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS global_game_overrides (
+                game_id TEXT PRIMARY KEY, game_name TEXT NOT NULL, game_type TEXT NOT NULL,
+                display_name TEXT, cover_url TEXT, category TEXT, hidden INTEGER NOT NULL DEFAULT 0,
+                updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL
+            );
         """)
 
 def session_user(handler, db):
@@ -164,6 +169,36 @@ def handle(handler, method, path):
         if path.startswith("/api/admin/"):
             if role not in ("owner","admin"):
                 return send(handler, {"error":"Acesso restrito à equipe do Joglume."}, 403)
+            if method == "GET" and path == "/api/admin/games":
+                rows = db.execute("SELECT * FROM global_game_overrides ORDER BY updated_at DESC").fetchall()
+                return send(handler, {"overrides":[dict(x) for x in rows]})
+            if method == "POST" and path == "/api/admin/game":
+                try: data = body(handler)
+                except Exception as e: return send(handler, {"error":str(e)}, 400)
+                game_id = str(data.get("gameId") or "").strip()[:200]
+                game_name = str(data.get("gameName") or "").strip()[:200]
+                game_type = str(data.get("gameType") or "").strip()[:40]
+                action = data.get("action", "save")
+                if not game_id or not game_name or not game_type:
+                    return send(handler, {"error":"Selecione um jogo válido."}, 400)
+                if action == "delete":
+                    db.execute("DELETE FROM global_game_overrides WHERE game_id=?", (game_id,))
+                    audit(db,user["id"],"catalog.override.delete",game_id,{"name":game_name})
+                    return send(handler,{"ok":True})
+                display_name = str(data.get("displayName") or "").strip()[:200] or None
+                cover_url = str(data.get("coverUrl") or "").strip()[:2000] or None
+                category = str(data.get("category") or "").strip()[:60] or None
+                hidden = 1 if data.get("hidden") else 0
+                if cover_url and not re.match(r"^https?://", cover_url, re.I):
+                    return send(handler,{"error":"A capa precisa ser um endereço HTTP ou HTTPS."},400)
+                db.execute("""INSERT INTO global_game_overrides(game_id,game_name,game_type,display_name,cover_url,category,hidden,updated_at,updated_by)
+                    VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(game_id) DO UPDATE SET
+                    game_name=excluded.game_name,game_type=excluded.game_type,display_name=excluded.display_name,
+                    cover_url=excluded.cover_url,category=excluded.category,hidden=excluded.hidden,
+                    updated_at=excluded.updated_at,updated_by=excluded.updated_by""",
+                    (game_id,game_name,game_type,display_name,cover_url,category,hidden,int(time.time()),user["id"]))
+                audit(db,user["id"],"catalog.override.save",game_id,{"name":game_name,"hidden":bool(hidden)})
+                return send(handler,{"ok":True})
             if method == "GET" and path == "/api/admin/overview":
                 users = db.execute("SELECT COUNT(*) n FROM users WHERE provider!='guest'").fetchone()["n"]
                 active = db.execute("SELECT COUNT(*) n FROM users WHERE last_login>=?",(int(time.time())-30*86400,)).fetchone()["n"]
