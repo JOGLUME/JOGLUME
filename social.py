@@ -158,6 +158,8 @@ def handle_social(handler,method,path,db,user,role,send,body,audit):
         return send(handler,{"ok":True})
     if method=="POST" and path=="/api/social/groups/role":
         d=body(handler); cid=str(d.get("groupId") or ""); target=str(d.get("userId") or ""); action=str(d.get("role") or "member")
+        target_row=db.execute("SELECT id FROM users WHERE provider!='guest' AND suspended=0 AND (id=? OR lower(display_name)=lower(?) OR lower(email)=lower(?))",(target,target,target)).fetchone()
+        target=target_row["id"] if target_row else ""
         owner=db.execute("SELECT role FROM social_conversation_members WHERE conversation_id=? AND user_id=?",(cid,me)).fetchone()
         if not owner or owner["role"]!="owner" or target==me or action not in ("admin","member"):return send(handler,{"error":"Somente o dono do grupo pode alterar cargos."},403)
         db.execute("UPDATE social_conversation_members SET role=? WHERE conversation_id=? AND user_id=?",(action,cid,target))
