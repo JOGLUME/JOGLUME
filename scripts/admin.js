@@ -1,6 +1,7 @@
 (() => {
   const API = "/api";
   let account = null;
+  let authMode = "login";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function request(path, options={}) {
     const response = await fetch(API + path, {credentials:"same-origin", cache:"no-store", ...options,
@@ -47,8 +48,12 @@
     if(crumb) crumb.textContent=page==="admin"?"Administração":"Conta";
     if(page==="admin") loadAdmin();
   }
-  async function refreshAccount() {
+  async function refreshAccount(retries=0) {
     account=await request("/account/session");
+    if (!account.signedIn && retries > 0) {
+      await new Promise(resolve=>setTimeout(resolve,250));
+      return refreshAccount(retries-1);
+    }
     const button=document.getElementById("joglume-account-open");
     if(button) { button.dataset.signedIn=account.signedIn?"true":"false"; button.setAttribute("aria-label",account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"); button.title=account.signedIn ? (account.displayName || account.email || "Minha conta") : "Entrar"; }
     let nav=document.getElementById("jgl-admin-nav");
@@ -82,23 +87,27 @@
     }
     if(title) title.textContent="Acesse sua conta";
     root.innerHTML='<div class="jgl-auth-intro"><div class="jgl-auth-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></div><h3>Bem-vindo ao Joglume</h3><p>Entre para manter seus dados e saves vinculados à sua conta.</p></div><p class="jgl-feedback jgl-feedback-error">'+esc(message)+'</p><div class="jgl-auth-tabs"><button class="jgl-auth-tab active" data-mode="login">Entrar</button><button class="jgl-auth-tab" data-mode="register">Criar conta</button></div><form id="jgl-auth-form"><label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"></label><label>Senha<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></label><button class="jgl-submit" type="submit"><span>Entrar</span><b>→</b></button></form><div class="jgl-auth-divider"><span>ou continue com</span></div><div class="jgl-auth-google"><div id="jgl-google-signin-button" class="jgl-google-rendered"></div></div><small class="jgl-auth-footnote">Cadastro imediato, sem confirmação de e-mail.</small>';
-    let mode="login";
+    root.querySelectorAll("[data-mode]").forEach(b=>{
+      b.classList.toggle("active",b.dataset.mode===authMode);
+      if(b.dataset.mode===authMode) root.querySelector("#jgl-auth-form button[type=submit] span").textContent=authMode==="login"?"Entrar":"Criar minha conta";
+    });
+    root.querySelector("#jgl-auth-form input[name=password]").autocomplete=authMode==="login"?"current-password":"new-password";
     root.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
-      mode=b.dataset.mode;
+      authMode=b.dataset.mode;
       root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));
       const submit=root.querySelector("#jgl-auth-form button[type=submit] span");
-      submit.textContent=mode==="login"?"Entrar":"Criar minha conta";
-      root.querySelector("#jgl-auth-form input[name=password]").autocomplete=mode==="login"?"current-password":"new-password";
+      submit.textContent=authMode==="login"?"Entrar":"Criar minha conta";
+      root.querySelector("#jgl-auth-form input[name=password]").autocomplete=authMode==="login"?"current-password":"new-password";
     });
     root.querySelector("#jgl-auth-form").onsubmit=async e=>{
       e.preventDefault();
       const form=new FormData(e.currentTarget),button=e.currentTarget.querySelector("button");
-      button.disabled=true;button.querySelector("span").textContent=mode==="login"?"Entrando...":"Criando conta...";
+      button.disabled=true;button.querySelector("span").textContent=authMode==="login"?"Entrando...":"Criando conta...";
       try{
-        await request("/account/"+(mode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});
-        await refreshAccount();
-        if(!account?.signedIn) throw new Error("O servidor aceitou a solicitação, mas não confirmou sua sessão. Tente novamente.");
-        renderAccount(mode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
+        await request("/account/"+(authMode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});
+        await refreshAccount(3);
+        if(!account?.signedIn) throw new Error(authMode==="login" ? "O login foi aceito, mas a sessão não foi reconhecida. Confira se os cookies estão habilitados e tente novamente." : "O cadastro foi recebido, mas a sessão não foi reconhecida. A conta pode ter sido criada; tente entrar pela aba Entrar antes de cadastrar novamente.");
+        renderAccount(authMode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
       }catch(err){renderAccount(err.message);}
     };
     window.JoglumeSaveCloud.startGoogleLogin().catch(err=>{
