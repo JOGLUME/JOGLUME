@@ -83,18 +83,14 @@
         const current = await response.json();
         session = current;
         if (!current.googleConfigured || !current.googleClientId) throw new Error("O login Google ainda não está configurado.");
+        const target = document.querySelector("#jgl-google-signin-button");
+        if (!target) throw new Error("A área do botão Google não está disponível.");
         return new Promise((resolve, reject) => {
             loadGoogleIdentity(current.googleClientId, error => {
                 if (error) { reject(error); return; }
-                const target = document.querySelector("#jgl-google-signin-button");
-                if (!target) {
-                    reject(new Error("A área do botão Google não está disponível. Feche e abra a janela de login novamente."));
-                    return;
-                }
-                initializeGoogle(current.googleClientId, target);
-                // O Google injeta o iframe de forma assíncrona; não exigir que ele exista imediatamente.
+                // O botão oficial é renderizado assim que a janela de conta é aberta.
                 resolve();
-            });
+            }, target);
         });
     }
 
