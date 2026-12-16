@@ -87,10 +87,11 @@
             loadGoogleIdentity(current.googleClientId, error => {
                 if (error) { reject(error); return; }
                 const target = document.querySelector("#google-signin-button");
-                if (!target || !target.querySelector("iframe")) {
-                    reject(new Error("O botão oficial do Google não foi carregado. Tente novamente."));
+                if (!target) {
+                    reject(new Error("A área do botão Google não está disponível. Feche e abra a janela de login novamente."));
                     return;
                 }
+                // O Google injeta o iframe de forma assíncrona; não exigir que ele exista imediatamente.
                 resolve();
             });
         });
@@ -115,8 +116,10 @@
                     await renderPanel();
                     window.dispatchEvent(new CustomEvent("joglume-account-changed"));
                 } catch (error) {
+                    const message = error.message || "Falha no login Google.";
                     const status = document.querySelector("#save-cloud-status");
-                    if (status) status.textContent = error.message || "Falha no login Google.";
+                    if (status) status.textContent = message;
+                    window.dispatchEvent(new CustomEvent("joglume-google-login-error", { detail: { message } }));
                 }
             }
         });
