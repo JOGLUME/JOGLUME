@@ -211,6 +211,49 @@ def verify_password(password, encoded):
         return kind == "pbkdf2" and hmac.compare_digest(actual, expected)
     except Exception: return False
 
+def self_test():
+    init()
+    with connect() as db:
+        db.execute("SAVEPOINT joglume_auth_self_test")
+        try:
+            now = int(time.time())
+            account_id = "auth_test_" + secrets.token_hex(8)
+            guest_id = "guest_auth_test_" + secrets.token_hex(8)
+            db.execute("INSERT INTO users(id,provider,created_at) VALUES(?,'email',?)", (account_id, now))
+            db.execute("INSERT INTO users(id,provider,created_at) VALUES(?,'guest',?)", (guest_id, now))
+            token = issue_session(db, account_id)
+
+            class TestHandler:
+                def __init__(self, authorization="", cookie=""):
+                    self.headers = {"Authorization": authorization, "Cookie": cookie}
+
+            authenticated = TestHandler("Bearer " + token)
+            account = session_user(authenticated, db)
+            if not account or account["id"] != account_id:
+                raise RuntimeError("A validação de sessão Bearer falhou.")
+            revoke_session(authenticated, db)
+            if session_user(authenticated, db):
+                raise RuntimeError("A revogação de sessão falhou.")
+
+            secret = db.execute("SELECT value FROM settings WHERE key='session_secret'").fetchone()["value"]
+            expires = now + 300
+            payload = f"{guest_id}.{expires}"
+            signature = hmac.new(secret.encode(), payload.encode(), hashlib.sha256).hexdigest()
+            guest_cookie = f"joglume_guest_session={payload}.{signature}"
+            if guest_session_user_id(TestHandler(cookie=guest_cookie), db) != guest_id:
+                raise RuntimeError("A validação de sessão visitante falhou.")
+
+            encoded = password_hash("JoglumeAuthSelfTest!2026")
+            if not verify_password("JoglumeAuthSelfTest!2026", encoded):
+                raise RuntimeError("A verificação de senha falhou.")
+            db.execute("ROLLBACK TO joglume_auth_self_test")
+            db.execute("RELEASE joglume_auth_self_test")
+        except Exception:
+            db.execute("ROLLBACK TO joglume_auth_self_test")
+            db.execute("RELEASE joglume_auth_self_test")
+            raise
+    return True
+
 def handle(handler, method, path):
     init()
     if not handler.headers.get("Origin") or urlparse(handler.headers.get("Origin")).netloc.lower() != handler.headers.get("Host", "").lower():
