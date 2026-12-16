@@ -133,7 +133,7 @@
       window.addEventListener("load", () => {
         const hash = decodeURIComponent(location.hash.slice(1));
         const pageMatch = hash.match(/^joglume-page=(home|library|favorites|recent|flash|add-game|backup)$/);
-        const categoryMatch = hash.match(/^joglume-category=(mundo-aberto|luta|acao|futebol|esportes|aventura|rpg|corrida)$/);
+        const categoryMatch = hash.match(/^joglume-category=(mundo-aberto|luta|acao|futebol|esportes|aventura|rpg|corrida|tiro|dois-jogadores|plataforma|terror|estrategia|puzzle|simulacao|defesa)$/);
         if (pageMatch) {
           document.querySelector('[data-page="' + pageMatch[1] + '"]')?.click();
         } else if (categoryMatch) {
