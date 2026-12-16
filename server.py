@@ -1246,6 +1246,14 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             if length <= 0 or length > 20000: return self.send_json({"error": "Solicitação inválida."}, 400)
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             identity = google_identity(payload.get("credential") if isinstance(payload, dict) else None)
+            owner_email_list = {value.strip().lower() for value in os.environ.get("OWNER_EMAILS", "").split(",") if value.strip()}
+            if identity["email"].strip().lower() in owner_email_list:
+                raise ValueError("Esta conta tem permissão de dono e deve entrar com e-mail e senha.")
+            import admin
+            with SAVE_DB_LOCK, save_db() as db:
+                email_account = db.execute("SELECT provider FROM users WHERE lower(email)=? AND provider!='guest' LIMIT 1", (identity["email"].strip().lower(),)).fetchone()
+                if email_account and email_account["provider"] == "email":
+                    raise ValueError("Este e-mail já possui uma conta cadastrada com e-mail e senha. Entre pela opção Entrar com e-mail.")
             guest_id = ensure_user(self)
             now = int(time.time())
             import admin
