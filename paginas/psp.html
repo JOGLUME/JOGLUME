@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="../css/style.css?v=20261129-progress1">
 <link rel="stylesheet" href="../css/semantic.css?v=20261127-3">
 <link rel="stylesheet" href="../css/emulator-covers.css?v=20261128-1">
-<link rel="stylesheet" href="../css/psp.css?v=20261216-2">
+<link rel="stylesheet" href="../css/psp.css?v=20261216-3">
 <script src="../scripts/progress.js?v=20261129-progress4" defer></script>
     <script src="../scripts/save-cloud.js?v=20261129-progress2" defer></script>
     <script src="../scripts/emulator-covers.js?v=20261128-1" defer></script>
-<script src="../scripts/console-player.js?v=20261216-psp-quality1" defer></script>
+<script src="../scripts/console-player.js?v=20261216-psp-stable1" defer></script>
 <script src="../scripts/navigation.js?v=20261129-progress2" defer></script>
 </head>
 <body data-system="psp">
@@ -49,20 +49,6 @@
     <div class="player-topline"><div><span class="live-dot"></span><strong id="player-state">EMULADOR PRONTO</strong></div><div class="player-top-actions"><button class="small-control" id="reset-game" title="Reiniciar jogo">↻</button><button class="small-control" id="fullscreen" title="Tela cheia">⛶</button></div></div>
     <div class="screen-wrap" id="screen-wrap"><div class="screen-placeholder" id="screen-placeholder"><div class="placeholder-device">🎮</div><strong>Seu próximo jogo começa aqui.</strong><span>Selecione um arquivo para iniciar o PlayStation Portable.</span></div><div id="game" class="game-host"></div></div>
     <div class="player-bottom"><span id="game-title">NENHUM JOGO CARREGADO</span><span>JOGLUME <b>•</b> PSP</span></div>
-  </section>
-  <section class="psp-quality-panel" aria-label="Qualidade de imagem do PSP">
-    <div class="psp-quality-copy"><span class="section-subtitle">IMAGEM E DESEMPENHO</span><strong>Resolução de renderização</strong><p>Define a nitidez interna do jogo. 2× é o padrão recomendado; resoluções maiores exigem mais da placa de vídeo.</p></div>
-    <div class="psp-quality-actions">
-      <label for="psp-resolution">Qualidade</label>
-      <select id="psp-resolution">
-        <option value="480x272">1× · Original (480 × 272)</option>
-        <option value="960x544" selected>2× · Recomendada (960 × 544)</option>
-        <option value="1440x816">3× · Alta (1440 × 816)</option>
-        <option value="1920x1088">4× · Muito alta (1920 × 1088)</option>
-      </select>
-      <button type="button" id="psp-apply-resolution">Aplicar qualidade</button>
-    </div>
-    <small id="psp-resolution-status" role="status">A resolução 2× será usada ao iniciar um jogo. Alterações exigem reiniciar a emulação.</small>
   </section>
   <section class="content-section" id="psp-isolation-warning" hidden>
     <div class="source-help-card">
