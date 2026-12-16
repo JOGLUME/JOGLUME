@@ -20,6 +20,7 @@ SESSION.headers.update({"User-Agent": "Joglume-CoverCollector/1.0.2"})
 SOURCES = [
     ("CoolDude2349/Offline-HTML-Games-Pack", "master", "offline/", "html5"),
     ("AmmarSAA/flash-games-directory", "main", "", "flash"),
+    ("Alefe-Marinho/pack", "main", "Flash/", "flash"),
 ]
 
 def norm(value):
@@ -42,11 +43,11 @@ def source_games():
             if item.get("type") != "blob":
                 continue
             low = path.lower()
-            if prefix:
-                if not low.startswith(prefix) or not low.endswith((".html", ".htm")):
+            if platform == "flash":
+                if not low.startswith(prefix) or not low.endswith(".swf"):
                     continue
             else:
-                if "/" in path or not low.endswith(".swf"):
+                if not low.startswith(prefix) or not low.endswith((".html", ".htm")):
                     continue
             raw = path.rsplit("/", 1)[-1]
             title = re.sub(r"\.(html?|swf)$", "", raw, flags=re.I)
