@@ -4,8 +4,9 @@
   let authMode = "login";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function request(path, options={}) {
+    const token = localStorage.getItem("joglume_auth_token");
     const response = await fetch(API + path, {credentials:"same-origin", cache:"no-store", ...options,
-      headers:{"Content-Type":"application/json", ...(options.headers||{})}});
+      headers:{"Content-Type":"application/json", ...(token ? {Authorization:"Bearer "+token} : {}), ...(options.headers||{})}});
     const data = await response.json().catch(()=>({}));
     if (!response.ok) throw new Error(data.error || "Não foi possível concluir a operação.");
     return data;
@@ -79,7 +80,7 @@
       root.innerHTML='<div class="jgl-profile"><div class="jgl-profile-avatar">'+esc(initial)+'</div><div class="jgl-profile-copy"><span class="jgl-online"><i></i> CONECTADO</span><h3>'+esc(account.displayName||"Usuário Joglume")+'</h3><p>'+esc(account.email||"")+'</p></div></div><div class="jgl-profile-details"><div><span>Tipo de conta</span><strong>'+esc(role)+'</strong></div><div><span>Login</span><strong>'+esc(account.provider==="google"?"Google":"E-mail e senha")+'</strong></div></div>'+(account.role==="owner"||account.role==="admin"?'<button class="jgl-open-admin" id="jgl-open-admin">Abrir painel administrativo <span>→</span></button>':'')+'<p class="jgl-feedback jgl-feedback-success">'+esc(message)+'</p><button class="jgl-logout" id="jgl-logout"><span>↪</span> Sair da conta</button>';
       root.querySelector("#jgl-logout").onclick=async()=>{
         const button=root.querySelector("#jgl-logout");button.disabled=true;
-        try{await request("/account/logout",{method:"POST",body:"{}"});account={signedIn:false,role:"guest"};await refreshAccount();renderAccount("Você saiu da conta.");}
+        try{await request("/account/logout",{method:"POST",body:"{}"});localStorage.removeItem("joglume_auth_token");account={signedIn:false,role:"guest"};await refreshAccount();renderAccount("Você saiu da conta.");}
         catch(err){button.disabled=false;renderAccount(err.message);}
       };
       root.querySelector("#jgl-open-admin")?.addEventListener("click",()=>{layer.classList.add("hidden");setPage("admin");});
@@ -104,7 +105,9 @@
       const form=new FormData(e.currentTarget),button=e.currentTarget.querySelector("button");
       button.disabled=true;button.querySelector("span").textContent=authMode==="login"?"Entrando...":"Criando conta...";
       try{
-        await request("/account/"+(authMode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});
+        const authResult=await request("/account/"+(authMode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email:form.get("email"),password:form.get("password")})});
+        if(!authResult.sessionToken) throw new Error("O servidor não retornou uma sessão segura. Tente novamente.");
+        localStorage.setItem("joglume_auth_token",authResult.sessionToken);
         await refreshAccount(3);
         if(!account?.signedIn) throw new Error(authMode==="login" ? "O login foi aceito, mas a sessão não foi reconhecida. Confira se os cookies estão habilitados e tente novamente." : "O cadastro foi recebido, mas a sessão não foi reconhecida. A conta pode ter sido criada; tente entrar pela aba Entrar antes de cadastrar novamente.");
         renderAccount(authMode==="login"?"Login realizado com sucesso.":"Sua conta foi criada com sucesso.");
