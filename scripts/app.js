@@ -3281,11 +3281,36 @@ window.JoglumeCatalogAdmin = {
     }))
 };
 
+async function loadGlobalSources() {
+    try {
+        const response = await fetch("/api/global-sources", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        sources = sources.filter(source => !source.global);
+        (data.sources || []).forEach(item => {
+            const source = {
+                ...item, url: "https://github.com/" + item.owner + "/" + item.repo,
+                enabled: true, autoUpdate: true, custom: false, global: true,
+                recursive: Boolean(item.recursive), extensions: item.extensions || [],
+                lastUpdated: 0, gameCount: 0, status: "pending"
+            };
+            const existing = sources.find(x => x.id === source.id);
+            sources = sources.filter(x => x.id !== source.id);
+            sources.push({ ...source, ...(existing || {}) });
+        });
+        saveSources();
+        renderSourceManager();
+    } catch (error) {
+        console.warn("Não foi possível carregar as fontes globais.", error);
+    }
+}
+
 async function initializeJoglume() {
     addHTML5Options();
     initializeEvents();
 
     loadSavedSources();
+    await loadGlobalSources();
     loadSavedGames();
 
     renderAll();
