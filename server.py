@@ -906,6 +906,9 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
             return self.handle_rom_proxy(target)
         if parsed.path == "/api/game-html":
             return self.handle_game_html(parse_qs(parsed.query))
+        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/"):
+            import admin
+            return admin.handle(self, "GET", parsed.path)
         if parsed.path == "/api/save-cloud/session": return self.handle_save_session()
         if parsed.path == "/api/save-cloud/saves": return self.handle_save_list()
         if parsed.path == "/api/save-cloud/export": return self.handle_save_export()
@@ -1112,6 +1115,9 @@ class JoglumeHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        if parsed.path.startswith("/api/account/") or parsed.path.startswith("/api/admin/"):
+            import admin
+            return admin.handle(self, "POST", parsed.path)
         if parsed.path == "/api/multiplayer/short-link": return self.handle_create_short_invite()
         if parsed.path == "/api/save-cloud/google": return self.handle_google_login()
         if parsed.path != "/api/catalog":
